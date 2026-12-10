@@ -21,7 +21,7 @@ The portal constructs the public vector used by its verifier. Its input position
 <details>
 <summary>Compiler and tool assumptions</summary>
 
-- **Release correspondence · open.** Oxide shipped Noir `1.0.0-rc.3+5a7ee9bf`. The pinned semantics cover Noir `1.0.0+275d3ab1`. Applying a theorem about the model to execution by the release candidate assumes agreement on the opcodes and ABI bindings used here. The audit owner accepted this assumption. [Build record](../../../build-parameters.json)
+- **Release correspondence · open.** Oxide shipped Noir `1.0.0-rc.3+5a7ee9bf`. The pinned semantics cover Noir `1.0.0+275d3ab1`. Applying a theorem about the model to execution by the release candidate assumes agreement on the opcodes and ABI bindings used here. The agent review owner accepted this assumption. [Build record](../../../build-parameters.json)
 - **Artifact and encoding · open.** The byte comparison binds the Lean data to the extracted inner bytes. Agreement with the production JSON reader, serializer and interpretation of the encoding relies on A-BYTES and A-ENCODING. The link to the original Noir source also relies on Oxide's compilation and artifact provenance. [Upstream assumptions](https://github.com/jilgolfo/acir-lean/blob/7c69f219ae69c395865fd2a0ed731f877591306f/TRUST.md#assumptions)
 - **ABI and backend · open.** Interpreting ABI names and backend acceptance uses A-ABI and A-BACKEND. The certificate checks syntax. The deployed verifier and its key need separate evidence. [Upstream assumptions](https://github.com/jilgolfo/acir-lean/blob/7c69f219ae69c395865fd2a0ed731f877591306f/TRUST.md#assumptions)
 

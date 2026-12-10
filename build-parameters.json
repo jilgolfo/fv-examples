@@ -646,23 +646,41 @@
           },
           "P5.1": {
             "file_id": 5,
-            "status": "partially verified",
+            "status": "disproven",
             "direction": "soundness",
             "trust": "noir-projects/frozen_deposits_refund/proofs/property_5/TRUSTBOUNDARY.md",
             "claim": "Active items are a nonempty prefix of positive amounts. Every remaining private slot is the SDK padding record and emits zero.",
             "theorem": "noir-projects/frozen_deposits_refund/proofs/property_5/theorem_5.lean",
             "declarations": [
-              "frozen_deposits_refund.properties.zero_padding_outputs"
+              "frozen_deposits_refund.properties.zero_padding_outputs",
+              "frozen_deposits_refund.properties.sparse_profile",
+              "frozen_deposits_refund.properties.sparse_batch_accepted"
             ],
             "kernel_axioms": {
               "frozen_deposits_refund.properties.zero_padding_outputs": [
                 "propext",
                 "Quot.sound"
+              ],
+              "frozen_deposits_refund.properties.sparse_profile": [
+                "propext"
+              ],
+              "frozen_deposits_refund.properties.sparse_batch_accepted": [
+                "propext",
+                "Quot.sound"
               ]
             },
-            "source_sha256": "d337024358636822b6ecaa44ad220e84fb5f65d48440c72a6a4460b8ea947b8e",
-            "checked": "Every original slot with amount zero has public return zero at the same slot.",
-            "open": "The circuit checks each slot using its own amount. The SDK requires a nonempty prefix and standard padding. The missing implication is that every accepted private batch has that layout. There is no checked refutation."
+            "source_sha256": "f6a3841646f041a130f49fd70f0bf9600d2e433697257b0b670928afcce5d3fb",
+            "checked": "Every original slot with amount zero has public return zero at the same slot. The shipped program nevertheless accepts a zero-amount first slot followed by a ten-unit second slot with a nonzero public return.",
+            "open": "This kernel-checked assignment refutes the required nonempty positive-prefix layout. The current portal blocks this exact sparse public vector by accepting only a nonempty compact list of nonzero nullifiers and right-padding it with zeros before proof verification.",
+            "counterexample": {
+              "lean": "noir-projects/frozen_deposits_refund/proofs/property_5/SparseCounterexample.lean",
+              "source_sha256": "e1579bac8ced5244c1171527e968b0dbac32a32db7fc2329b4cff47e2b594eb7",
+              "input_sha256": "64e1caffa580e1e2d90b304d7890d71b7a8dd41b2e6fe1e7470d3b4dee6ea0b2",
+              "witness_sha256": "b921368e32139080642ae27b211c7c1129f6b73ae02cecf424c89a5dd853ff50",
+              "profile": "slot 0 amount and return are zero; slot 1 amount is 10 and its return is nonzero",
+              "raw_verifier": "accepted on the lower side by the certified shipped ACIR program",
+              "current_portal": "blocked by compact nonzero nullifier construction and proof verification"
+            }
           },
           "P6.1": {
             "file_id": 6,
@@ -1026,7 +1044,8 @@
         "property_counts": {
           "soundness": {
             "verified": 2,
-            "partially verified": 8
+            "partially verified": 7,
+            "disproven": 1
           },
           "completeness": {
             "verified": 2,
@@ -1197,23 +1216,41 @@
           },
           "P5.1": {
             "file_id": 5,
-            "status": "partially verified",
+            "status": "disproven",
             "direction": "soundness",
             "trust": "noir-projects/frozen_notes_refund/proofs/property_5/TRUSTBOUNDARY.md",
             "claim": "Active items are a nonempty prefix of positive amounts. Every remaining private slot is the SDK padding record and emits zero.",
             "theorem": "noir-projects/frozen_notes_refund/proofs/property_5/theorem_5.lean",
             "declarations": [
-              "frozen_notes_refund.properties.zero_padding_outputs"
+              "frozen_notes_refund.properties.zero_padding_outputs",
+              "frozen_notes_refund.properties.sparse_profile",
+              "frozen_notes_refund.properties.sparse_batch_accepted"
             ],
             "kernel_axioms": {
               "frozen_notes_refund.properties.zero_padding_outputs": [
                 "propext",
                 "Quot.sound"
+              ],
+              "frozen_notes_refund.properties.sparse_profile": [
+                "propext"
+              ],
+              "frozen_notes_refund.properties.sparse_batch_accepted": [
+                "propext",
+                "Quot.sound"
               ]
             },
-            "source_sha256": "12e94c0d07d8b7b3dc288c9341905bac72ebb359f7ddb4b6b300d57fc4b349cd",
-            "checked": "Every original slot with amount zero has public return zero at the same slot.",
-            "open": "The circuit checks each slot using its own amount. The SDK requires a nonempty prefix and standard padding. The missing implication is that every accepted private batch has that layout. There is no checked refutation."
+            "source_sha256": "bfc56bec54c8d8169c587071570daa4ad087f820c132858568e6a7d09c63c6bf",
+            "checked": "Every original slot with amount zero has public return zero at the same slot. The shipped program nevertheless accepts a zero-amount first slot followed by a ten-unit second slot with a nonzero public return.",
+            "open": "This kernel-checked assignment refutes the required nonempty positive-prefix layout. The current portal blocks this exact sparse public vector by accepting only a nonempty compact list of nonzero nullifiers and right-padding it with zeros before proof verification.",
+            "counterexample": {
+              "lean": "noir-projects/frozen_notes_refund/proofs/property_5/SparseCounterexample.lean",
+              "source_sha256": "92a310791a2682f50343f68bce2a2392c1fcc94103da4e5017dac0ead0aea69e",
+              "input_sha256": "43cf3903330f690311f9985751b9ae5408c6f97d59e4a6f38dcc3bd8a7151f18",
+              "witness_sha256": "3a4bd373b1ed7bb4fdca80ce28f43cbf177faa39f4dd99145535b1520b50b380",
+              "profile": "slot 0 amount and return are zero; slot 1 amount is 10 and its return is nonzero",
+              "raw_verifier": "accepted on the lower side by the certified shipped ACIR program",
+              "current_portal": "blocked by compact nonzero nullifier construction and proof verification"
+            }
           },
           "P6.1": {
             "file_id": 6,
@@ -1577,7 +1614,8 @@
         "property_counts": {
           "soundness": {
             "verified": 2,
-            "partially verified": 8
+            "partially verified": 7,
+            "disproven": 1
           },
           "completeness": {
             "verified": 2,
@@ -1587,7 +1625,7 @@
       }
     },
     "compiler_correspondence": {
-      "status": "Open assumption approved for this audit",
+      "status": "Open assumption approved for this agent review",
       "scope": "All three shipped artifacts",
       "statement": "For each opcode and ABI binding used by these artifacts, the intended semantics of Noir 1.0.0-rc.3+5a7ee9bf5ed8973076df7bb0d2b723024db09ae7 agree with the corresponding acir-lean model for Noir 1.0.0+275d3ab1a5c916c6ea73e8d6b943f685f574500c."
     },
@@ -1605,7 +1643,8 @@
     "counts": {
       "soundness": {
         "verified": 6,
-        "partially verified": 21
+        "partially verified": 19,
+        "disproven": 2
       },
       "completeness": {
         "verified": 6,
@@ -1632,6 +1671,6 @@
       "frozen_deposits_refund": "Passed with fresh property modules and the recorded certificates and ABI dependencies",
       "frozen_notes_refund": "Passed with fresh property modules and the recorded certificates and ABI dependencies"
     },
-    "workflow_boundary": "The pending stage-5 refutation step for the canonical batch layout calls for constructing and checking an accepted violating assignment for the shipped refund program. No such assignment is part of this audit. Ideal claims are retained and no row is reported as disproven."
+    "workflow_boundary": "The canonical batch-layout claims for frozen deposits and frozen notes are disproven by kernel-checked accepted sparse assignments to the shipped programs. The current portal blocks those sparse public vectors by independently constructing a compact nonzero nullifier prefix. All other partial rows retain their recorded open implications."
   }
 }

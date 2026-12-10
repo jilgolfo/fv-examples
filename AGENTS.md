@@ -12,7 +12,7 @@ Use Git, Python 3, Lean 4.35.0, Lake, gzip and base64. The importer and library 
 
 ## Replay a translation
 
-From the audit root, set `OXIDE_SOURCE` to an Oxide checkout containing commit `71a9b78c6e3f76a0cf3033ea104d07c59abf01bc` and `ACIR_LEAN_SOURCE` to the clean pinned tool checkout. Run this command with the desired refund package name.
+From the agent review root, set `OXIDE_SOURCE` to an Oxide checkout containing commit `71a9b78c6e3f76a0cf3033ea104d07c59abf01bc` and `ACIR_LEAN_SOURCE` to the clean pinned tool checkout. Run this command with the desired refund package name.
 
 ```bash
 python3 helper/global/replay_translation.py unprocessed_deposit_refund \
@@ -45,4 +45,4 @@ python3 noir-projects/shared_proof_support/properties/helper/global/replay.py un
   --acir-lean "$ACIR_LEAN_SOURCE"
 ```
 
-The other entries use their package names. Each run compiles the property sources and their shared proof modules in an empty module directory, reuses the already checked translation and satisfiability dependencies, and queries the kernel for every public property theorem. The process exits zero on success. Compare the printed declarations with the per-entry records in [build-parameters.json](build-parameters.json). The [audit report](README.md) lists the proved claims and remaining obligations.
+The other entries use their package names. Each run compiles the property sources and their shared proof modules in an empty module directory, reuses the already checked translation and satisfiability dependencies, and queries the kernel for every public property theorem. The process exits zero on success. Compare the printed declarations with the per-entry records in [build-parameters.json](build-parameters.json). The [agent review report](README.md) lists the proved claims and remaining obligations.

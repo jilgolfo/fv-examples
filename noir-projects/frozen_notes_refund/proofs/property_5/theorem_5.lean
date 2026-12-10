@@ -1,4 +1,5 @@
 import frozen_notes_refund.proofs.satisfiability.Relation
+import frozen_notes_refund.proofs.property_5.SparseCounterexample
 import shared_proof_support.RefundSlots
 
 namespace frozen_notes_refund.properties
@@ -8,6 +9,9 @@ set_option maxRecDepth 100000
 
 /-- Original ABI amount and public return witness at each slot, in order. -/
 def paddingPositions : List (Nat × Nat) := [(61, 2415), (153, 2416), (245, 2417), (337, 2418), (429, 2419), (521, 2420), (613, 2421), (705, 2422), (797, 2423), (889, 2424), (981, 2425), (1073, 2426), (1165, 2427), (1257, 2428), (1349, 2429), (1441, 2430), (1533, 2431), (1625, 2432), (1717, 2433), (1809, 2434)]
+
+/-- A necessary consequence of the specified nonempty positive-prefix layout. -/
+def hasLeadingActiveSlot (σ : Assignment) : Prop := (σ 61).val > 0
 
 /-- Any slot of zero amount returns zero, for every accepted assignment. -/
 theorem zero_padding_outputs (σ : Assignment) (h : Cert.program.accepts .upper σ) :
@@ -35,5 +39,23 @@ theorem zero_padding_outputs (σ : Assignment) (h : Cert.program.accepts .upper 
   · exact padding (pp := Cert.parts) h [(67, 157), (67, 158), (67, 159)] [(67, 162)] 8 1625 15771 15772 15774 15084 2432 115 160 rfl rfl rfl
   · exact padding (pp := Cert.parts) h [(71, 63), (71, 64), (71, 65)] [(71, 68)] 8 1717 16486 16487 16489 15799 2433 115 161 rfl rfl rfl
   · exact padding (pp := Cert.parts) h [(74, 169), (74, 170), (74, 171)] [(74, 174)] 8 1809 17201 17202 17204 16514 2434 115 162 rfl rfl rfl
+
+/-- The shipped program accepts an empty first slot followed by an active second slot. -/
+theorem sparse_profile :
+    (frozen_notes_refund.proofs.property_5.SparseCounterexample.assignment 61).val = 0 ∧
+    (frozen_notes_refund.proofs.property_5.SparseCounterexample.assignment 153).val = 10 ∧
+    (frozen_notes_refund.proofs.property_5.SparseCounterexample.assignment 2415).val = 0 ∧
+    (frozen_notes_refund.proofs.property_5.SparseCounterexample.assignment 2416).val ≠ 0 := by
+  decide +kernel
+
+/-- Refutation of the specified nonempty positive-prefix requirement. -/
+theorem sparse_batch_accepted :
+    Cert.program.accepts .lower
+        frozen_notes_refund.proofs.property_5.SparseCounterexample.assignment ∧
+    ¬ hasLeadingActiveSlot
+        frozen_notes_refund.proofs.property_5.SparseCounterexample.assignment := by
+  refine ⟨frozen_notes_refund.proofs.property_5.SparseCounterexample.accepted, ?_⟩
+  rw [hasLeadingActiveSlot, sparse_profile.1]
+  exact Nat.not_lt_zero 0
 
 end frozen_notes_refund.properties

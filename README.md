@@ -13,21 +13,21 @@
 - Every accepted refund has a 128-bit public amount and a nonzero executor. The original operands of the initial range checks meet their declared bounds. Both 30-level archive openings use the same path and the position in the original serialized header. One opens the header hash to the public frozen root. The other opens zero to the header’s previous archive root.
 - The migration digest binds the public executor and payload. The master public-key commitment matches the scalar multiplication when both original scalar limbs fit in 128 bits. The complete account and signature checks remain open.
 - In the single-deposit entry, the comparison holds on the original inbox position and cursor under their specified bounds. The single public return is the token-siloed nullifier derived from the message and both key limbs. For every prescribed return of that form, Lean constructs the entire lower-side hash-and-return fragment with the ABI fixed.
-- In both batch entries, the public amount equals the ordinary integer sum of all original slots. Each summand and each prefix sum fits in 128 bits. For any valid total, Lean constructs all subtotal witnesses while preserving the original ABI. A slot of amount zero returns zero. The claims about canonical prefix order, every item’s provenance, non-spend and distinct active returns remain open.
+- In both batch entries, the public amount equals the ordinary integer sum of all original slots. Each summand and each prefix sum fits in 128 bits. For any valid total, Lean constructs all subtotal witnesses while preserving the original ABI. A slot of amount zero returns zero. The canonical prefix claim is disproven by an accepted sparse assignment with slot 0 empty and slot 1 active. The claims about every item’s provenance, non-spend and distinct active returns remain open.
 
 ## Coverage by direction
 
 “Verified” means the full listed obligation has a checked declaration in the pinned model. Partial credit requires a checked proper part or a result with an explicit input restriction. “Pending” means the listed claim has no credited proof. Each index counts the whole-circuit implication as its own row. Entry satisfiability is counted separately.
 
-| Circuit | Direction | Verified | Partially verified | Pending |
-| --- | --- | ---: | ---: | ---: |
-| Unprocessed deposit | Soundness | 2 | 5 | 0 |
-| Unprocessed deposit | Completeness | 2 | 5 | 0 |
-| Frozen deposits | Soundness | 2 | 8 | 0 |
-| Frozen deposits | Completeness | 2 | 8 | 0 |
-| Frozen notes | Soundness | 2 | 8 | 0 |
-| Frozen notes | Completeness | 2 | 8 | 0 |
-| **All entries** | **Both directions** | **12** | **42** | **0** |
+| Circuit | Direction | Verified | Partially verified | Disproven | Pending |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Unprocessed deposit | Soundness | 2 | 5 | 0 | 0 |
+| Unprocessed deposit | Completeness | 2 | 5 | 0 | 0 |
+| Frozen deposits | Soundness | 2 | 7 | 1 | 0 |
+| Frozen deposits | Completeness | 2 | 8 | 0 | 0 |
+| Frozen notes | Soundness | 2 | 7 | 1 | 0 |
+| Frozen notes | Completeness | 2 | 8 | 0 | 0 |
+| **All entries** | **Both directions** | **12** | **40** | **2** | **0** |
 
 ## Shipped bytes and trust
 
@@ -37,8 +37,8 @@ The checked artifacts are the exact JSON programs in the archived Oxide distribu
 
 Soundness starts with an arbitrary assignment accepted on the model’s upper side. Completeness constructs an assignment on its lower side. The two sides capture uncertainty in backend behavior for operations with preconditions. Some partial slot theorems also take the BN254 no-zero-divisors law as an explicit hypothesis. The per-row trust reports list the hypotheses and transitive Lean axioms for each credited declaration. External state authentication, acceptance by the deployed verifier, portal nullifier consumption and actual payment remain outside the circuit proofs. [Portal implementation](https://github.com/aztec-labs-eng/oxide/blob/71a9b78c6e3f76a0cf3033ea104d07c59abf01bc/l1-contracts/src/core/OxidePortal.sol)
 
-## Audit status and replay
+## Agent review status and replay
 
-The property review is incomplete. In particular, the SDK’s canonical batch layout and the portal’s checks on active nullifiers impose requirements beyond the slot guarantees proved here. The canonical-layout rows are flagged for further consideration. The skill’s refutation step for those rows calls for an accepted violating assignment against the shipped refund program. Those rows remain open for the original ideal specification. Universal completeness still requires a single compatible witness for every valid refund, including both signature modes. No row has a certified refutation.
+The property review is incomplete. The two canonical-layout rows are disproven at the circuit boundary. Each shipped batch program accepts a sparse assignment with the first slot empty and the second slot active. This is exploitable through the raw verifier if an integration accepts the circuit public vector directly and pays from that result. The pinned portal is not exploitable by this checked construction even when the SDK is malicious. It independently rejects empty and zero nullifiers, constructs a contiguous nonzero prefix with a zero suffix, requires a registered TEE signature over that vector, and verifies the proof against it. Arbitrary ignored private fields in zero-amount slots remain informational witness malleability without a payout effect in the current portal. The defect is potentially high impact for a direct verifier integration that omits those checks. Universal completeness still requires a single compatible witness for every valid refund, including both signature modes.
 
 The property modules were replayed in fresh module directories against the verified translation and ABI dependencies. Release-wide trust reconciliation and the final clean release build are pending. Markdown file targets and local fragments were checked locally. Live GitHub math rendering remains unverified. [Reproduction commands](AGENTS.md) · [Verification record](build-parameters.json)
