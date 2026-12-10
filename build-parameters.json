@@ -1653,7 +1653,7 @@
     },
     "replay": "python3 noir-projects/shared_proof_support/properties/helper/global/replay.py ENTRY --acir-lean PINNED_TOOL_CHECKOUT",
     "verification": "The property modules were rebuilt in empty per-entry module directories, reusing verified certificates, ABIs, and the witness relation. Exact credited declaration inventories use Lean kernel axiom collection.",
-    "stage_6": "Release trust-boundary reconciliation pending",
+    "stage_6": "Trust-boundary reports reconciled and indexed for all three entries",
     "stage_7": "Release clean build and finalization pending",
     "rendering": "Relative Markdown paths and fragments checked locally. Live GitHub math rendering unverified.",
     "shared_sources": {
@@ -1670,6 +1670,20 @@
       "unprocessed_deposit_refund": "Passed with fresh property modules and the recorded certificates and ABI dependencies",
       "frozen_deposits_refund": "Passed with fresh property modules and the recorded certificates and ABI dependencies",
       "frozen_notes_refund": "Passed with fresh property modules and the recorded certificates and ABI dependencies"
+    },
+    "trust_boundary_indexes": {
+      "unprocessed_deposit_refund": {
+        "path": "noir-projects/unprocessed_deposit_refund/TRUSTBOUNDARY_INDEX.md",
+        "source_sha256": "a1908b4d1a016d473cfd873fd7867c470c34583fc408aeaf4f1c2bbf5ac18351"
+      },
+      "frozen_deposits_refund": {
+        "path": "noir-projects/frozen_deposits_refund/TRUSTBOUNDARY_INDEX.md",
+        "source_sha256": "3ce02398ffa62c5324c10b9a2fefdc7487cb2e6c58a8d8ecf3e11eced9a1c3e6"
+      },
+      "frozen_notes_refund": {
+        "path": "noir-projects/frozen_notes_refund/TRUSTBOUNDARY_INDEX.md",
+        "source_sha256": "96fc6d38c4c626dd7403d2256526ce602050c8374a0ce9ec0be553f16a2f10dd"
+      }
     },
     "workflow_boundary": "The canonical batch-layout claims for frozen deposits and frozen notes are disproven by kernel-checked accepted sparse assignments to the shipped programs. The current portal blocks those sparse public vectors by independently constructing a compact nonzero nullifier prefix. All other partial rows retain their recorded open implications."
   }

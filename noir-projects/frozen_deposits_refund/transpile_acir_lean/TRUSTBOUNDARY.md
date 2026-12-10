@@ -2,7 +2,7 @@
 
 ## Claim
 
-The shipped artifact at Oxide commit `71a9b78c6e3f` encodes exactly one well-formed program in the pinned acir-lean wire model. Its single constrained function, `main`, contains 24,591 opcodes. The ABI has 12 public field elements including the return. [Artifact manifest](../../pinned-noir-artifacts.json)
+The shipped artifact at Oxide commit `71a9b78c6e3f` encodes exactly one well-formed program in the pinned acir-lean wire model. Its single constrained function, `main`, contains 24,591 opcodes. The ABI has 12 public field elements including the return. [Original entry](https://github.com/aztec-labs-eng/oxide/blob/71a9b78c6e3f76a0cf3033ea104d07c59abf01bc/noir-projects/frozen_deposits_refund/src/main.nr#L30) · [Generated certificate declaration](Cert.lean#L723) · [Artifact manifest](../../pinned-noir-artifacts.json)
 
 ## Checked declarations
 
