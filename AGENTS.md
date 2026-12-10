@@ -57,3 +57,5 @@ python3 helper/global/replay_release.py \
 ```
 
 The command takes an exclusive finalization lock, applies the documented `ACIR_SANDBOX=auto` fallback when the caller has not selected another mode, stops at the first failed phase, and stores its logs under `.agent/v001/logs/final-release/`. Success ends with `release replay passed: 105 credited declarations`.
+
+If the process was interrupted after a phase completed and the tracked inputs still match, add `--resume` to reuse the recorded final-release checkpoints.

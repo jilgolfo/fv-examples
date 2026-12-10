@@ -152,19 +152,22 @@ def parse_axioms(text, declaration):
 def query_translation_axioms(tool, log):
     query = RUN / "work/final-release/TranslationAxioms.lean"
     query.parent.mkdir(parents=True, exist_ok=True)
-    lines = []
+    imports = []
+    queries = []
     declarations = []
     for entry in ENTRIES:
         namespace = f"{entry}.transpile_acir_lean"
-        lines += [f"import {namespace}.Cert", f"import {namespace}.ABI"]
+        imports += [f"import {namespace}.Cert", f"import {namespace}.ABI"]
         for short in RECORD["translation_preflight"]["entries"][entry]["kernel_axioms"]:
             declaration = f"{namespace}.{short}"
             declarations.append((entry, short, declaration))
-            lines.append(f"#print axioms {declaration}")
-    query.write_text("\n".join(lines) + "\n")
+            queries.append(f"#print axioms {declaration}")
+    query.write_text("\n".join(imports + queries) + "\n")
     env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, [RUN / "build/modules", tool / ".lake/build/lib/lean"])))
-    text = output("lean", query, cwd=tool, env=env)
+    process = subprocess.run(("lean", query), cwd=tool, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    text = process.stdout.decode()
     log.write_text(text)
+    process.check_returncode()
     for entry, short, declaration in declarations:
         expected = RECORD["translation_preflight"]["entries"][entry]["kernel_axioms"][short]
         if parse_axioms(text, declaration) != expected:
@@ -195,6 +198,7 @@ def main():
     parser.add_argument("--oxide", required=True, type=Path)
     parser.add_argument("--acir-lean", required=True, type=Path)
     parser.add_argument("--rebuild", action="store_true", help="rerun even if a matching passed record exists")
+    parser.add_argument("--resume", action="store_true", help="reuse completed phases from matching final-release storage")
     args = parser.parse_args()
 
     existing = RECORD.get("finalization")
@@ -220,10 +224,10 @@ def main():
         credited, dispositions = validate_inventory()
         work = RUN / "work/final-release"
         logs = RUN / "logs/final-release"
-        if work.exists() or logs.exists():
+        if (work.exists() or logs.exists()) and not args.resume:
             raise ValueError("final-release storage is not empty")
-        work.mkdir(parents=True)
-        logs.mkdir(parents=True)
+        work.mkdir(parents=True, exist_ok=args.resume)
+        logs.mkdir(parents=True, exist_ok=args.resume)
         replay_env = dict(os.environ)
         replay_env.setdefault("ACIR_SANDBOX", "auto")
 
@@ -231,11 +235,24 @@ def main():
                               "AcirLib.Gadgets.IsZero", "AcirLib.Gadgets.Radix", "AcirLib.Gadgets.Swap",
                               "AcirLib.Gadgets.Compare", "AcirLib.Gadgets.TruncField", "AcirLib.Gadgets.Overflow",
                               "AcirLib.Opcode", "AcirLib.Linear"]
-        run_logged(dependency_command, logs / "dependency-build.log", cwd=tool, env=replay_env)
+        dependency_log = logs / "dependency-build.log"
+        if not (args.resume and dependency_log.is_file() and "Build completed successfully" in dependency_log.read_text()):
+            run_logged(dependency_command, dependency_log, cwd=tool, env=replay_env)
 
         translation = {entry: [sys.executable, str(ROOT / "helper/global/replay_translation.py"), entry,
                                "--oxide", str(oxide), "--acir-lean", str(tool)] for entry in ENTRIES}
-        run_parallel_phase("translation", translation, logs, replay_env)
+        translation_complete = args.resume
+        for entry in ENTRIES:
+            log = logs / f"{entry}-translation.log"
+            namespace = Path(*f"{entry}.transpile_acir_lean".split("."))
+            expected_objects = [(RUN / "build/modules" / namespace / name).with_suffix(".olean")
+                                for name in ("Cert", "Names", "ABI")]
+            translation_complete = translation_complete and log.is_file() and "certificate ok:" in log.read_text()
+            translation_complete = translation_complete and all(path.is_file() for path in expected_objects)
+        if not translation_complete:
+            run_parallel_phase("translation", translation, logs, replay_env)
+        else:
+            print("translation checkpoints reused: all entries", flush=True)
         query_translation_axioms(tool, logs / "translation-axioms.log")
 
         satisfiability = {entry: [sys.executable, str(ROOT / "noir-projects/shared_proof_support/satisfiability/helper/global/replay.py"),
@@ -269,6 +286,7 @@ def main():
             "dependency_build": "Pinned acir-lean checkout and matching local Lake objects reused; Lake checked and built any missing targets",
             "certificate_sandbox": "ACIR_SANDBOX=auto; nested bwrap is unavailable on the replay host",
             "fresh_formalization_storage": True,
+            "resumed_matching_checkpoints": args.resume,
             "logs": str(logs.relative_to(ROOT)),
         }
         (logs / "result.json").write_text(json.dumps(result, indent=2) + "\n")
