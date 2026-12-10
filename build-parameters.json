@@ -1654,7 +1654,7 @@
     "replay": "python3 noir-projects/shared_proof_support/properties/helper/global/replay.py ENTRY --acir-lean PINNED_TOOL_CHECKOUT",
     "verification": "The property modules were rebuilt in empty per-entry module directories, reusing verified certificates, ABIs, and the witness relation. Exact credited declaration inventories use Lean kernel axiom collection.",
     "stage_6": "Trust-boundary reports reconciled and indexed for all three entries",
-    "stage_7": "Release clean build and finalization pending",
+    "stage_7": "Clean release replay passed; README finalized from the recorded result",
     "rendering": "Relative Markdown paths and fragments checked locally. Live GitHub math rendering unverified.",
     "shared_sources": {
       "noir-projects/shared_proof_support/RefundArithmetic.lean": "3757e3bdc6feb198bf584c848b369c771ff128afd91b5c9c081e406d2a71dd52",
@@ -1686,5 +1686,47 @@
       }
     },
     "workflow_boundary": "The canonical batch-layout claims for frozen deposits and frozen notes are disproven by kernel-checked accepted sparse assignments to the shipped programs. The current portal blocks those sparse public vectors by independently constructing a compact nonzero nullifier prefix. All other partial rows retain their recorded open implications."
+  },
+  "finalization": {
+    "status": "passed",
+    "tested_revision": "48eb25f0c241e5ad2cd38a4c5f46bc0bd6ae636d",
+    "oxide_revision": "71a9b78c6e3f76a0cf3033ea104d07c59abf01bc",
+    "acir_lean_revision": "7c69f219ae69c395865fd2a0ed731f877591306f",
+    "toolchain": "Lean 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "lake": "Lake 5.0.0-src+eb6cafb",
+    "completed_at_utc": "2026-12-10T11:39:23.037140+00:00",
+    "commands": {
+      "dependency_build": "lake build acir-lean AcirLib.Witness AcirLib.Gadgets.Bool AcirLib.Gadgets.IsZero AcirLib.Gadgets.Radix AcirLib.Gadgets.Swap AcirLib.Gadgets.Compare AcirLib.Gadgets.TruncField AcirLib.Gadgets.Overflow AcirLib.Opcode AcirLib.Linear",
+      "release_replay": "python3 helper/global/replay_release.py --oxide OXIDE_SOURCE --acir-lean ACIR_LEAN_SOURCE --rebuild --resume"
+    },
+    "declaration_counts": {
+      "translation_and_abi": 24,
+      "satisfiability_and_profiles": 6,
+      "credited_properties": 75,
+      "total_credited": 105
+    },
+    "dispositions": {
+      "soundness": {
+        "verified": 6,
+        "partially verified": 19,
+        "disproven": 2
+      },
+      "completeness": {
+        "verified": 6,
+        "partially verified": 21
+      }
+    },
+    "dependency_build": "Pinned acir-lean checkout and matching local Lake objects reused; Lake checked and built any missing targets",
+    "certificate_sandbox": "ACIR_SANDBOX=auto; nested bwrap was unavailable on the replay host",
+    "fresh_formalization_storage": true,
+    "resumed_matching_checkpoints": true,
+    "logs": ".agent/v001/logs/final-release",
+    "initial_interruption": {
+      "revision": "59c703b16463e52239e9fa6f4fca783b9f714763",
+      "affected_target": "aggregate translation axiom query",
+      "expected": "all imports precede the axiom queries",
+      "observed": "the replay wrapper interleaved later imports with #print commands",
+      "disposition": "wrapper corrected; all three completed translation checkpoints reused; no satisfiability or property job had started"
+    }
   }
 }
