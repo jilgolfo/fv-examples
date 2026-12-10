@@ -107,7 +107,7 @@ def run_logged(command, log, cwd=None, env=None):
         raise subprocess.CalledProcessError(process.returncode, command)
 
 
-def run_parallel_phase(name, commands, logs):
+def run_parallel_phase(name, commands, logs, env=None):
     processes = {}
     handles = {}
     try:
@@ -115,7 +115,7 @@ def run_parallel_phase(name, commands, logs):
             log = logs / f"{entry}-{name}.log"
             handle = log.open("wb")
             handles[entry] = handle
-            processes[entry] = subprocess.Popen(command, cwd=ROOT, stdout=handle, stderr=subprocess.STDOUT)
+            processes[entry] = subprocess.Popen(command, cwd=ROOT, env=env, stdout=handle, stderr=subprocess.STDOUT)
         remaining = set(processes)
         while remaining:
             for entry in tuple(remaining):
@@ -224,25 +224,27 @@ def main():
             raise ValueError("final-release storage is not empty")
         work.mkdir(parents=True)
         logs.mkdir(parents=True)
+        replay_env = dict(os.environ)
+        replay_env.setdefault("ACIR_SANDBOX", "auto")
 
         dependency_command = ["lake", "build", "acir-lean", "AcirLib.Witness", "AcirLib.Gadgets.Bool",
                               "AcirLib.Gadgets.IsZero", "AcirLib.Gadgets.Radix", "AcirLib.Gadgets.Swap",
                               "AcirLib.Gadgets.Compare", "AcirLib.Gadgets.TruncField", "AcirLib.Gadgets.Overflow",
                               "AcirLib.Opcode", "AcirLib.Linear"]
-        run_logged(dependency_command, logs / "dependency-build.log", cwd=tool)
+        run_logged(dependency_command, logs / "dependency-build.log", cwd=tool, env=replay_env)
 
         translation = {entry: [sys.executable, str(ROOT / "helper/global/replay_translation.py"), entry,
                                "--oxide", str(oxide), "--acir-lean", str(tool)] for entry in ENTRIES}
-        run_parallel_phase("translation", translation, logs)
+        run_parallel_phase("translation", translation, logs, replay_env)
         query_translation_axioms(tool, logs / "translation-axioms.log")
 
         satisfiability = {entry: [sys.executable, str(ROOT / "noir-projects/shared_proof_support/satisfiability/helper/global/replay.py"),
                                   entry, "--acir-lean", str(tool)] for entry in ENTRIES}
-        run_parallel_phase("satisfiability", satisfiability, logs)
+        run_parallel_phase("satisfiability", satisfiability, logs, replay_env)
 
         properties = {entry: [sys.executable, str(ROOT / "noir-projects/shared_proof_support/properties/helper/global/replay.py"),
                               entry, "--acir-lean", str(tool)] for entry in ENTRIES}
-        run_parallel_phase("properties", properties, logs)
+        run_parallel_phase("properties", properties, logs, replay_env)
         check_replay_axioms(logs)
 
         result = {
@@ -265,6 +267,7 @@ def main():
             },
             "dispositions": dispositions,
             "dependency_build": "Pinned acir-lean checkout and matching local Lake objects reused; Lake checked and built any missing targets",
+            "certificate_sandbox": "ACIR_SANDBOX=auto; nested bwrap is unavailable on the replay host",
             "fresh_formalization_storage": True,
             "logs": str(logs.relative_to(ROOT)),
         }

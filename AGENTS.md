@@ -56,4 +56,4 @@ python3 helper/global/replay_release.py \
   --oxide "$OXIDE_SOURCE" --acir-lean "$ACIR_LEAN_SOURCE" --rebuild
 ```
 
-The command takes an exclusive finalization lock, stops at the first failed phase, and stores its logs under `.agent/v001/logs/final-release/`. Success ends with `release replay passed: 105 credited declarations`.
+The command takes an exclusive finalization lock, applies the documented `ACIR_SANDBOX=auto` fallback when the caller has not selected another mode, stops at the first failed phase, and stores its logs under `.agent/v001/logs/final-release/`. Success ends with `release replay passed: 105 credited declarations`.
