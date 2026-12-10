@@ -6,6 +6,12 @@ The shipped `frozen_deposits_refund` and `frozen_notes_refund` programs accept a
 
 The generated verifier contracts are public, stateless proof checkers. A valid sparse proof therefore returns `true` when an integration supplies its sparse public-input vector directly. Verification alone does not move funds. The consequence depends on what the caller does after accepting that result. An integration that pays the public amount without independently requiring a compact nonzero returned-nullifier prefix could treat the noncanonical proof as an authorized refund.
 
+## Conditional replay exploit
+
+A vulnerable direct consumer commonly has the following shape: verify the proof, scan returned nullifiers until the first zero padding value, mark the scanned nullifiers as spent and pay the public refund amount. With the accepted sparse vector `[0, N, 0, ...]`, such a consumer stops at slot 0 and records no nullifier even though the proof's public amount includes the active item in slot 1. It can then pay the amount and accept the same proof again, or leave the underlying item available to another refund path.
+
+The E2E PoC establishes the cryptographic prerequisite: a real proof with that sparse public vector is accepted by the deployed raw verifier. A payout or replay PoC requires a concrete consumer with the vulnerable post-verification logic; no such production consumer exists in the pinned repository. A safe consumer must reject an empty first return, reject every hole before a later nonzero return, reject duplicate or previously consumed returns, atomically consume all active returns before value transfer, and bind the amount, executor and domain fields used for payment to the verified public vector.
+
 ## Pinned repository call graph
 
 The pinned Oxide production code has one consumer of each batch verifier. `OxidePortal.refundFrozenNotes` and `OxidePortal.refundFrozenDeposits` rebuild the full public vector and then call the corresponding verifier. No other production contract or TypeScript service in the pinned repository consumes a successful verifier result to authorize value transfer. [Notes verifier call](https://github.com/aztec-labs-eng/oxide/blob/71a9b78c6e3f76a0cf3033ea104d07c59abf01bc/l1-contracts/src/core/OxidePortal.sol#L203-L249) · [Deposits verifier call](https://github.com/aztec-labs-eng/oxide/blob/71a9b78c6e3f76a0cf3033ea104d07c59abf01bc/l1-contracts/src/core/OxidePortal.sol#L256-L300)
