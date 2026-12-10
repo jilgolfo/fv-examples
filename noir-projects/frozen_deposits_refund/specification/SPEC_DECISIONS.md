@@ -2,7 +2,7 @@
 
 [Circuit specification](SPECIFICATION.md)
 
-The agent review selected these interpretations. Owner review of these decisions is pending.
+The agent review selected these interpretations. Owner review is pending for all 12 gap decisions.
 
 ## 1. Coverage of the specification
 

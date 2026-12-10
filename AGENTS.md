@@ -46,3 +46,14 @@ python3 noir-projects/shared_proof_support/properties/helper/global/replay.py un
 ```
 
 The other entries use their package names. Each run compiles the property sources and their shared proof modules in an empty module directory, reuses the already checked translation and satisfiability dependencies, and queries the kernel for every public property theorem. The process exits zero on success. Compare the printed declarations with the per-entry records in [build-parameters.json](build-parameters.json). The [agent review report](README.md) lists the proved claims and remaining obligations.
+
+## Replay
+
+To regenerate all three translations from the shipped artifacts, compile every published satisfiability and property proof in fresh formalization storage, and compare the kernel axiom inventories with the release record, run this from a clean checkout.
+
+```bash
+python3 helper/global/replay_release.py \
+  --oxide "$OXIDE_SOURCE" --acir-lean "$ACIR_LEAN_SOURCE" --rebuild
+```
+
+The command takes an exclusive finalization lock, stops at the first failed phase, and stores its logs under `.agent/v001/logs/final-release/`. Success ends with `release replay passed: 105 credited declarations`.
