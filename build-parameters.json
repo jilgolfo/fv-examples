@@ -111,7 +111,8 @@
               "Quot.sound"
             ],
             "source": "noir-projects/unprocessed_deposit_refund/proofs/satisfiability/Example.lean"
-          }
+          },
+          "portable_replay_status": "Passed for the witness, lower-side satisfiable theorem and example profile"
         },
         "properties": {
           "P1.1": {
@@ -530,7 +531,8 @@
               "Quot.sound"
             ],
             "source": "noir-projects/frozen_deposits_refund/proofs/satisfiability/Example.lean"
-          }
+          },
+          "portable_replay_status": "Passed for the witness, lower-side satisfiable theorem and example profile"
         },
         "properties": {
           "P1.1": {
@@ -1080,7 +1082,8 @@
               "Quot.sound"
             ],
             "source": "noir-projects/frozen_notes_refund/proofs/satisfiability/Example.lean"
-          }
+          },
+          "portable_replay_status": "Passed for the witness, lower-side satisfiable theorem and example profile"
         },
         "properties": {
           "P1.1": {
