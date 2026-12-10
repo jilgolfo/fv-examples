@@ -24,3 +24,14 @@ The other entries are `frozen_deposits_refund` and `frozen_notes_refund`. Replay
 ## Compiler correspondence
 
 The kernel statements use the acir-lean semantics pinned above. Applying them to the intended opcode behavior of the shipped Noir `1.0.0-rc.3` programs requires the compiler correspondence assumption in the [build record](build-parameters.json). The certificate establishes the program bytes. Acceptance and the refund requirements have separate proof obligations.
+
+## Replay satisfiability
+
+After replaying a translation, compile its concrete witness, ABI relation and existential theorem with the same tool checkout.
+
+```bash
+python3 noir-projects/shared_proof_support/satisfiability/helper/global/replay.py unprocessed_deposit_refund \
+  --acir-lean "$ACIR_LEAN_SOURCE"
+```
+
+The other two entries use the same command with the corresponding package name. Successful replay exits zero and prints the axioms of the package's `satisfiable` theorem. The concrete assignments are in the tracked `Witness.lean` modules.

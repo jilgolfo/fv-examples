@@ -84,7 +84,26 @@
           "sha256_compression": 13
         },
         "kernel_certificate": "verified",
-        "satisfiability": "pending",
+        "satisfiability": {
+          "status": "kernel checked",
+          "runtime": "@aztec-foundation/noir-noir_js@6.0.0",
+          "candidate": "Ten units, project test fallback signature, one active item",
+          "assignment_values": 11068,
+          "opcode_groups": 65,
+          "public_vector_length": 10,
+          "kernel_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "witness_sha256": "67d4d50a388c42dc8c0b92ae81306ba92c045699d1926ae3ebd6940ac3229003",
+          "input_json_sha256": "08eca3c8eb21cc3a02bf157c14de89dea162b6780d448ebf94bc4dc753727cfe",
+          "replay": "python3 noir-projects/shared_proof_support/satisfiability/helper/global/replay.py unprocessed_deposit_refund --acir-lean PINNED_TOOL_CHECKOUT",
+          "module_sha256": {
+            "Relation.lean": "04df0df31045c2d5e181c118c381d5ec8a33924432c24845b991fc2274d15b10",
+            "Witness.lean": "4313d4e0ea609768517aab1a141519c1beb4430d61ea8283215b8b31cdb9e27d",
+            "theorem.lean": "4bab0b64bf6d72340388637607b534f404aaa486786108ef3a2421415d64ba6d"
+          }
+        },
         "properties": "pending",
         "kernel_axioms": {
           "Cert.program": [],
@@ -150,7 +169,26 @@
           "sha256_compression": 33
         },
         "kernel_certificate": "verified",
-        "satisfiability": "pending",
+        "satisfiability": {
+          "status": "kernel checked",
+          "runtime": "@aztec-foundation/noir-noir_js@6.0.0",
+          "candidate": "Ten units, project test fallback signature, one active item",
+          "assignment_values": 22719,
+          "opcode_groups": 123,
+          "public_vector_length": 12,
+          "kernel_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "witness_sha256": "cba68da44aa4bd54b917d638de31aebd3af467433213d318c27daf3b4c00ebd0",
+          "input_json_sha256": "fb705ad25c846f6eabca03c8ddea4dc5b90bc40123460acce616f7dd753b8514",
+          "replay": "python3 noir-projects/shared_proof_support/satisfiability/helper/global/replay.py frozen_deposits_refund --acir-lean PINNED_TOOL_CHECKOUT",
+          "module_sha256": {
+            "Relation.lean": "80fdf16a1558e4af125bde0af5da9c05bafbfed9feda8be1f5ced010e6d9aaff",
+            "Witness.lean": "58afd108d3b436615fc01ac6dc0af206aef32b44317ad43ffac169212bc2310c",
+            "theorem.lean": "aec57fdf8a8924750a01d37e72d2b1e70b4c3d2cc138be8646ebcb2d4d472663"
+          }
+        },
         "properties": "pending",
         "kernel_axioms": {
           "Cert.program": [],
@@ -218,7 +256,26 @@
           "sha256_compression": 8
         },
         "kernel_certificate": "verified",
-        "satisfiability": "pending",
+        "satisfiability": {
+          "status": "kernel checked",
+          "runtime": "@aztec-foundation/noir-noir_js@6.0.0",
+          "candidate": "Ten units, project test fallback signature, one active item",
+          "assignment_values": 29260,
+          "opcode_groups": 116,
+          "public_vector_length": 28,
+          "kernel_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "witness_sha256": "c19b8195eedaca4637519f108d24df0f813d5f395876a5993c0701610afe9f9f",
+          "input_json_sha256": "01e117de64fecf9689a1b769848e76371729c3b62b8cda102ebc37e242d84ec1",
+          "replay": "python3 noir-projects/shared_proof_support/satisfiability/helper/global/replay.py frozen_notes_refund --acir-lean PINNED_TOOL_CHECKOUT",
+          "module_sha256": {
+            "Relation.lean": "6dfcfd13112e7a9319fa4977876d283828d186b64b7eb9bffc67f46b1a3347a8",
+            "Witness.lean": "c0618ff9e00ea99677a3b83a84ee8f956e212ebdb81c96905b5ac17c1e7d2a5b",
+            "theorem.lean": "66756138373f1143f521e8f57c5a4fcf5cd6267ad929080870e8ead16bc2831a"
+          }
+        },
         "properties": "pending",
         "kernel_axioms": {
           "Cert.program": [],
