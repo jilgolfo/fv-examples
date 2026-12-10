@@ -52,5 +52,84 @@
     "filename": "refund-circuit-spec-status.md",
     "sha256": "be0c3a42547b9e98cec0cddd40e18903829bffd6169b896862ca7d79b27c5ed6",
     "role": "Locator for specification sources and gaps"
+  },
+  "translation_preflight": {
+    "status": "Awaiting a decision on compiler semantics at stage 2",
+    "tool_supported_noir": "1.0.0+275d3ab1a5c916c6ea73e8d6b943f685f574500c",
+    "lean": "4.35.0",
+    "entries": {
+      "unprocessed_deposit_refund": {
+        "artifact_sha256": "12daeb3c1dd98ec41a36989fad3ecc67dd4bc51e5b95a8bdcf2c7f5d2146198b",
+        "artifact_noir": "1.0.0-rc.3+5a7ee9bf5ed8973076df7bb0d2b723024db09ae7",
+        "inner_sha256": "ba7bbe31d7fd3d940af50938a0bfbc4553e40c60e8dc6f220cc8a33bf9b867f6",
+        "inner_bytes": 1848953,
+        "functions": 1,
+        "structural_check": true,
+        "opcode_counts": {
+          "and": 1,
+          "assert_zero": 6721,
+          "brillig_call": 1587,
+          "ecdsa_secp256r1": 1,
+          "embedded_curve_add": 1,
+          "memory_init": 11,
+          "memory_op": 184,
+          "multi_scalar_mul": 3,
+          "poseidon2_permutation": 91,
+          "range": 4311,
+          "sha256_compression": 13
+        },
+        "kernel_certificate": "pending",
+        "satisfiability": "pending",
+        "properties": "pending"
+      },
+      "frozen_deposits_refund": {
+        "artifact_sha256": "3aff97b5c712cbc1b1397e154767d0a92be7d28c7b4ca21c8c184849c654c14a",
+        "artifact_noir": "1.0.0-rc.3+5a7ee9bf5ed8973076df7bb0d2b723024db09ae7",
+        "inner_sha256": "f7b8cf0fee4caa0a4e8f124c7708caf64c390f63620c546ccbc8ee71a8d9d0bc",
+        "inner_bytes": 3675076,
+        "functions": 1,
+        "structural_check": true,
+        "opcode_counts": {
+          "and": 1,
+          "assert_zero": 14131,
+          "brillig_call": 2808,
+          "ecdsa_secp256r1": 1,
+          "embedded_curve_add": 1,
+          "memory_init": 11,
+          "memory_op": 184,
+          "multi_scalar_mul": 3,
+          "poseidon2_permutation": 498,
+          "range": 6920,
+          "sha256_compression": 33
+        },
+        "kernel_certificate": "pending",
+        "satisfiability": "pending",
+        "properties": "pending"
+      },
+      "frozen_notes_refund": {
+        "artifact_sha256": "1268f69d20ceb9d81ad1ee058c615fd5c90ec197157720300c8d627692845365",
+        "artifact_noir": "1.0.0-rc.3+5a7ee9bf5ed8973076df7bb0d2b723024db09ae7",
+        "inner_sha256": "0b395d3ef9e650bdeaa8bba028773ac6f94ac048f204d730c9dc5ee727a12985",
+        "inner_bytes": 3210021,
+        "functions": 1,
+        "structural_check": true,
+        "opcode_counts": {
+          "and": 1,
+          "assert_zero": 13131,
+          "brillig_call": 1665,
+          "ecdsa_secp256r1": 1,
+          "embedded_curve_add": 1,
+          "memory_init": 11,
+          "memory_op": 184,
+          "multi_scalar_mul": 3,
+          "poseidon2_permutation": 1908,
+          "range": 6250,
+          "sha256_compression": 8
+        },
+        "kernel_certificate": "pending",
+        "satisfiability": "pending",
+        "properties": "pending"
+      }
+    }
   }
 }
