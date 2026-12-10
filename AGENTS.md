@@ -8,12 +8,19 @@ The [build record](build-parameters.json) identifies the source revision, packag
 
 ## Prerequisites
 
-Initialization used Git 2.54.0. Check the installed version with `git --version`.
+Use Git, Python 3, Lean 4.35.0, Lake, gzip and base64. The importer and library must come from acir-lean commit `7c69f219ae69c395865fd2a0ed731f877591306f`. The build reads the three archived artifacts from the pinned Oxide commit. Run `git rev-parse HEAD` in the acir-lean checkout and `lean --version` there to check its revision and toolchain. The check script uses bubblewrap by default.
 
-Check availability and compare the installed versions with those pins before replay. If a required tool is missing or mismatched, tell the user which version is needed, give the applicable installation or selection command, and ask them to install or select it before continuing.
+## Replay a translation
 
-## Replay
+From the audit root, set `OXIDE_SOURCE` to an Oxide checkout containing commit `71a9b78c6e3f76a0cf3033ea104d07c59abf01bc` and `ACIR_LEAN_SOURCE` to the clean pinned tool checkout. Run this command with the desired refund package name.
 
-This revision contains the pinned Noir source. Lean proof replay becomes available as proofs are checked.
+```bash
+python3 helper/global/replay_translation.py unprocessed_deposit_refund \
+  --oxide "$OXIDE_SOURCE" --acir-lean "$ACIR_LEAN_SOURCE"
+```
 
-Use the scoped command for the proof under review. Reserve the clean full replay for final verification. Tracked sources and pinned dependencies must suffice in a new checkout. The replay may create ignored local directories under `.agent/` and `helper/local/`.
+The other entries are `frozen_deposits_refund` and `frozen_notes_refund`. Replay checks the SHA-256 digest of the archived JSON, regenerates the certificate and ABI names, compares them with the tracked Lean files, checks the certificate against the original JSON and compiles the ABI witness equalities. Expect a `certificate ok` line and exit status zero. On this host the freshly generated certificate modules ran inside the workspace sandbox with `ACIR_SANDBOX=auto` because nested bubblewrap was unavailable.
+
+## Compiler correspondence
+
+The kernel statements use the acir-lean semantics pinned above. Applying them to the intended opcode behavior of the shipped Noir `1.0.0-rc.3` programs requires the compiler correspondence assumption in the [build record](build-parameters.json). The certificate establishes the program bytes. Acceptance and the refund requirements have separate proof obligations.

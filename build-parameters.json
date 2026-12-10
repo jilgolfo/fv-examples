@@ -23,23 +23,28 @@
     "aztec": {
       "git": "https://github.com/aztec-labs-eng/aztec-node",
       "tag": "v6.0.0",
-      "directory": "noir-projects/aztec-nr/aztec"
+      "directory": "noir-projects/aztec-nr/aztec",
+      "commit": "d2e67c1d938f06a6476dd7d4bd01e73771923dd1"
     },
     "sha256": {
       "tag": "v0.2.1",
-      "git": "https://github.com/noir-lang/sha256"
+      "git": "https://github.com/noir-lang/sha256",
+      "commit": "eab74fc10d7f049a50728e8e8f4db01280fcf922"
     },
     "base64": {
       "tag": "v0.5.1",
-      "git": "https://github.com/noir-lang/noir_base64"
+      "git": "https://github.com/noir-lang/noir_base64",
+      "commit": "82737dc95c824fccc056c35e94c81d600f33ca1d"
     },
     "keccak256": {
       "tag": "v0.1.3",
-      "git": "https://github.com/noir-lang/keccak256"
+      "git": "https://github.com/noir-lang/keccak256",
+      "commit": "f64ab3af714aa1a1e2699243037e0f11fe5bf706"
     },
     "schnorr": {
       "git": "https://github.com/noir-lang/schnorr.git",
-      "tag": "v0.4.0"
+      "tag": "v0.4.0",
+      "commit": "9995bcc45e24c9eaccabe3bcf59c36f9aedaa00c"
     }
   },
   "aztec_release": "6.0.0",
@@ -54,7 +59,7 @@
     "role": "Locator for specification sources and gaps"
   },
   "translation_preflight": {
-    "status": "Awaiting a decision on compiler semantics at stage 2",
+    "status": "All shipped artifacts certified and ABI witness equalities compiled",
     "tool_supported_noir": "1.0.0+275d3ab1a5c916c6ea73e8d6b943f685f574500c",
     "lean": "4.35.0",
     "entries": {
@@ -78,9 +83,51 @@
           "range": 4311,
           "sha256_compression": 13
         },
-        "kernel_certificate": "pending",
+        "kernel_certificate": "verified",
         "satisfiability": "pending",
-        "properties": "pending"
+        "properties": "pending",
+        "kernel_axioms": {
+          "Cert.program": [],
+          "Cert.wire_wf": [
+            "propext",
+            "Quot.sound"
+          ],
+          "Cert.encodes": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "Cert.unique": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "Cert.structure_ok": [
+            "propext"
+          ],
+          "ABI.publicParams_eq": [
+            "propext"
+          ],
+          "ABI.privateParams_eq": [
+            "propext"
+          ],
+          "ABI.returnValues_eq": [
+            "propext"
+          ]
+        },
+        "abi_witness_equalities": "verified",
+        "range_bits_max": 128,
+        "databus_blocks": 0,
+        "source_patches": [],
+        "translation_files_sha256": {
+          "ABI.lean": "c41606d81b5374cf8a40369a0bc07c5aceb532df8e719a6f22ff6aa60fe03fb7",
+          "Cert/P1.lean": "f8007b701a1f022d4db95aacaf449253d1711f2a52bbe5b14581849a427295ee",
+          "Cert/P2.lean": "c37c867489273093bc972a4890af6e579a4284afdc8f8aac14d9f1ec1f081342",
+          "Cert/P3.lean": "793220e41f7d4adb1cf895ff0e4f6600b76859c716c7c0b69cccd08fa6a2adbd",
+          "Cert/P4.lean": "d6398f5bd43bfd8de3715b1d7d0cf6de90c4200ca60aafb8c0679bd2fcda0109",
+          "Cert.lean": "bba39e62c626639b0cef21d95e90b3b853ca2237813552dc4cd67b7dc736f69a",
+          "Names.lean": "4a99027fb0e2cceffede251b74fd0ced16876abae16d7f3d13f2dffa7409a73d"
+        }
       },
       "frozen_deposits_refund": {
         "artifact_sha256": "3aff97b5c712cbc1b1397e154767d0a92be7d28c7b4ca21c8c184849c654c14a",
@@ -102,9 +149,53 @@
           "range": 6920,
           "sha256_compression": 33
         },
-        "kernel_certificate": "pending",
+        "kernel_certificate": "verified",
         "satisfiability": "pending",
-        "properties": "pending"
+        "properties": "pending",
+        "kernel_axioms": {
+          "Cert.program": [],
+          "Cert.wire_wf": [
+            "propext",
+            "Quot.sound"
+          ],
+          "Cert.encodes": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "Cert.unique": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "Cert.structure_ok": [
+            "propext"
+          ],
+          "ABI.publicParams_eq": [
+            "propext"
+          ],
+          "ABI.privateParams_eq": [
+            "propext"
+          ],
+          "ABI.returnValues_eq": [
+            "propext"
+          ]
+        },
+        "abi_witness_equalities": "verified",
+        "range_bits_max": 128,
+        "databus_blocks": 0,
+        "source_patches": [],
+        "translation_files_sha256": {
+          "ABI.lean": "906a3952cb97bfb58c109a97a8ba3c94e15b03e8dee45cdd504d08f48a7e77b1",
+          "Cert/P1.lean": "16e6d4ee0c3a22e55f93129ebe0ea94f988e598e059b4420ea47c292062e62bc",
+          "Cert/P2.lean": "3dbaadcd544006f15af8bcf312b0f6d2bbfcdbb333923483a559757213d630ae",
+          "Cert/P3.lean": "c3bc8fd68c1db4408d148afc8959c8f8657e2cc5961aa6330929040e723731b8",
+          "Cert/P4.lean": "c002ca923bd756153a7aca9b61d3c16e8e155623bf43fe9f704a300788a55468",
+          "Cert/P5.lean": "ab940022bb5f6c592872a3aff21442f50711b263048a639f106b07b9479c1a8b",
+          "Cert/P6.lean": "89d66d296c1a1db61a445f7a542e63c360c77f4a05eba895a214dcbcd8ce20ce",
+          "Cert.lean": "8f06b49ee827564831864a2ba15936e0b078f82db5a014b15d30c65821d49619",
+          "Names.lean": "fd848619f390d07a3f032cd68a31e15d8c4c680968b2512e584b314988ce4b52"
+        }
       },
       "frozen_notes_refund": {
         "artifact_sha256": "1268f69d20ceb9d81ad1ee058c615fd5c90ec197157720300c8d627692845365",
@@ -126,10 +217,66 @@
           "range": 6250,
           "sha256_compression": 8
         },
-        "kernel_certificate": "pending",
+        "kernel_certificate": "verified",
         "satisfiability": "pending",
-        "properties": "pending"
+        "properties": "pending",
+        "kernel_axioms": {
+          "Cert.program": [],
+          "Cert.wire_wf": [
+            "propext",
+            "Quot.sound"
+          ],
+          "Cert.encodes": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "Cert.unique": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "Cert.structure_ok": [
+            "propext"
+          ],
+          "ABI.publicParams_eq": [
+            "propext"
+          ],
+          "ABI.privateParams_eq": [
+            "propext"
+          ],
+          "ABI.returnValues_eq": [
+            "propext"
+          ]
+        },
+        "abi_witness_equalities": "verified",
+        "range_bits_max": 128,
+        "databus_blocks": 0,
+        "source_patches": [],
+        "translation_files_sha256": {
+          "ABI.lean": "00fa55ab204440d2a2a80ad496ef9826b9e73aa029607d25f0edcba6a883fd86",
+          "Cert/P1.lean": "3a8204736bef8c1f3eb6f2e8958b4af6b95b3dc1d1ca2e09b4190f6d156696e2",
+          "Cert/P2.lean": "27f100c25ed37f02b56b4cea0821fc17d70d4bb02016f4255147ecabe3f6d237",
+          "Cert/P3.lean": "4d00a5f26e5d20eb60ee9a86c023ec23afca9840761ad828c97b94bd403043c7",
+          "Cert/P4.lean": "8b33b13bd023de0d9794c886e05e60090d745b37b0a5543e6c9dc2afb3c00408",
+          "Cert/P5.lean": "f5c808870da71327e05ec3a6f65e5c779d08b1c93f1f7ba47515867f52ddfcde",
+          "Cert/P6.lean": "b42f47f5dedc7379e3669d0727789726b69c2c45d2bc418a54bbcc3fe2528243",
+          "Cert.lean": "61359915fb53f896fca531135ba978f1fb349da70ac8563c542a95b63bd54739",
+          "Names.lean": "ba8f14e94bd1da580e5fd3f4a96f27da81f2cd43716d22de944896435efb355b"
+        }
       }
-    }
+    },
+    "compiler_correspondence": {
+      "status": "Open assumption approved for this audit",
+      "scope": "All three shipped artifacts",
+      "statement": "For each opcode and ABI binding used by these artifacts, the intended semantics of Noir 1.0.0-rc.3+5a7ee9bf5ed8973076df7bb0d2b723024db09ae7 agree with the corresponding acir-lean model for Noir 1.0.0+275d3ab1a5c916c6ea73e8d6b943f685f574500c."
+    },
+    "replay": "python3 helper/global/replay_translation.py ENTRY --oxide OXIDE_CHECKOUT --acir-lean PINNED_TOOL_CHECKOUT"
+  },
+  "artifact_transitive_source_refs": {
+    "AztecProtocol/aztec-packages@v6.0.0": "0219f11d8133970df3974fe5ae65e006bf8c193a",
+    "noir-lang/sha256@v0.3.0": "9442e5b6856f98b2ec029882d7e90199ecff91ba",
+    "noir-lang/poseidon@v0.3.0": "0880c371e88e583d39515fd3f877538657ac41eb",
+    "noir-lang/poseidon@v0.4.0": "e105cdd5c79c222860d53c5dfdb8fa8012b291c0"
   }
 }
