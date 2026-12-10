@@ -56,4 +56,23 @@ An RPC endpoint is useful but not required if verified deployment bytecode and r
 
 An E2E regression test was prepared in the Oxide checkout at `yarn-project/end-to-end/src/e2e_proof_validation/refund_proofs.test.ts`. It loads the checked malicious Noir input, bypasses the SDK's typed canonical-padding builder, generates a real UltraHonk proof, asserts the sparse public return vector and calls the deployed `FrozenDepositsRefundVerifier` directly. The fixture decodes to SHA-256 `64e1caffa580e1e2d90b304d7890d71b7a8dd41b2e6fe1e7470d3b4dee6ea0b2`, matching the input used for the Lean counterexample.
 
-The PoC was not executed in this checkout because its Yarn dependencies, Aztec 6.0 toolchain and Foundry are not installed. The formal ACIR execution, imported Lean assignment and kernel-checked acceptance all passed independently. [Lean counterexample](noir-projects/frozen_deposits_refund/proofs/property_5/SparseCounterexample.lean)
+The PoC was not executed on the review host. At finalization, that host lacked all of the following prerequisites:
+
+- Node.js 24.22.1, Corepack and the repository-pinned Yarn 4.5.2.
+- GNU Parallel and `jq`; GNU tar and `zstd` were present.
+- The Aztec 6.0.0 toolchain commands `aztec`, `aztec-nargo`, `aztec-bb`, `aztec-forge` and `aztec-anvil`.
+- The root and `yarn-project` dependency trees (`node_modules`).
+- The generated Noir, verifier, ABI, contract-binding and TypeScript build outputs produced by the repository bootstrap.
+
+No production addresses, RPC credentials or live deployment are required for this test. The E2E fixture starts its own local L1 and in-process Aztec environment, deploys the matching verifier, generates the proof and calls that verifier directly.
+
+After installing the system and Aztec prerequisites documented by the pinned Oxide checkout, reproduce the missing execution from the Oxide repository root with:
+
+```sh
+./bootstrap.sh
+cd yarn-project
+LOG_LEVEL=warn yarn workspace @oxide/end-to-end run test:e2e \
+  e2e_proof_validation/refund_proofs
+```
+
+The repository CI assigns this shard a 28-minute job timeout. The test itself uses a 20-minute timeout because local chain setup, circuit execution and UltraHonk proving are substantial. A successful run must reach the added sparse-batch case, generate the proof, observe returns `[0, N, 0, ...]`, receive `true` from the deployed direct verifier and satisfy the final assertion. The formal ACIR execution, imported Lean assignment and kernel-checked acceptance passed independently; they do not substitute for this unexecuted EVM-verifier check. [Lean counterexample](noir-projects/frozen_deposits_refund/proofs/property_5/SparseCounterexample.lean)
