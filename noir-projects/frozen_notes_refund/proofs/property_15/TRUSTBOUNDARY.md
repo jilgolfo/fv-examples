@@ -8,11 +8,11 @@ Set each activity bit from its input amount, enable checks on the active prefix,
 
 ## Checked declaration
 
-No declaration proves a substantive part of this directional claim.
+- [realize_padding_slot](theorem_15.lean#L36)
 
 ## Case analysis
 
-The [accepted assignment](../satisfiability/theorem.lean) exercises one fallback refund of ten units. Its existence alone leaves the universal claim open. Construct the guard, inverse and public selection at every slot from the canonical prefix. The checked padding theorem starts from acceptance. D8 · [Refund inputs](https://github.com/aztec-labs-eng/oxide/blob/71a9b78c6e3f76a0cf3033ea104d07c59abf01bc/docs/sdk/refunds.md#L24-L58)
+For every individual zero-amount slot with its prescribed zero return, a lower-side assignment preserves the ABI and satisfies the certified activity, mask and output gates for that slot. Construct the guard, inverse and public selection at every slot from the canonical prefix. The checked padding theorem starts from acceptance. D8 · [Refund inputs](https://github.com/aztec-labs-eng/oxide/blob/71a9b78c6e3f76a0cf3033ea104d07c59abf01bc/docs/sdk/refunds.md#L24-L58)
 
 ## Circuit trust boundary
 
@@ -28,6 +28,6 @@ Applying the pinned ACIR model to the shipped RC3 artifact assumes agreement on 
 <details>
 <summary>Lean standard assumptions</summary>
 
-There is no credited declaration for this row.
+- `realize_padding_slot` uses `propext`, `Quot.sound`.
 
 </details>

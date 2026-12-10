@@ -8,11 +8,11 @@ Use the hash of B and the same index bits and siblings in both archive folds.
 
 ## Checked declaration
 
-No declaration proves a substantive part of this directional claim.
+- [realize_archive_position](theorem_13.lean#L11)
 
 ## Case analysis
 
-The [accepted assignment](../satisfiability/theorem.lean) exercises one fallback refund of ten units. Its existence alone leaves the universal claim open. A lower-side construction must populate both archive folds, all shared selection witnesses and the header hash from arbitrary valid original openings. The upper-side frozen-tip theorem verifies the reverse direction. D3 · [Freeze checkpoint](https://github.com/aztec-labs-eng/oxide/blob/71a9b78c6e3f76a0cf3033ea104d07c59abf01bc/docs/portal/freeze.md#L11-L29) · [Refund design](https://github.com/aztec-labs-eng/oxide/blob/71a9b78c6e3f76a0cf3033ea104d07c59abf01bc/engineering-design-docs/oxide.md#L647)
+For any in-range original block number, a lower-side assignment realizes the actual 30-bit decomposition used by both archive openings and preserves the entire ABI. A lower-side construction must populate both archive folds, all shared selection witnesses and the header hash from arbitrary valid original openings. The upper-side frozen-tip theorem verifies the reverse direction. D3 · [Freeze checkpoint](https://github.com/aztec-labs-eng/oxide/blob/71a9b78c6e3f76a0cf3033ea104d07c59abf01bc/docs/portal/freeze.md#L11-L29) · [Refund design](https://github.com/aztec-labs-eng/oxide/blob/71a9b78c6e3f76a0cf3033ea104d07c59abf01bc/engineering-design-docs/oxide.md#L647)
 
 ## Circuit trust boundary
 
@@ -28,6 +28,6 @@ Applying the pinned ACIR model to the shipped RC3 artifact assumes agreement on 
 <details>
 <summary>Lean standard assumptions</summary>
 
-There is no credited declaration for this row.
+- `realize_archive_position` uses `propext`, `Classical.choice`, `Quot.sound`.
 
 </details>

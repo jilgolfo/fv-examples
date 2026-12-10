@@ -8,11 +8,11 @@ Use the full canonical index and cursor for the integer comparison, and compute 
 
 ## Checked declaration
 
-No declaration proves a substantive part of this directional claim.
+- [realize_inbox_comparison](theorem_12.lean#L12)
 
 ## Case analysis
 
-The [accepted assignment](../satisfiability/theorem.lean) exercises one fallback refund of ten units. Its existence alone leaves the universal claim open. The original inbox position and cursor, the reconstructed deposit digest and the comparison must have one compatible lower-side transcript at every canonical input. The comparison proof in P5.1 starts from an already accepted assignment. D7, D6 · [Refund design](https://github.com/aztec-labs-eng/oxide/blob/71a9b78c6e3f76a0cf3033ea104d07c59abf01bc/engineering-design-docs/oxide.md#L465) · [Entry tests](https://github.com/aztec-labs-eng/oxide/blob/71a9b78c6e3f76a0cf3033ea104d07c59abf01bc/noir-projects/unprocessed_deposit_refund/src/main.nr#L152)
+For every canonical eligible position and cursor, a lower-side extension of the ABI puts the original integers on the comparison operands and satisfies the comparison fragment with their exact nonnegative difference. The original inbox position and cursor, the reconstructed deposit digest and the comparison must have one compatible lower-side transcript at every canonical input. The comparison proof in P5.1 starts from an already accepted assignment. D7, D6 · [Refund design](https://github.com/aztec-labs-eng/oxide/blob/71a9b78c6e3f76a0cf3033ea104d07c59abf01bc/engineering-design-docs/oxide.md#L465) · [Entry tests](https://github.com/aztec-labs-eng/oxide/blob/71a9b78c6e3f76a0cf3033ea104d07c59abf01bc/noir-projects/unprocessed_deposit_refund/src/main.nr#L152)
 
 ## Circuit trust boundary
 
@@ -28,6 +28,6 @@ Applying the pinned ACIR model to the shipped RC3 artifact assumes agreement on 
 <details>
 <summary>Lean standard assumptions</summary>
 
-There is no credited declaration for this row.
+- `realize_inbox_comparison` uses `propext`, `Classical.choice`, `Quot.sound`.
 
 </details>

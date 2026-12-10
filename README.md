@@ -1,6 +1,6 @@
 # Oxide refund circuit verification
 
-**The shipped ACIR has been certified for all three refund circuits. Full refund soundness and completeness remain open for all three.** Each entry has a kernel-checked accepting assignment for a ten-unit refund. The batched examples exercise one active item and the fallback signing mode.
+**The shipped ACIR has been certified for all three refund circuits. Full refund soundness and completeness remain open for all three.** Each entry has a kernel-checked accepting assignment for a ten-unit refund. The batched examples exercise one active item in fallback signing mode. Lean also checked that every unused private slot and public return in those examples is zero.
 
 | Circuit | Specification and decisions | Satisfiability | Soundness and completeness | Extraction |
 | --- | --- | --- | --- | --- |
@@ -22,12 +22,12 @@
 | Circuit | Direction | Verified | Partially verified | Pending |
 | --- | --- | ---: | ---: | ---: |
 | Unprocessed deposit | Soundness | 2 | 5 | 0 |
-| Unprocessed deposit | Completeness | 2 | 2 | 3 |
+| Unprocessed deposit | Completeness | 2 | 5 | 0 |
 | Frozen deposits | Soundness | 2 | 8 | 0 |
-| Frozen deposits | Completeness | 2 | 2 | 6 |
+| Frozen deposits | Completeness | 2 | 8 | 0 |
 | Frozen notes | Soundness | 2 | 8 | 0 |
-| Frozen notes | Completeness | 2 | 2 | 6 |
-| **All entries** | **Both directions** | **12** | **27** | **15** |
+| Frozen notes | Completeness | 2 | 8 | 0 |
+| **All entries** | **Both directions** | **12** | **42** | **0** |
 
 ## Shipped bytes and trust
 
@@ -39,6 +39,6 @@ Soundness starts with an arbitrary assignment accepted on the model’s upper si
 
 ## Audit status and replay
 
-The property review is incomplete. In particular, the SDK’s canonical batch layout and the portal’s checks on active nullifiers impose requirements beyond the slot guarantees proved here. The indexed claims remain open for the original ideal specification. Universal completeness still requires a single compatible witness for every valid refund, including both signature modes. No row has a certified refutation.
+The property review is incomplete. In particular, the SDK’s canonical batch layout and the portal’s checks on active nullifiers impose requirements beyond the slot guarantees proved here. The canonical-layout rows are flagged for further consideration. The skill’s refutation step for those rows calls for an accepted violating assignment against the shipped refund program. Those rows remain open for the original ideal specification. Universal completeness still requires a single compatible witness for every valid refund, including both signature modes. No row has a certified refutation.
 
 The property modules were replayed in fresh module directories against the verified translation and ABI dependencies. Release-wide trust reconciliation and the final clean release build are pending. Markdown file targets and local fragments were checked locally. Live GitHub math rendering remains unverified. [Reproduction commands](AGENTS.md) · [Verification record](build-parameters.json)

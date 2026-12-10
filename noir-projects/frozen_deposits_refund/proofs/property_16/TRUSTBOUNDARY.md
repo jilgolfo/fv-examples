@@ -8,11 +8,11 @@ Build each leaf preimage and evaluate its Merkle path to the very root used by t
 
 ## Checked declaration
 
-No declaration proves a substantive part of this directional claim.
+- [realize_item_root](theorem_16.lean#L21)
 
 ## Case analysis
 
-The [accepted assignment](../satisfiability/theorem.lean) exercises one fallback refund of ten units. Its existence alone leaves the universal claim open. A lower-side witness must construct every active leaf and its indexed opening to the original header root. The final compression equality in P6.1 supplies an upper-side check. D6, D7 · [Refund design](https://github.com/aztec-labs-eng/oxide/blob/71a9b78c6e3f76a0cf3033ea104d07c59abf01bc/engineering-design-docs/oxide.md#L555) · [Entry tests](https://github.com/aztec-labs-eng/oxide/blob/71a9b78c6e3f76a0cf3033ea104d07c59abf01bc/noir-projects/frozen_deposits_refund/src/main.nr#L441)
+For each slot, the final compression of any prescribed item opening can realize the frozen item root on the lower side while preserving all ABI coordinates and both children. A lower-side witness must construct every active leaf and its indexed opening to the original header root. The final compression equality in P6.1 supplies an upper-side check. D6, D7 · [Refund design](https://github.com/aztec-labs-eng/oxide/blob/71a9b78c6e3f76a0cf3033ea104d07c59abf01bc/engineering-design-docs/oxide.md#L555) · [Entry tests](https://github.com/aztec-labs-eng/oxide/blob/71a9b78c6e3f76a0cf3033ea104d07c59abf01bc/noir-projects/frozen_deposits_refund/src/main.nr#L441)
 
 ## Circuit trust boundary
 
@@ -28,6 +28,6 @@ Applying the pinned ACIR model to the shipped RC3 artifact assumes agreement on 
 <details>
 <summary>Lean standard assumptions</summary>
 
-There is no credited declaration for this row.
+- `realize_item_root` uses `propext`, `Classical.choice`, `Quot.sound`.
 
 </details>

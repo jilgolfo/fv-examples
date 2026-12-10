@@ -8,11 +8,11 @@ For every ideal assignment, one lower-side trace realizes all local construction
 
 ## Checked declaration
 
-No declaration proves a substantive part of this directional claim.
+- [common_amount_archive](theorem_14.lean#L11)
 
 ## Case analysis
 
-The [accepted assignment](../satisfiability/theorem.lean) exercises one fallback refund of ten units. Its existence alone leaves the universal claim open. The local constructions and both credential branches need a common lower-side witness for every ideal ABI assignment. The independent ten-unit witness supplies one example. [Combined specification](../../specification/SPECIFICATION.md#10-circuit-statement)
+For arbitrary in-range original amounts and archive positions, a single lower-side assignment satisfies the original public amount gate and the certified 30-bit archive selector and preserves the whole ABI. The local constructions and both credential branches need a common lower-side witness for every ideal ABI assignment. The independent ten-unit witness supplies one example. [Combined specification](../../specification/SPECIFICATION.md#10-circuit-statement)
 
 ## Circuit trust boundary
 
@@ -28,6 +28,6 @@ Applying the pinned ACIR model to the shipped RC3 artifact assumes agreement on 
 <details>
 <summary>Lean standard assumptions</summary>
 
-There is no credited declaration for this row.
+- `common_amount_archive` uses `propext`, `Classical.choice`, `Quot.sound`.
 
 </details>

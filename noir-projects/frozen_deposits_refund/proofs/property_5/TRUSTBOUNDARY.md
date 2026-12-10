@@ -12,7 +12,7 @@ Active items are a nonempty prefix of positive amounts. Every remaining private 
 
 ## Case analysis
 
-Every original slot with amount zero has public return zero at the same slot. Nonempty prefix order and equality of each unused private record with the SDK padding record are open. Slot activity in the entry is defined independently from each amount. D8 · [Refund inputs](https://github.com/aztec-labs-eng/oxide/blob/71a9b78c6e3f76a0cf3033ea104d07c59abf01bc/docs/sdk/refunds.md#L24-L58)
+Every original slot with amount zero has public return zero at the same slot. The circuit checks each slot using its own amount. The SDK requires a nonempty prefix and standard padding. The missing implication is that every accepted private batch has that layout. There is no checked refutation. D8 · [Refund inputs](https://github.com/aztec-labs-eng/oxide/blob/71a9b78c6e3f76a0cf3033ea104d07c59abf01bc/docs/sdk/refunds.md#L24-L58)
 
 ## Circuit trust boundary
 

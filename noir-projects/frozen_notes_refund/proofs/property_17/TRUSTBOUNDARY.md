@@ -8,11 +8,11 @@ Compute the siloed nullifier, hash the predecessor and authenticate its position
 
 ## Checked declaration
 
-No declaration proves a substantive part of this directional claim.
+- [realize_predecessor_root](theorem_17.lean#L36)
 
 ## Case analysis
 
-The [accepted assignment](../satisfiability/theorem.lean) exercises one fallback refund of ten units. Its existence alone leaves the universal claim open. The lower-side witness must simultaneously realize every predecessor opening, ordering comparison, terminal case and activity guard for the same nullifier. D10 · [Refund design](https://github.com/aztec-labs-eng/oxide/blob/71a9b78c6e3f76a0cf3033ea104d07c59abf01bc/engineering-design-docs/oxide.md#L647)
+For each slot, the final compression of a prescribed predecessor opening can realize the frozen nullifier root on the lower side while preserving the original ABI and both children. The lower-side witness must simultaneously realize every predecessor opening, ordering comparison, terminal case and activity guard for the same nullifier. D10 · [Refund design](https://github.com/aztec-labs-eng/oxide/blob/71a9b78c6e3f76a0cf3033ea104d07c59abf01bc/engineering-design-docs/oxide.md#L647)
 
 ## Circuit trust boundary
 
@@ -28,6 +28,6 @@ Applying the pinned ACIR model to the shipped RC3 artifact assumes agreement on 
 <details>
 <summary>Lean standard assumptions</summary>
 
-There is no credited declaration for this row.
+- `realize_predecessor_root` uses `propext`, `Classical.choice`, `Quot.sound`.
 
 </details>

@@ -101,7 +101,16 @@
           "module_sha256": {
             "Relation.lean": "04df0df31045c2d5e181c118c381d5ec8a33924432c24845b991fc2274d15b10",
             "Witness.lean": "4313d4e0ea609768517aab1a141519c1beb4430d61ea8283215b8b31cdb9e27d",
-            "theorem.lean": "4bab0b64bf6d72340388637607b534f404aaa486786108ef3a2421415d64ba6d"
+            "theorem.lean": "4bab0b64bf6d72340388637607b534f404aaa486786108ef3a2421415d64ba6d",
+            "Example.lean": "b2fa76709e6af7b046bc78d5baa86b14fab93262a246232cf1c0bc966f51c3b7"
+          },
+          "example_profile": {
+            "declaration": "unprocessed_deposit_refund.proofs.satisfiability.example_profile",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "source": "noir-projects/unprocessed_deposit_refund/proofs/satisfiability/Example.lean"
           }
         },
         "properties": {
@@ -320,12 +329,24 @@
           },
           "Q3.1": {
             "file_id": 10,
-            "status": "pending",
+            "status": "partially verified",
             "direction": "completeness",
             "trust": "noir-projects/unprocessed_deposit_refund/proofs/property_10/TRUSTBOUNDARY.md",
             "claim": "Use the hash of B and the same index bits and siblings in both archive folds.",
-            "checked": null,
-            "open": "A lower-side construction must populate both archive folds, all shared selection witnesses and the header hash from arbitrary valid original openings. The upper-side frozen-tip theorem verifies the reverse direction."
+            "checked": "For any in-range original block number, a lower-side assignment realizes the actual 30-bit decomposition used by both archive openings and preserves the entire ABI.",
+            "open": "A lower-side construction must populate both archive folds, all shared selection witnesses and the header hash from arbitrary valid original openings. The upper-side frozen-tip theorem verifies the reverse direction.",
+            "theorem": "noir-projects/unprocessed_deposit_refund/proofs/property_10/theorem_10.lean",
+            "declarations": [
+              "unprocessed_deposit_refund.properties.realize_archive_position"
+            ],
+            "kernel_axioms": {
+              "unprocessed_deposit_refund.properties.realize_archive_position": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "source_sha256": "f856cb2968558bcfbbc7f548ea097791b1121aa84680325517e7f85bd5ff94fe"
           },
           "Q4.1": {
             "file_id": 11,
@@ -348,12 +369,24 @@
           },
           "Q5.1": {
             "file_id": 12,
-            "status": "pending",
+            "status": "partially verified",
             "direction": "completeness",
             "trust": "noir-projects/unprocessed_deposit_refund/proofs/property_12/TRUSTBOUNDARY.md",
             "claim": "Use the full canonical index and cursor for the integer comparison, and compute the message digest from the same amount, portal, chain, token, index and recipient commitment.",
-            "checked": null,
-            "open": "The original inbox position and cursor, the reconstructed deposit digest and the comparison must have one compatible lower-side transcript at every canonical input. The comparison proof in P5.1 starts from an already accepted assignment."
+            "checked": "For every canonical eligible position and cursor, a lower-side extension of the ABI puts the original integers on the comparison operands and satisfies the comparison fragment with their exact nonnegative difference.",
+            "open": "The original inbox position and cursor, the reconstructed deposit digest and the comparison must have one compatible lower-side transcript at every canonical input. The comparison proof in P5.1 starts from an already accepted assignment.",
+            "theorem": "noir-projects/unprocessed_deposit_refund/proofs/property_12/theorem_12.lean",
+            "declarations": [
+              "unprocessed_deposit_refund.properties.realize_inbox_comparison"
+            ],
+            "kernel_axioms": {
+              "unprocessed_deposit_refund.properties.realize_inbox_comparison": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "source_sha256": "bdd874af6fa47c03772fed371a03c4b96276d919cb555bd1685b58550306de71"
           },
           "Q6.1": {
             "file_id": 13,
@@ -376,12 +409,24 @@
           },
           "Q-shared.1": {
             "file_id": 14,
-            "status": "pending",
+            "status": "partially verified",
             "direction": "completeness",
             "trust": "noir-projects/unprocessed_deposit_refund/proofs/property_14/TRUSTBOUNDARY.md",
             "claim": "For every ideal assignment, one lower-side trace realizes all local constructions and returns the specified public vector.",
-            "checked": null,
-            "open": "The local constructions and both credential branches need a common lower-side witness for every ideal ABI assignment. The independent ten-unit witness supplies one example."
+            "checked": "For arbitrary in-range original amounts and archive positions, a single lower-side assignment satisfies the original public amount gate and the certified 30-bit archive selector and preserves the whole ABI.",
+            "open": "The local constructions and both credential branches need a common lower-side witness for every ideal ABI assignment. The independent ten-unit witness supplies one example.",
+            "theorem": "noir-projects/unprocessed_deposit_refund/proofs/property_14/theorem_14.lean",
+            "declarations": [
+              "unprocessed_deposit_refund.properties.common_amount_archive"
+            ],
+            "kernel_axioms": {
+              "unprocessed_deposit_refund.properties.common_amount_archive": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "source_sha256": "495a55b51b6d5385777069d3ac21ce347b4ea8a28d138444611e8c6d9c859b65"
           }
         },
         "kernel_axioms": {
@@ -433,8 +478,7 @@
           },
           "completeness": {
             "verified": 2,
-            "partially verified": 2,
-            "pending": 3
+            "partially verified": 5
           }
         }
       },
@@ -476,7 +520,16 @@
           "module_sha256": {
             "Relation.lean": "80fdf16a1558e4af125bde0af5da9c05bafbfed9feda8be1f5ced010e6d9aaff",
             "Witness.lean": "58afd108d3b436615fc01ac6dc0af206aef32b44317ad43ffac169212bc2310c",
-            "theorem.lean": "aec57fdf8a8924750a01d37e72d2b1e70b4c3d2cc138be8646ebcb2d4d472663"
+            "theorem.lean": "aec57fdf8a8924750a01d37e72d2b1e70b4c3d2cc138be8646ebcb2d4d472663",
+            "Example.lean": "9b9026ea093e81d4fafbb58772996c01c33eaa66d46c171ab3570f7b1f8b5616"
+          },
+          "example_profile": {
+            "declaration": "frozen_deposits_refund.proofs.satisfiability.example_profile",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "source": "noir-projects/frozen_deposits_refund/proofs/satisfiability/Example.lean"
           }
         },
         "properties": {
@@ -607,7 +660,7 @@
             },
             "source_sha256": "d337024358636822b6ecaa44ad220e84fb5f65d48440c72a6a4460b8ea947b8e",
             "checked": "Every original slot with amount zero has public return zero at the same slot.",
-            "open": "Nonempty prefix order and equality of each unused private record with the SDK padding record are open. Slot activity in the entry is defined independently from each amount."
+            "open": "The circuit checks each slot using its own amount. The SDK requires a nonempty prefix and standard padding. The missing implication is that every accepted private batch has that layout. There is no checked refutation."
           },
           "P6.1": {
             "file_id": 6,
@@ -761,12 +814,24 @@
           },
           "Q3.1": {
             "file_id": 13,
-            "status": "pending",
+            "status": "partially verified",
             "direction": "completeness",
             "trust": "noir-projects/frozen_deposits_refund/proofs/property_13/TRUSTBOUNDARY.md",
             "claim": "Use the hash of B and the same index bits and siblings in both archive folds.",
-            "checked": null,
-            "open": "A lower-side construction must populate both archive folds, all shared selection witnesses and the header hash from arbitrary valid original openings. The upper-side frozen-tip theorem verifies the reverse direction."
+            "checked": "For any in-range original block number, a lower-side assignment realizes the actual 30-bit decomposition used by both archive openings and preserves the entire ABI.",
+            "open": "A lower-side construction must populate both archive folds, all shared selection witnesses and the header hash from arbitrary valid original openings. The upper-side frozen-tip theorem verifies the reverse direction.",
+            "theorem": "noir-projects/frozen_deposits_refund/proofs/property_13/theorem_13.lean",
+            "declarations": [
+              "frozen_deposits_refund.properties.realize_archive_position"
+            ],
+            "kernel_axioms": {
+              "frozen_deposits_refund.properties.realize_archive_position": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "source_sha256": "af13ba9457f94fd50ecbea7e13d9113099df0d303cf1816388c41706781ce4ab"
           },
           "Q4.1": {
             "file_id": 14,
@@ -789,30 +854,65 @@
           },
           "Q5.1": {
             "file_id": 15,
-            "status": "pending",
+            "status": "partially verified",
             "direction": "completeness",
             "trust": "noir-projects/frozen_deposits_refund/proofs/property_15/TRUSTBOUNDARY.md",
             "claim": "Set each activity bit from its input amount, enable checks on the active prefix, and select zero for other outputs.",
-            "checked": null,
-            "open": "Construct the guard, inverse and public selection at every slot from the canonical prefix. The checked padding theorem starts from acceptance."
+            "checked": "For every individual zero-amount slot with its prescribed zero return, a lower-side assignment preserves the ABI and satisfies the certified activity, mask and output gates for that slot.",
+            "open": "Construct the guard, inverse and public selection at every slot from the canonical prefix. The checked padding theorem starts from acceptance.",
+            "theorem": "noir-projects/frozen_deposits_refund/proofs/property_15/theorem_15.lean",
+            "declarations": [
+              "frozen_deposits_refund.properties.realize_padding_slot"
+            ],
+            "kernel_axioms": {
+              "frozen_deposits_refund.properties.realize_padding_slot": [
+                "propext",
+                "Quot.sound"
+              ]
+            },
+            "source_sha256": "54fedac524b64898d5652e2d568100fe99b342b9a6193a5da5f026f59b20e9f6"
           },
           "Q6.1": {
             "file_id": 16,
-            "status": "pending",
+            "status": "partially verified",
             "direction": "completeness",
             "trust": "noir-projects/frozen_deposits_refund/proofs/property_16/TRUSTBOUNDARY.md",
             "claim": "Build each leaf preimage and evaluate its Merkle path to the very root used by the frozen-header proof.",
-            "checked": null,
-            "open": "A lower-side witness must construct every active leaf and its indexed opening to the original header root. The final compression equality in P6.1 supplies an upper-side check."
+            "checked": "For each slot, the final compression of any prescribed item opening can realize the frozen item root on the lower side while preserving all ABI coordinates and both children.",
+            "open": "A lower-side witness must construct every active leaf and its indexed opening to the original header root. The final compression equality in P6.1 supplies an upper-side check.",
+            "theorem": "noir-projects/frozen_deposits_refund/proofs/property_16/theorem_16.lean",
+            "declarations": [
+              "frozen_deposits_refund.properties.realize_item_root"
+            ],
+            "kernel_axioms": {
+              "frozen_deposits_refund.properties.realize_item_root": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "source_sha256": "81ffe1eef5b66b984c43d649640d5e96d5a3a03c1504f431bd9bfd488cb2aabb"
           },
           "Q7.1": {
             "file_id": 17,
-            "status": "pending",
+            "status": "partially verified",
             "direction": "completeness",
             "trust": "noir-projects/frozen_deposits_refund/proofs/property_17/TRUSTBOUNDARY.md",
             "claim": "Compute the siloed nullifier, hash the predecessor and authenticate its position, terminal flag and comparison bounds.",
-            "checked": null,
-            "open": "The lower-side witness must simultaneously realize every predecessor opening, ordering comparison, terminal case and activity guard for the same nullifier."
+            "checked": "For each slot, the final compression of a prescribed predecessor opening can realize the frozen nullifier root on the lower side while preserving the original ABI and both children.",
+            "open": "The lower-side witness must simultaneously realize every predecessor opening, ordering comparison, terminal case and activity guard for the same nullifier.",
+            "theorem": "noir-projects/frozen_deposits_refund/proofs/property_17/theorem_17.lean",
+            "declarations": [
+              "frozen_deposits_refund.properties.realize_predecessor_root"
+            ],
+            "kernel_axioms": {
+              "frozen_deposits_refund.properties.realize_predecessor_root": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "source_sha256": "b0effd51bb957423b9b0a8cd93d0e1a756fa53e1ea8fe9f5f2b93c3c4f9fd0b7"
           },
           "Q8.1": {
             "file_id": 18,
@@ -837,21 +937,44 @@
           },
           "Q9.1": {
             "file_id": 19,
-            "status": "pending",
+            "status": "partially verified",
             "direction": "completeness",
             "trust": "noir-projects/frozen_deposits_refund/proofs/property_19/TRUSTBOUNDARY.md",
             "claim": "Use each derived identifier in its designated public return position and bind those returns to the verifier vector.",
-            "checked": null,
-            "open": "Construct all slot-aligned lower-side nullifier and return gates from the specified active items and padding on a common assignment."
+            "checked": "Given the intermediate item digests and their prescribed public returns, one assignment to all masks realizes every certified return selection simultaneously. It preserves the ABI and all the supplied digest coordinates.",
+            "open": "Construct all slot-aligned lower-side nullifier and return gates from the specified active items and padding on a common assignment.",
+            "theorem": "noir-projects/frozen_deposits_refund/proofs/property_19/theorem_19.lean",
+            "declarations": [
+              "frozen_deposits_refund.properties.realize_return_selections"
+            ],
+            "kernel_axioms": {
+              "frozen_deposits_refund.properties.realize_return_selections": [
+                "propext",
+                "Quot.sound"
+              ]
+            },
+            "source_sha256": "fa286f981bed9526921a7e0aa06b28f239a1e5e00c7d5467fdd278765942e760"
           },
           "Q-shared.1": {
             "file_id": 20,
-            "status": "pending",
+            "status": "partially verified",
             "direction": "completeness",
             "trust": "noir-projects/frozen_deposits_refund/proofs/property_20/TRUSTBOUNDARY.md",
             "claim": "For every ideal assignment, one lower-side trace realizes all local constructions and returns the specified public vector.",
-            "checked": null,
-            "open": "The local constructions and both credential branches need a common lower-side witness for every ideal ABI assignment. The independent ten-unit witness supplies one example."
+            "checked": "For arbitrary in-range original amounts and archive positions, a single lower-side assignment satisfies the original public amount gate and the certified 30-bit archive selector and preserves the whole ABI.",
+            "open": "The local constructions and both credential branches need a common lower-side witness for every ideal ABI assignment. The independent ten-unit witness supplies one example.",
+            "theorem": "noir-projects/frozen_deposits_refund/proofs/property_20/theorem_20.lean",
+            "declarations": [
+              "frozen_deposits_refund.properties.common_amount_archive"
+            ],
+            "kernel_axioms": {
+              "frozen_deposits_refund.properties.common_amount_archive": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "source_sha256": "fe606953e14cac8229b4ba5e3f748f99365f4bee3d50e5b3eda243a7805a6783"
           }
         },
         "kernel_axioms": {
@@ -905,8 +1028,7 @@
           },
           "completeness": {
             "verified": 2,
-            "partially verified": 2,
-            "pending": 6
+            "partially verified": 8
           }
         }
       },
@@ -948,7 +1070,16 @@
           "module_sha256": {
             "Relation.lean": "6dfcfd13112e7a9319fa4977876d283828d186b64b7eb9bffc67f46b1a3347a8",
             "Witness.lean": "c0618ff9e00ea99677a3b83a84ee8f956e212ebdb81c96905b5ac17c1e7d2a5b",
-            "theorem.lean": "66756138373f1143f521e8f57c5a4fcf5cd6267ad929080870e8ead16bc2831a"
+            "theorem.lean": "66756138373f1143f521e8f57c5a4fcf5cd6267ad929080870e8ead16bc2831a",
+            "Example.lean": "569e8d870bee2154c3ad280b0ad5effc8cfb549e89335a5028d3a3cfb1f89270"
+          },
+          "example_profile": {
+            "declaration": "frozen_notes_refund.proofs.satisfiability.example_profile",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "source": "noir-projects/frozen_notes_refund/proofs/satisfiability/Example.lean"
           }
         },
         "properties": {
@@ -1079,7 +1210,7 @@
             },
             "source_sha256": "12e94c0d07d8b7b3dc288c9341905bac72ebb359f7ddb4b6b300d57fc4b349cd",
             "checked": "Every original slot with amount zero has public return zero at the same slot.",
-            "open": "Nonempty prefix order and equality of each unused private record with the SDK padding record are open. Slot activity in the entry is defined independently from each amount."
+            "open": "The circuit checks each slot using its own amount. The SDK requires a nonempty prefix and standard padding. The missing implication is that every accepted private batch has that layout. There is no checked refutation."
           },
           "P6.1": {
             "file_id": 6,
@@ -1233,12 +1364,24 @@
           },
           "Q3.1": {
             "file_id": 13,
-            "status": "pending",
+            "status": "partially verified",
             "direction": "completeness",
             "trust": "noir-projects/frozen_notes_refund/proofs/property_13/TRUSTBOUNDARY.md",
             "claim": "Use the hash of B and the same index bits and siblings in both archive folds.",
-            "checked": null,
-            "open": "A lower-side construction must populate both archive folds, all shared selection witnesses and the header hash from arbitrary valid original openings. The upper-side frozen-tip theorem verifies the reverse direction."
+            "checked": "For any in-range original block number, a lower-side assignment realizes the actual 30-bit decomposition used by both archive openings and preserves the entire ABI.",
+            "open": "A lower-side construction must populate both archive folds, all shared selection witnesses and the header hash from arbitrary valid original openings. The upper-side frozen-tip theorem verifies the reverse direction.",
+            "theorem": "noir-projects/frozen_notes_refund/proofs/property_13/theorem_13.lean",
+            "declarations": [
+              "frozen_notes_refund.properties.realize_archive_position"
+            ],
+            "kernel_axioms": {
+              "frozen_notes_refund.properties.realize_archive_position": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "source_sha256": "e95c9f0c5aa8fe3681c5b01f1f3ab8c879075c79eaaf96619dc88b084db7a50f"
           },
           "Q4.1": {
             "file_id": 14,
@@ -1261,30 +1404,65 @@
           },
           "Q5.1": {
             "file_id": 15,
-            "status": "pending",
+            "status": "partially verified",
             "direction": "completeness",
             "trust": "noir-projects/frozen_notes_refund/proofs/property_15/TRUSTBOUNDARY.md",
             "claim": "Set each activity bit from its input amount, enable checks on the active prefix, and select zero for other outputs.",
-            "checked": null,
-            "open": "Construct the guard, inverse and public selection at every slot from the canonical prefix. The checked padding theorem starts from acceptance."
+            "checked": "For every individual zero-amount slot with its prescribed zero return, a lower-side assignment preserves the ABI and satisfies the certified activity, mask and output gates for that slot.",
+            "open": "Construct the guard, inverse and public selection at every slot from the canonical prefix. The checked padding theorem starts from acceptance.",
+            "theorem": "noir-projects/frozen_notes_refund/proofs/property_15/theorem_15.lean",
+            "declarations": [
+              "frozen_notes_refund.properties.realize_padding_slot"
+            ],
+            "kernel_axioms": {
+              "frozen_notes_refund.properties.realize_padding_slot": [
+                "propext",
+                "Quot.sound"
+              ]
+            },
+            "source_sha256": "7205abdfd580da4e7c7fc17a8947ee7082f98a394d32dabd9eb73e010cf4d8c7"
           },
           "Q6.1": {
             "file_id": 16,
-            "status": "pending",
+            "status": "partially verified",
             "direction": "completeness",
             "trust": "noir-projects/frozen_notes_refund/proofs/property_16/TRUSTBOUNDARY.md",
             "claim": "Build each leaf preimage and evaluate its Merkle path to the very root used by the frozen-header proof.",
-            "checked": null,
-            "open": "A lower-side witness must construct every active leaf and its indexed opening to the original header root. The final compression equality in P6.1 supplies an upper-side check."
+            "checked": "For each slot, the final compression of any prescribed item opening can realize the frozen item root on the lower side while preserving all ABI coordinates and both children.",
+            "open": "A lower-side witness must construct every active leaf and its indexed opening to the original header root. The final compression equality in P6.1 supplies an upper-side check.",
+            "theorem": "noir-projects/frozen_notes_refund/proofs/property_16/theorem_16.lean",
+            "declarations": [
+              "frozen_notes_refund.properties.realize_item_root"
+            ],
+            "kernel_axioms": {
+              "frozen_notes_refund.properties.realize_item_root": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "source_sha256": "0e94c8974a376df5354a0459524fec4624990b53eb441d6f3d8cc2c567b7312b"
           },
           "Q7.1": {
             "file_id": 17,
-            "status": "pending",
+            "status": "partially verified",
             "direction": "completeness",
             "trust": "noir-projects/frozen_notes_refund/proofs/property_17/TRUSTBOUNDARY.md",
             "claim": "Compute the siloed nullifier, hash the predecessor and authenticate its position, terminal flag and comparison bounds.",
-            "checked": null,
-            "open": "The lower-side witness must simultaneously realize every predecessor opening, ordering comparison, terminal case and activity guard for the same nullifier."
+            "checked": "For each slot, the final compression of a prescribed predecessor opening can realize the frozen nullifier root on the lower side while preserving the original ABI and both children.",
+            "open": "The lower-side witness must simultaneously realize every predecessor opening, ordering comparison, terminal case and activity guard for the same nullifier.",
+            "theorem": "noir-projects/frozen_notes_refund/proofs/property_17/theorem_17.lean",
+            "declarations": [
+              "frozen_notes_refund.properties.realize_predecessor_root"
+            ],
+            "kernel_axioms": {
+              "frozen_notes_refund.properties.realize_predecessor_root": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "source_sha256": "b515a7b91d0fe40cfc2a67ea134c46de66cc981d70d880c4895de60d4e6a9177"
           },
           "Q8.1": {
             "file_id": 18,
@@ -1309,21 +1487,44 @@
           },
           "Q9.1": {
             "file_id": 19,
-            "status": "pending",
+            "status": "partially verified",
             "direction": "completeness",
             "trust": "noir-projects/frozen_notes_refund/proofs/property_19/TRUSTBOUNDARY.md",
             "claim": "Use each derived identifier in its designated public return position and bind those returns to the verifier vector.",
-            "checked": null,
-            "open": "Construct all slot-aligned lower-side nullifier and return gates from the specified active items and padding on a common assignment."
+            "checked": "Given the intermediate item digests and their prescribed public returns, one assignment to all masks realizes every certified return selection simultaneously. It preserves the ABI and all the supplied digest coordinates.",
+            "open": "Construct all slot-aligned lower-side nullifier and return gates from the specified active items and padding on a common assignment.",
+            "theorem": "noir-projects/frozen_notes_refund/proofs/property_19/theorem_19.lean",
+            "declarations": [
+              "frozen_notes_refund.properties.realize_return_selections"
+            ],
+            "kernel_axioms": {
+              "frozen_notes_refund.properties.realize_return_selections": [
+                "propext",
+                "Quot.sound"
+              ]
+            },
+            "source_sha256": "142e242f6245a1d81b93e0900817c0cd811a8de8f10631ef04bb15555706d6ac"
           },
           "Q-shared.1": {
             "file_id": 20,
-            "status": "pending",
+            "status": "partially verified",
             "direction": "completeness",
             "trust": "noir-projects/frozen_notes_refund/proofs/property_20/TRUSTBOUNDARY.md",
             "claim": "For every ideal assignment, one lower-side trace realizes all local constructions and returns the specified public vector.",
-            "checked": null,
-            "open": "The local constructions and both credential branches need a common lower-side witness for every ideal ABI assignment. The independent ten-unit witness supplies one example."
+            "checked": "For arbitrary in-range original amounts and archive positions, a single lower-side assignment satisfies the original public amount gate and the certified 30-bit archive selector and preserves the whole ABI.",
+            "open": "The local constructions and both credential branches need a common lower-side witness for every ideal ABI assignment. The independent ten-unit witness supplies one example.",
+            "theorem": "noir-projects/frozen_notes_refund/proofs/property_20/theorem_20.lean",
+            "declarations": [
+              "frozen_notes_refund.properties.common_amount_archive"
+            ],
+            "kernel_axioms": {
+              "frozen_notes_refund.properties.common_amount_archive": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "source_sha256": "90bc9b7c5d20aa87eacd5219114d08ac42daec239554c14c3e3b8626df1977d6"
           }
         },
         "kernel_axioms": {
@@ -1377,8 +1578,7 @@
           },
           "completeness": {
             "verified": 2,
-            "partially verified": 2,
-            "pending": 6
+            "partially verified": 8
           }
         }
       }
@@ -1406,14 +1606,29 @@
       },
       "completeness": {
         "verified": 6,
-        "partially verified": 6,
-        "pending": 15
+        "partially verified": 21
       }
     },
     "replay": "python3 noir-projects/shared_proof_support/properties/helper/global/replay.py ENTRY --acir-lean PINNED_TOOL_CHECKOUT",
     "verification": "The property modules were rebuilt in empty per-entry module directories, reusing verified certificates, ABIs, and the witness relation. Exact credited declaration inventories use Lean kernel axiom collection.",
     "stage_6": "Release trust-boundary reconciliation pending",
     "stage_7": "Release clean build and finalization pending",
-    "rendering": "Relative Markdown paths and fragments checked locally. Live GitHub math rendering unverified."
+    "rendering": "Relative Markdown paths and fragments checked locally. Live GitHub math rendering unverified.",
+    "shared_sources": {
+      "noir-projects/shared_proof_support/RefundArithmetic.lean": "3757e3bdc6feb198bf584c848b369c771ff128afd91b5c9c081e406d2a71dd52",
+      "noir-projects/shared_proof_support/RefundBits.lean": "788244bce3d7bd27d26c104d182fa2916d7360f7439aa0aa2a0b27ef90e800ef",
+      "noir-projects/shared_proof_support/RefundHashes.lean": "e74db06e3b33ee8ee99c1335337e9da964c59c6caf294692417cfbcb353beec7",
+      "noir-projects/shared_proof_support/RefundPadding.lean": "d0d9988c94e13753fcb51690eb388f187a6da71c1afc691f07b0da372b46bfb8",
+      "noir-projects/shared_proof_support/RefundPermutation.lean": "70dc18fd53ceb4e8475584d9875c57f9e6de2f248cf036e9724495bed900e94e",
+      "noir-projects/shared_proof_support/RefundRootConstruction.lean": "f33deab7ed2b1c6bf2078c3368599ccacd73e9975246d6fef4b883d7aecc21c4",
+      "noir-projects/shared_proof_support/RefundSlots.lean": "a224c8cbae89fb64a80c1f25bcb580cea4737f69cb82955c8d42f0899a4cc7c7",
+      "noir-projects/shared_proof_support/RefundSum.lean": "5faa4688e9c84f894cde9818a60e87bb36372d794fdc405097e6548f1dd7dca6"
+    },
+    "per_entry_replay": {
+      "unprocessed_deposit_refund": "Passed with fresh property modules and the recorded certificates and ABI dependencies",
+      "frozen_deposits_refund": "Passed with fresh property modules and the recorded certificates and ABI dependencies",
+      "frozen_notes_refund": "Passed with fresh property modules and the recorded certificates and ABI dependencies"
+    },
+    "workflow_boundary": "The pending stage-5 refutation step for the canonical batch layout calls for constructing and checking an accepted violating assignment for the shipped refund program. No such assignment is part of this audit. Ideal claims are retained and no row is reported as disproven."
   }
 }

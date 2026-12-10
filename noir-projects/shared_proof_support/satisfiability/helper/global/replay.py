@@ -18,9 +18,10 @@ if output("git", "-C", tool, "rev-parse", "HEAD").decode().strip() != RECORD["ac
 run("git", "-C", tool, "diff", "--quiet", "HEAD", "--")
 run("lake", "build", "AcirLib.Witness", cwd=tool)
 namespace = args.entry + ".proofs.satisfiability"
-modules = [namespace + "." + name for name in ("Relation", "Witness", "theorem")]
+modules = [namespace + "." + name for name in ("Relation", "Witness", "theorem", "Example")]
 _, env = compile_modules(tool, args.entry, modules)
 query = RUN / "scratch" / (args.entry + "_satisfiability_axioms.lean")
 query.parent.mkdir(parents=True, exist_ok=True)
-query.write_text(f"import {namespace}.theorem\n#print axioms {namespace}.satisfiable\n")
+query.write_text(f"import {namespace}.theorem\nimport {namespace}.Example\n"
+                 f"#print axioms {namespace}.satisfiable\n#print axioms {namespace}.example_profile\n")
 run("lean", query, cwd=tool, env=env)
