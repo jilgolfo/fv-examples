@@ -35,3 +35,14 @@ python3 noir-projects/shared_proof_support/satisfiability/helper/global/replay.p
 ```
 
 The other two entries use the same command with the corresponding package name. Successful replay exits zero and prints the axioms of the package's `satisfiable` theorem. The concrete assignments are in the tracked `Witness.lean` modules.
+
+## Replay property proofs
+
+After replaying the translation and satisfiability for an entry, run the property checker with the pinned acir-lean checkout.
+
+```bash
+python3 noir-projects/shared_proof_support/properties/helper/global/replay.py unprocessed_deposit_refund \
+  --acir-lean "$ACIR_LEAN_SOURCE"
+```
+
+The other entries use their package names. Each run compiles the property sources and their shared proof modules in an empty module directory, reuses the already checked translation and satisfiability dependencies, and queries the kernel for every public property theorem. The process exits zero on success. Compare the printed declarations with the per-entry records in [build-parameters.json](build-parameters.json). The [audit report](README.md) lists the proved claims and remaining obligations.

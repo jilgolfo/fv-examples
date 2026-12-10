@@ -1,6 +1,6 @@
 # Derived Circuit Specification for Frozen Deposits Refund
 
-- Derived Proposition List for Frozen Deposits Refund (pending)
+- [Derived Proposition List for Frozen Deposits Refund](PROPOSITIONS.md)
 - [Specification decisions](SPEC_DECISIONS.md)
 - [Build parameters](#5-build-parameters)
 - [Public inputs](#6-public-inputs)
@@ -22,7 +22,7 @@ The intended circuit authenticates up to five absorbed, unspent deposits for one
 
 ### 3.1 Arithmetic and representation
 
-Field elements use their representatives in [0, p), where p = 21888242871839275222246405745257275088548364400416034343698204186575808495617. Comparisons and amount sums are over natural numbers. E denotes executor, U payload hash, A total amount, O owner, K the public key bundle, I the instance, k the master nullifier-hiding scalar, Σ the migration signature and B the block header. For a single deposit take n = 1. For a batch n is the active item count. Indices start at zero. Records flatten depth-first in the order in §7. Arrays flatten in ascending index order. An unsigned integer uses its declared bit width, a Boolean uses 0 or 1, and an L1 address uses 160 bits. A Grumpkin scalar has two little-endian 128-bit limbs and denotes an integer below the scalar order. Canonical and Encode refer to these original values and the corresponding scalar decompositions.
+Field elements use their representatives in [0, p), where p = 21888242871839275222246405745257275088548364400416034343698204186575808495617. Comparisons and amount sums are over natural numbers. E denotes executor, U payload hash, A total amount, O owner, K the public key bundle, I the instance, k the master nullifier-hiding scalar, Σ the migration signature and B the block header. For a single deposit take n = 1. For a batch n is the active item count and N is the fixed capacity of 5 slots. Indices start at zero. Records flatten depth-first in the order in §7. Arrays flatten in ascending index order. An unsigned integer uses its declared bit width, a Boolean uses 0 or 1, and an L1 address uses 160 bits. A Grumpkin scalar has two little-endian 128-bit limbs and denotes an integer below the scalar order. Canonical and Encode refer to these original values and the corresponding scalar decompositions.
 
 ### 3.2 Hashes, trees and addresses
 
@@ -275,7 +275,7 @@ P_{8}(x,w)\iff A=\sum_{i\lt n}a_i\quad\land\quad \forall i,\ 0\le a_i\lt2^{128}
 **Completeness predicate Q8.** Start at zero and use checked partial sums in slot order, preserving the public total.
 
 ```math
-Q_{8}(x,w,t)\iff s_0=0,\quad s_{i+1}=s_i+a_i\lt2^{128},\quad s_B=A
+Q_{8}(x,w,t)\iff s_0=0,\quad s_{i+1}=s_i+a_i\lt2^{128},\quad s_N=A
 ```
 
 

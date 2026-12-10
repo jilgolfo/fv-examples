@@ -32,8 +32,28 @@ The audit selected these interpretations. Owner review of these decisions is pen
 
 ## 3. Left out of the ideal specification
 
-None recorded before property checking.
+The ideal predicates are retained. The following soundness claims are **not refuted**. A partial theorem credits only the guarantee stated in the third column. No accepted violating assignment has been certified for these rows.
+
+| Row | Ideal guarantee | Checked scope and remaining implication | Evidence |
+| --- | --- | --- | --- |
+| P2.1 | The executor E is nonzero and fits in 160 bits. Integer, byte, Boolean and address components have their declared canonical widths. Archive and item indices refer to positions in their respective trees. | The public executor is nonzero. Every original operand of the initial range-check block has its specified width, including the credential byte groups and the Boolean signing-mode flag. The 160-bit executor bound and the remaining address, index and scalar encoding clauses are open. Public address construction at the portal and private ABI enforcement are separate obligations. | [Checked part](../proofs/property_2/theorem_2.lean) |
+| P4.1 | The account address opens under the single supplied public key bundle and instance. The selected credential authorizes the migration commitment, and the master nullifier hiding key opens the matching public key hash. | The credential challenge binds the ABI executor and payload digest with the Oxide migration domain. The committed master public key also equals the hash of the Grumpkin generator multiplication when both original scalar limbs fit in 128 bits. The scalar-limb hypotheses are explicit. Account-address derivation and the credential-specific authorization transcript, including the passkey and fallback branches, remain open. | [Checked part](../proofs/property_4/theorem_4.lean) |
+| P5.1 | For the original message index j and frozen inbox cursor c, the message position is at or beyond the cursor. The public hash m matches the reconstructed deposit. | With the ideal bounds on the original inbox index and frozen cursor, every accepted refund satisfies the natural-number comparison on those operands. Enforcement of both original bounds and reconstruction of the public deposit digest remain open. The entry compares two casts. The portal also binds the deposit record. | [Checked part](../proofs/property_5/theorem_5.lean) |
+| P6.1 | Return the token-siloed spend identifier of each active item in its original slot. Each real result is nonzero. | The single public return equals the full token-siloed nullifier derived from the public message, private token and both supplied master scalar limbs. The ideal requirement that every real hash output be nonzero remains open. | [Checked part](../proofs/property_6/theorem_6.lean) |
+| P-shared.1 | Together all ideal clauses follow for every upper-side assignment. | One accepted ABI assignment simultaneously satisfies the public amount width, nonzero executor, both archive openings and the single-return nullifier derivation. Whole-circuit soundness additionally needs all open conjuncts in the preceding rows. | [Checked part](../proofs/property_7/theorem_7.lean) |
+
+### Open completeness constructions
+
+The following claims remain open for arbitrary valid inputs. No checked rejection has established a restriction on the ideal input language.
+
+| Row | Ideal construction | Checked scope and remaining implication | Evidence |
+| --- | --- | --- | --- |
+| Q2.1 | Use the same canonical field elements, bit decompositions and nonzero inverse for E throughout the trace. | Every correctly bounded ABI operand in the certified initial validation block has a binary expansion and satisfies its actual lower-side range gate on the fixed assignment. The remaining encoder fields and a common nonzero-inverse witness for the executor remain open. | [Checked part](../proofs/property_9/theorem_9.lean) |
+| Q3.1 | Use the hash of B and the same index bits and siblings in both archive folds. | A lower-side construction must populate both archive folds, all shared selection witnesses and the header hash from arbitrary valid original openings. The upper-side frozen-tip theorem verifies the reverse direction. | [Proof boundary](../proofs/property_10/TRUSTBOUNDARY.md) |
+| Q4.1 | Use the mode-specific verification transcript, the same key bundle and the same commitment in the address, signature and nullifier computations. | Every executor and payload admit a lower-side assignment to the migration hash, its tag and its IV while preserving all ABI operands and returns. The owner opening, selected signature transcript and consistency with the nullifier-key computation on one assignment remain open. | [Checked part](../proofs/property_11/theorem_11.lean) |
+| Q5.1 | Use the full canonical index and cursor for the integer comparison, and compute the message digest from the same amount, portal, chain, token, index and recipient commitment. | The original inbox position and cursor, the reconstructed deposit digest and the comparison must have one compatible lower-side transcript at every canonical input. The comparison proof in P5.1 starts from an already accepted assignment. | [Proof boundary](../proofs/property_12/TRUSTBOUNDARY.md) |
+| Q-shared.1 | For every ideal assignment, one lower-side trace realizes all local constructions and returns the specified public vector. | The local constructions and both credential branches need a common lower-side witness for every ideal ABI assignment. The independent ten-unit witness supplies one example. | [Proof boundary](../proofs/property_14/TRUSTBOUNDARY.md) |
 
 ## 4. Corrections of this specification
 
-None.
+The migration commitment and the frozen inbox cursor have separate symbols. Q4 now uses C for the migration commitment, preserving the original signing-domain definition. The [challenge theorem](../proofs/property_11/theorem_11.lean) checks that construction.

@@ -1,6 +1,6 @@
 # Derived Circuit Specification for Unprocessed Deposit Refund
 
-- Derived Proposition List for Unprocessed Deposit Refund (pending)
+- [Derived Proposition List for Unprocessed Deposit Refund](PROPOSITIONS.md)
 - [Specification decisions](SPEC_DECISIONS.md)
 - [Build parameters](#5-build-parameters)
 - [Public inputs](#6-public-inputs)
@@ -22,7 +22,7 @@ The intended circuit authenticates one deposit that the inbox had yet to absorb 
 
 ### 3.1 Arithmetic and representation
 
-Field elements use their representatives in [0, p), where p = 21888242871839275222246405745257275088548364400416034343698204186575808495617. Comparisons and amount sums are over natural numbers. E denotes executor, U payload hash, A total amount, O owner, K the public key bundle, I the instance, k the master nullifier-hiding scalar, Σ the migration signature and B the block header. For a single deposit take n = 1. For a batch n is the active item count. Indices start at zero. Records flatten depth-first in the order in §7. Arrays flatten in ascending index order. An unsigned integer uses its declared bit width, a Boolean uses 0 or 1, and an L1 address uses 160 bits. A Grumpkin scalar has two little-endian 128-bit limbs and denotes an integer below the scalar order. Canonical and Encode refer to these original values and the corresponding scalar decompositions.
+Field elements use their representatives in [0, p), where p = 21888242871839275222246405745257275088548364400416034343698204186575808495617. Comparisons and amount sums are over natural numbers. E denotes executor, U payload hash, A total amount, O owner, K the public key bundle, I the instance, k the master nullifier-hiding scalar, Σ the migration signature and B the block header. For a single deposit take n = 1. The single-deposit entry has one slot. Indices start at zero. Records flatten depth-first in the order in §7. Arrays flatten in ascending index order. An unsigned integer uses its declared bit width, a Boolean uses 0 or 1, and an L1 address uses 160 bits. A Grumpkin scalar has two little-endian 128-bit limbs and denotes an integer below the scalar order. Canonical and Encode refer to these original values and the corresponding scalar decompositions.
 
 ### 3.2 Hashes, trees and addresses
 
@@ -111,7 +111,7 @@ The private vector w (y in the table heading) contains 569 field elements. The c
 
 | Quantity | Definition and domain | Used in |
 | --- | --- | --- |
-| c | Poseidon2 migration commitment in §3.3 | Authorization |
+| C | Poseidon2 migration commitment in §3.3 | Authorization |
 | F and h(B) | Frozen archive root and serialized block digest in §3.2 | Frozen tip |
 | Lᵢ and vᵢ | Item commitment and siloed spend identifier in §3.4 | Inclusion or non-absorption, return |
 | t | One internal ACIR assignment including hash states, integer decompositions, selectors and hint outputs | All completeness steps |
@@ -196,7 +196,7 @@ P_{4}(x,w)\iff O=\mathrm{Addr}(K,I,\mu)\land K_n=\mathrm{KeyHash}(kG)\land\mathr
 **Completeness predicate Q4.** Use the mode-specific verification transcript, the same key bundle and the same commitment in the address, signature and nullifier computations.
 
 ```math
-Q_{4}(x,w,t)\iff c=H_{\mathrm{mig}}(E,U)\land\mathrm{VerifyTrace}(t,K,I,\mu,c,\Sigma,k,O)
+Q_{4}(x,w,t)\iff C=H_{\mathrm{mig}}(E,U)\land\mathrm{VerifyTrace}(t,K,I,\mu,C,\Sigma,k,O)
 ```
 
 

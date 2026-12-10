@@ -1,150 +1,44 @@
-# {{Component name}}
+# Oxide refund circuit verification
 
-## {{Project name}}
+**The shipped ACIR has been certified for all three refund circuits. Full refund soundness and completeness remain open for all three.** Each entry has a kernel-checked accepting assignment for a ten-unit refund. The batched examples exercise one active item and the fallback signing mode.
 
-## Table of Contents
+| Circuit | Specification and decisions | Satisfiability | Soundness and completeness | Extraction |
+| --- | --- | --- | --- | --- |
+| Unprocessed deposit | [Specification](noir-projects/unprocessed_deposit_refund/specification/SPECIFICATION.md) · [Decisions](noir-projects/unprocessed_deposit_refund/specification/SPEC_DECISIONS.md) | [Acceptance proof](noir-projects/unprocessed_deposit_refund/proofs/satisfiability/theorem.lean) | [Property index](noir-projects/unprocessed_deposit_refund/specification/PROPOSITIONS.md) | [Certificate and assumptions](noir-projects/unprocessed_deposit_refund/transpile_acir_lean/TRUSTBOUNDARY.md) |
+| Frozen deposits | [Specification](noir-projects/frozen_deposits_refund/specification/SPECIFICATION.md) · [Decisions](noir-projects/frozen_deposits_refund/specification/SPEC_DECISIONS.md) | [Acceptance proof](noir-projects/frozen_deposits_refund/proofs/satisfiability/theorem.lean) | [Property index](noir-projects/frozen_deposits_refund/specification/PROPOSITIONS.md) | [Certificate and assumptions](noir-projects/frozen_deposits_refund/transpile_acir_lean/TRUSTBOUNDARY.md) |
+| Frozen notes | [Specification](noir-projects/frozen_notes_refund/specification/SPECIFICATION.md) · [Decisions](noir-projects/frozen_notes_refund/specification/SPEC_DECISIONS.md) | [Acceptance proof](noir-projects/frozen_notes_refund/proofs/satisfiability/theorem.lean) | [Property index](noir-projects/frozen_notes_refund/specification/PROPOSITIONS.md) | [Certificate and assumptions](noir-projects/frozen_notes_refund/transpile_acir_lean/TRUSTBOUNDARY.md) |
 
-- [Overview](#overview)
-  - [Background](#background)
-- [Coverage](#coverage)
-  - [Target Code and Revision](#target-code-and-revision)
-  - [Supporting Documentation](#supporting-documentation)
-  - [Circuit List](#circuit-list)
-  - [Status](#status)
-  - [Dependencies](#dependencies)
-- [Formal Verification](#formal-verification)
-  - [Regeneration](#regeneration)
-  - [Circuits](#circuits)
-    - [{{Circuit name}}](#{{circuit-heading-fragment}})
-- [Our Methodology](#our-methodology)
+## What Lean established
 
-# Overview
+- Every accepted refund has a 128-bit public amount and a nonzero executor. The original operands of the initial range checks meet their declared bounds. Both 30-level archive openings use the same path and the position in the original serialized header. One opens the header hash to the public frozen root. The other opens zero to the header’s previous archive root.
+- The migration digest binds the public executor and payload. The master public-key commitment matches the scalar multiplication when both original scalar limbs fit in 128 bits. The complete account and signature checks remain open.
+- In the single-deposit entry, the comparison holds on the original inbox position and cursor under their specified bounds. The single public return is the token-siloed nullifier derived from the message and both key limbs. For every prescribed return of that form, Lean constructs the entire lower-side hash-and-return fragment with the ABI fixed.
+- In both batch entries, the public amount equals the ordinary integer sum of all original slots. Each summand and each prefix sum fits in 128 bits. For any valid total, Lean constructs all subtotal witnesses while preserving the original ABI. A slot of amount zero returns zero. The claims about canonical prefix order, every item’s provenance, non-spend and distinct active returns remain open.
 
-## Background
+## Coverage by direction
 
-{{In one short paragraph, explain in plain language what the protocol does for its users.}}
+“Verified” means the full listed obligation has a checked declaration in the pinned model. Partial credit requires a checked proper part or a result with an explicit input restriction. “Pending” means the listed claim has no credited proof. Each index counts the whole-circuit implication as its own row. Entry satisfiability is counted separately.
 
-{{Briefly describe the formal verification work performed and what the proofs checked. Attribute the work to the team identified in the project record.}}
+| Circuit | Direction | Verified | Partially verified | Pending |
+| --- | --- | ---: | ---: | ---: |
+| Unprocessed deposit | Soundness | 2 | 5 | 0 |
+| Unprocessed deposit | Completeness | 2 | 2 | 3 |
+| Frozen deposits | Soundness | 2 | 8 | 0 |
+| Frozen deposits | Completeness | 2 | 2 | 6 |
+| Frozen notes | Soundness | 2 | 8 | 0 |
+| Frozen notes | Completeness | 2 | 2 | 6 |
+| **All entries** | **Both directions** | **12** | **27** | **15** |
 
-In this branch of {{Project name}}, we aim to prove soundness and completeness for the circuits in scope. {{If the project owner supplied a formal specification, link it and state that both claims are derived from it. Otherwise state that we automatically generated the circuit specifications and defined both claims relative to them.}}
+## Shipped bytes and trust
 
-# Coverage
+The checked artifacts are the exact JSON programs in the archived Oxide distribution at `71a9b78c6e3f76a0cf3033ea104d07c59abf01bc`. The importer certificate binds each Lean program to every byte of its extracted ACIR. The specifications use the design, caller, SDK and test sources identified by the supplied refund specification guide. The build record includes its SHA-256 digest and the three artifact identities. [Pinned artifact archive](https://github.com/aztec-labs-eng/oxide/blob/71a9b78c6e3f76a0cf3033ea104d07c59abf01bc/noir-projects/pinned-noir-artifacts.tar.gz) · [Oxide refund design](https://github.com/aztec-labs-eng/oxide/blob/71a9b78c6e3f76a0cf3033ea104d07c59abf01bc/engineering-design-docs/oxide.md) · [Build record](build-parameters.json)
 
-## Target Code and Revision
+**Approved open assumption.** The shipped programs identify Noir `1.0.0-rc.3+5a7ee9bf5ed8973076df7bb0d2b723024db09ae7`. The pinned acir-lean model targets Noir `1.0.0+275d3ab1a5c916c6ea73e8d6b943f685f574500c`. Production interpretation assumes agreement on the used opcodes and ABI bindings, and that the backend implements the modeled constraints. The shipped bytes were used directly. [Tool revision](https://github.com/jilgolfo/acir-lean/tree/7c69f219ae69c395865fd2a0ed731f877591306f) · [Compatibility decision](build-parameters.json)
 
-{{Briefly describe the formal verification work and the code it covered.}}
+Soundness starts with an arbitrary assignment accepted on the model’s upper side. Completeness constructs an assignment on its lower side. The two sides capture uncertainty in backend behavior for operations with preconditions. Some partial slot theorems also take the BN254 no-zero-divisors law as an explicit hypothesis. The per-row trust reports list the hypotheses and transitive Lean axioms for each credited declaration. External state authentication, acceptance by the deployed verifier, portal nullifier consumption and actual payment remain outside the circuit proofs. [Portal implementation](https://github.com/aztec-labs-eng/oxide/blob/71a9b78c6e3f76a0cf3033ea104d07c59abf01bc/l1-contracts/src/core/OxidePortal.sol)
 
-The following components were in scope.
+## Audit status and replay
 
-- [{{In-scope repository or component}}]({{commit-pinned-component-url}})
+The property review is incomplete. In particular, the SDK’s canonical batch layout and the portal’s checks on active nullifiers impose requirements beyond the slot guarantees proved here. The indexed claims remain open for the original ideal specification. Universal completeness still requires a single compatible witness for every valid refund, including both signature modes. No row has a certified refutation.
 
-<!-- List documented exclusions only. Identify the source revision and the tested formalization revision by role, even when they coincide. -->
-
-The following components were outside the formal verification scope.
-
-- [{{Excluded component}}]({{commit-pinned-exclusion-url}})
-
-The initial review used the following source revisions.
-
-- {{Source repository or snapshot}} — [`{{source revision}}`]({{commit-pinned-source-url}})
-
-The verification used the following revisions.
-
-- {{Tested code or formalization}} — `{{verification revision}}` ([verification record]({{verification-record-url}}))
-
-The review used the following repository clone.
-
-- [{{Audit clone name}}]({{audit-clone-url}})
-
-All file references in this document use Unix-style paths relative to the project’s root directory. Third-party code and dependencies are outside the review scope except where explicitly included.
-
-## Supporting Documentation
-
-The following project documentation was available to the review team.
-
-- [{{Project document title}}]({{document-url}})
-
-This repository also references the following sources.
-
-- [{{Cited document or verification record}}]({{citation-url}})
-
-## Circuit List
-
-<!-- Give each reviewed entry point its own row and pinned source link. -->
-
-| Circuit | Pinned source entry |
-| --- | --- |
-| [{{Circuit name}} ({{entry point}})](#circuit-{{entry-id}}) | [`{{source file}}`]({{commit-pinned-entry-url}}) |
-
-## Status
-
-<!-- If source review found a missing constraint, open this section with the exact operand, missing check, promised requirement and supported effect. Cite the requirement and code. Name the affected entry only when its caller and constraint path have been checked. Follow with what Lean proved under which hypotheses or at which helper, and whether the original entry claim is proved, open or formally refuted at that scope. -->
-
-{{State whether the client supplied the formal specification, the review team derived it, or both contributed. Identify the source material.}}
-
-{{Give the number of gap decisions for each circuit. List each clause left out of the ideal specification in one sentence that says what a prover is free to do, and link its row in the specification decisions.}}
-
-{{State the build result and the scope of the separate satisfiability checks. Count each proposition row under its direction. State whether the full soundness and completeness implications were proved.}}
-
-| Proposition status | Soundness rows | Completeness rows |
-| --- | ---: | ---: |
-| Verified | {{count}} | {{count}} |
-| Verified under logical assumptions | {{count}} | {{count}} |
-| Partially verified | {{count}} | {{count}} |
-| Pending without a checked result | {{count}} | {{count}} |
-| Disproved in the current tables | {{count}} | {{count}} |
-| **Total** | **{{soundness total}}** | **{{completeness total}}** |
-
-{{Explain the conditions on verified results and the remaining gaps or refutations. Link the relevant propositions or trust boundaries.}}
-
-## Dependencies
-
-| Dependency | Pinned source |
-| --- | --- |
-| {{Dependency name}} | [`{{revision}}`]({{dependency-source-url}}) |
-
-# Formal Verification
-
-## Regeneration
-
-To rerun the build with an AI agent, open the checkout and ask the agent to follow the build instructions in [AGENTS.md](AGENTS.md).
-
-To run the checks yourself, start at the root of a clean checkout of the audit revision and check your tool versions and build parameters against the [prerequisites](AGENTS.md#prerequisites) and [build record](build-parameters.json).
-
-<!-- Replace the command placeholders with the tested commands and required arguments from AGENTS.md. For a source-only revision, replace the command blocks and result instructions with the current proof availability. -->
-
-To check a selected circuit proof, run
-
-```sh
-{{scoped-proof-replay-command}}
-```
-
-To regenerate the translations and check all published Lean proofs for the release, run
-
-```sh
-{{clean-release-replay-command}}
-```
-
-{{Give the expected success output and checked declaration count. Explain how to match those results to the theorem and trust report for each claimed proof in the proposition list.}} See the [checkout replay instructions](AGENTS.md#replay).
-
-## Circuits
-
-<!-- Use the Markdown heading’s generated fragment for each circuit’s contents link. Preserve underscores in circuit names. Repeat the entry block below it for each reviewed entry point. Replace the Patches link with plain text “Patches (unpatched)” when the entry has no local patches. Ignore empty-directory markers. Mark pending artifacts in plain text. -->
-
-<a name="circuit-{{circuit-id}}"></a>
-
-### {{Circuit name}}
-
-<a name="circuit-{{entry-id}}"></a>
-
-#### {{Entry point}}
-
-- [Specification]({{package-path}}/specification/SPECIFICATION.md)
-- [Specification Decisions]({{package-path}}/specification/SPEC_DECISIONS.md)
-- [Patches]({{package-path}}/patches/)
-- [Proposition List]({{package-path}}/specification/PROPOSITIONS.md)
-- [Trust Boundary]({{circuit-index-package-path}}/TRUSTBOUNDARY_INDEX.md)
-
-# Our Methodology
-
-We document each formalization step, from the circuit specification to the theorem checked in Lean. This gives the project team and human reviewers a clear view of the trust boundary. They can see what the proof establishes, which assumptions it uses, and which checks the surrounding system must enforce.
+The property modules were replayed in fresh module directories against the verified translation and ABI dependencies. Release-wide trust reconciliation and the final clean release build are pending. Markdown file targets and local fragments were checked locally. Live GitHub math rendering remains unverified. [Reproduction commands](AGENTS.md) · [Verification record](build-parameters.json)
