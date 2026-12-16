@@ -19,4 +19,7 @@ theorem lowerStrict (p : Prime) :
   revert h
   decide
 
+theorem lowerBound (p : Prime) (x : X) (w : W) (h : R p x w) :
+    refN x ≤ priceN w + widthN w := ((characterize p x w).mp h).2.2.2.2.1
+
 end Price

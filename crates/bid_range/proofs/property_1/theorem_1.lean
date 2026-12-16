@@ -18,4 +18,7 @@ theorem floorStrict (p : Prime) :
   have h := all (100,200) 100 (floorCase p)
   exact (by decide : ¬ (100 : U 64).toNat < (100 : U 64).toNat) h
 
+theorem floorBound (p : Prime) (x : X) (w : W) (h : R p x w) :
+    x.1.toNat ≤ w.toNat := ((characterize p x w).mp h).1
+
 end Bid
