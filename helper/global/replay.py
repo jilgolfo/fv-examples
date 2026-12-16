@@ -26,16 +26,16 @@ def check(path,pin):
 check(l,rev)
 assert 'version 4.29.1' in get('lean','--version')
 std=l/'stdlib/lampe'
-if not os.environ.get('LEDGER_DEV'):
-    run('cargo','+1.90.0','build','--locked','-j6',cwd=l)
-    if not (l/'Lampe/.lake/build/lib/lean/Lampe.olean').exists():
-        run('lake','exe','cache','get',cwd=l/'Lampe')
-    packages=std/'.lake/packages'
-    packages.parent.mkdir(exist_ok=True)
-    if not packages.exists(): packages.symlink_to(l/'Lampe/.lake/packages')
-    run('lake','build','«std-1.0.0-beta.14».Extracted',cwd=std)
-    for pin in json.loads((l/'Lampe/lake-manifest.json').read_text())['packages']:
-        check(packages/pin['name'],pin['rev'])
+if not __debug__: raise RuntimeError('Run Python without optimization')
+run('cargo','+1.90.0','build','--locked','-j6',cwd=l)
+if not (l/'Lampe/.lake/build/lib/lean/Lampe.olean').exists():
+    run('lake','exe','cache','get',cwd=l/'Lampe')
+packages=std/'.lake/packages'
+packages.parent.mkdir(exist_ok=True)
+if not packages.exists(): packages.symlink_to(l/'Lampe/.lake/packages')
+run('lake','build','«std-1.0.0-beta.14».Extracted',cwd=std)
+for pin in json.loads((l/'Lampe/lake-manifest.json').read_text())['packages']:
+    check(packages/pin['name'],pin['rev'])
 path=get('lake','env','printenv','LEAN_PATH',cwd=std)
 os.environ['LEAN_PATH']=str(out)+':'+':'.join(str((std/x).resolve()) for x in path.split(':'))
 (a/'state/path').write_text(os.environ['LEAN_PATH'])
@@ -53,8 +53,7 @@ def extract(n):
     for f in src.rglob('*'):
         if f.is_file(): assert f.read_bytes()==(dest/f.relative_to(src)).read_bytes(),f
     assert {f.relative_to(src) for f in src.rglob('*.lean')}=={f.relative_to(dest) for f in dest.rglob('*.lean')}
-if not os.environ.get('LEDGER_DEV'):
-    for n in names: extract(n)
+for n in names: extract(n)
 def digest(b): return hashlib.sha256(b).hexdigest()
 roots=[P('crates')/n/'transpile_lampe' for n in names]
 mods={str(f.relative_to(root).with_suffix('')):(root,f) for root in roots for f in root.rglob('*.lean')}
@@ -92,6 +91,17 @@ with ThreadPoolExecutor(5) as pool:
         assert batch
         done.update(pool.map(build,batch))
 print('Checked',len(done),'modules')
+kernel=json.loads(P('helper/global/kernel.json').read_text())
+checked=set()
+def compare(targets,log):
+    actual={t:set() for t in targets}
+    for line in log.read_text().splitlines():
+        k,x=line.split()
+        actual[k].add(x)
+    for k,xs in actual.items():
+        expected=set().union(*(kernel['groups'][key] for key in kernel['declarations'][k]))
+        assert xs==expected and 'sorryAx' not in xs, (k,xs^expected)
+    return set(targets)
 def query(n):
     ns='«'+n+'-0.0.0»'
     targets=[ns+'.env','«'+n+'-0.0.0::main»']
@@ -102,7 +112,8 @@ def query(n):
     for module,roots in decls.items():
         src+='import '+module+'\n'
         targets+=['Ledger.'+n+'.'+root for root in roots]
-    src+='open Lean\n' 
+    if n==names[0]: targets+=record['shared_proofs']
+    src+='open Lean\n'
     src+='run_cmd do\n  for n in ['+', '.join('``'+t for t in targets)+'] do\n    for ax in (← collectAxioms n) do\n      IO.println s!"{n} {ax}"\n'
     f=a/'state'/(n+'.lean')
     stamp=f.with_suffix('.sha256')
@@ -110,12 +121,16 @@ def query(n):
     log=a/'logs'/(n+'.axioms')
     if stamp.exists() and log.exists() and stamp.read_text()==sig+digest(log.read_bytes()):
         print('reuse inventory',n)
-        return
+        return compare(targets,log)
     f.write_text(src)
     res=get('lean','-j2',f)
     assert 'sorryAx' not in res
     (a/'logs'/(n+'.axioms')).write_text(res+'\n')
     stamp.write_text(sig+digest(log.read_bytes()))
     print(n,len(res.splitlines()),'dependencies')
+    return compare(targets,log)
 with ThreadPoolExecutor(5) as pool:
-    list(pool.map(query,names))
+    for batch in pool.map(query,names): checked.update(batch)
+if len(sys.argv)==1: assert checked==set(kernel['declarations'])
+print('Matched',len(checked),'declarations')
+
