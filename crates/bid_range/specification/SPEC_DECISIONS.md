@@ -29,7 +29,14 @@ The [honest sample](../proofs/property_1/Model.lean#L10) meets all ideal clauses
 
 **Readings compared**
 
-None.
+These results concern the clauses affected by each decision. Values appear in ABI order. 
+
+| Decision | Reading | Soundness under this reading | Completeness under this reading | Evidence |
+| --- | --- | --- | --- | --- |
+| D1 (a) | Open, adopted | Fails at (100,200,100) | Holds | [`floorCase`](../proofs/property_1/theorem_1.lean#L6) · [`completeness`](../proofs/property_5/theorem_5.lean#L11) |
+| D1 (b) | Closed | Holds | Fails at (100,200,200) | [`closed`](../proofs/property_1/Readings.lean#L5) · [`capRejected`](../proofs/property_1/Readings.lean#L9) |
+| D1 (c) | Floor only, as implemented | Holds | Holds | [`characterize`](../proofs/property_1/Model.lean#L37) |
+| D1 (d) | Cap only | Fails at (100,200,100) | Fails at (100,200,200) | [`floorCase`](../proofs/property_1/theorem_1.lean#L6) · [`capRejected`](../proofs/property_1/Readings.lean#L9) |
 
 ## 3. Left out of the ideal specification
 

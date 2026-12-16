@@ -459,6 +459,17 @@
             "disproven": 0
           }
         }
+      },
+      "comparisons": {
+        "bid_range": {
+          "D1": {
+            "Bid.floorCase": "crates/bid_range/proofs/property_1/theorem_1.lean#L6",
+            "Bid.completeness": "crates/bid_range/proofs/property_5/theorem_5.lean#L11",
+            "Bid.closed": "crates/bid_range/proofs/property_1/Readings.lean#L5",
+            "Bid.capRejected": "crates/bid_range/proofs/property_1/Readings.lean#L9",
+            "Bid.characterize": "crates/bid_range/proofs/property_1/Model.lean#L37"
+          }
+        }
       }
     }
   }
