@@ -571,6 +571,11 @@
                 "step": 2,
                 "status": "disproven",
                 "reason": "Raising ID 3 by 2\u00b3\u00b2 keeps the root, x-coordinate and external nullifier fixed. Lean checked that both the share and nullifier change. P3 and P5 fail together."
+              },
+              {
+                "step": 6,
+                "status": "disproven",
+                "reason": "The low ID leaves room for a greater 32-bit limit."
               }
             ],
             "module": "crates.signal.proofs.property_3.theorem_3",
@@ -608,6 +613,41 @@
               "crates.signal.proofs.property_3.Witness.acceptsPublic": [
                 "propext",
                 "Quot.sound"
+              ],
+              "RLN.Signal.id_residue": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.ordered_residues": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.counter_facts": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.cast_sound": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.less_sound": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.accepted_iff": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.opcode_binding": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
               ]
             },
             "witnesses": [
@@ -631,7 +671,9 @@
             "review": "The full ID enters the share and nullifier. Its low 32 bits enter the comparison.",
             "priority": 0,
             "logical_assumptions": [],
-            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target P3.1"
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target P3.1",
+            "qualification": "<br>The low ID leaves room for a greater 32-bit limit.",
+            "supplement": "RLN.Signal.id_residue"
           },
           "P4.1": {
             "file_id": 4,
@@ -650,6 +692,11 @@
                 "step": 2,
                 "status": "disproven",
                 "reason": "Raising limit 4 by 2\u00b3\u00b2 changes the root and leaves the share and nullifier unchanged. Only P4 fails."
+              },
+              {
+                "step": 6,
+                "status": "disproven",
+                "reason": "The low limit is positive, excluding full multiples of 2\u00b3\u00b2."
               }
             ],
             "module": "crates.signal.proofs.property_4.theorem_4",
@@ -686,6 +733,41 @@
               "crates.signal.proofs.property_4.Witness.acceptsPublic": [
                 "propext",
                 "Quot.sound"
+              ],
+              "RLN.Signal.limit_residue": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.ordered_residues": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.counter_facts": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.cast_sound": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.less_sound": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.accepted_iff": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.opcode_binding": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
               ]
             },
             "witnesses": [
@@ -709,7 +791,9 @@
             "review": "The full limit enters the rate leaf. Check how a registry restricts limits before relying on a width guarantee.",
             "priority": 1,
             "logical_assumptions": [],
-            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target P4.1"
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target P4.1",
+            "qualification": "<br>The low limit is positive, excluding full multiples of 2\u00b3\u00b2.",
+            "supplement": "RLN.Signal.limit_residue"
           },
           "P5.1": {
             "file_id": 5,
@@ -728,6 +812,11 @@
                 "step": 2,
                 "status": "disproven",
                 "reason": "On ID 2\u00b3\u00b2 + 3 and limit 4, the original representatives have the opposite order from the low 32 bits. P3 and P5 fail together."
+              },
+              {
+                "step": 6,
+                "status": "disproven",
+                "reason": "The low ID is below both the low limit and the full limit."
               }
             ],
             "module": "crates.signal.proofs.property_5.theorem_5",
@@ -764,6 +853,46 @@
               "crates.signal.proofs.property_3.Witness.acceptsPublic": [
                 "propext",
                 "Quot.sound"
+              ],
+              "RLN.Signal.residue_order": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.order_if_id_fits": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.ordered_residues": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.counter_facts": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.cast_sound": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.less_sound": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.accepted_iff": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.opcode_binding": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
               ]
             },
             "witnesses": [
@@ -787,7 +916,9 @@
             "review": "An accepted pair has ID 2\u00b3\u00b2 + 3 and limit 4. The comparison uses 3 and 4.",
             "priority": 0,
             "logical_assumptions": [],
-            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target P5.1"
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target P5.1",
+            "qualification": "<br>The low ID is below both the low limit and the full limit.",
+            "supplement": "RLN.Signal.residue_order"
           },
           "P6.1": {
             "file_id": 6,
