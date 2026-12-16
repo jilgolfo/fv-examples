@@ -450,7 +450,12 @@
           "python": "3.12.16",
           "git": "2.54.0",
           "patch": "2.8"
-        }
+        },
+        "properties": "python3 shared_proof_support/helper/global/replay.py --entry ENTRY --target ROW_ID",
+        "satisfiability": "python3 shared_proof_support/helper/global/replay.py --entry ENTRY --target satisfiability",
+        "poseidon": "python3 shared_proof_support/helper/global/replay.py --target poseidon",
+        "all": "python3 shared_proof_support/helper/global/replay.py --target all",
+        "clean": "python3 shared_proof_support/helper/global/replay.py --target all --clean"
       },
       "specification": {
         "authority": "User-selected RLN documentation, formal specification of circom-rln mapped to the two Noir entry points",
@@ -2531,6 +2536,53 @@
             "disproven": 0
           }
         }
+      },
+      "poseidon_reference": {
+        "module": "shared_proof_support.poseidon.Agreement",
+        "kernel": {
+          "RLN.Poseidon.unary_agreement": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "RLN.Poseidon.binary_agreement": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "RLN.Poseidon.ternary_agreement": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "RLN.Poseidon.scalar_agreement": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "RLN.Poseidon.first_step": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "RLN.Poseidon.full_step": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "RLN.Poseidon.sparse_step": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "RLN.Poseidon.sparse_steps": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "direct": "shared_proof_support/poseidon/Direct.lean",
+        "agreement": "shared_proof_support/poseidon/Agreement.lean"
       }
     }
   }

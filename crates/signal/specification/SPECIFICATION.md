@@ -37,6 +37,8 @@ Use [decision D1](SPEC_DECISIONS.md#2-gap-decisions). For each used arity $`k`$,
 
 Add the initial constants, use three full fifth-power rounds with round constants and the dense matrix, then one with the pre-sparse matrix. In a partial round raise lane zero to the fifth power, add its round constant and mix with that round's sparse coefficients. Finish with three full rounds with constants and one without a constant, using the dense matrix. For a dense mix, output lane $`i`$ is $`\sum_j v_j M_{ji}`$. For a sparse mix of width $`t`$ and block $`b`$, output lane zero is $`\sum_j b_j v_j`$ and lane $`i\gt0`$ is $`v_i+b_{t+i-1}v_0`$, using the updated input lane zero.
 
+For any input of one, two or three field elements, the [agreement proof](../../../shared_proof_support/poseidon/Agreement.lean#L51-L76) identifies the symbolic hash used in the proofs with this [field permutation](../../../shared_proof_support/poseidon/Direct.lean#L14-L47). The [parameter tables](../../../shared_proof_support/poseidon/Parameters.lean) are checked against the pinned Noir dependency during replay.
+
 ### 3.3 Rate leaf and path
 
 Write $`s,L,m`$ for secret, limit and ID, $`b_i`$ for siblings, $`d_i`$ for directions, and $`u,e`$ for the public message coordinate and external nullifier. The [registration convention](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/60f94e5e068073fac8c7e9b803680f34f737012a/src/rln_in_details.md#L51-L62) gives the leaf. The path is leaf-first. Define
