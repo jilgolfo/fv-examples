@@ -18,7 +18,17 @@ Use the [recorded pins](build-parameters.json) and [Lean toolchain](lean-toolcha
 | [Poseidon](https://github.com/noir-lang/poseidon/blob/e105cdd5c79c222860d53c5dfdb8fa8012b291c0/src/poseidon/bn254.nr) | `e105cdd5c79c222860d53c5dfdb8fa8012b291c0` | Staging checks the Git tree in the build record. |
 | Host utilities | Python 3.12.16, Git 2.54.0, GNU patch 2.8 | `python3 --version`, `git --version`, `patch --version` |
 
-Provide a POSIX host with `/tmp`, standard shell utilities, gzip, base64, sha256sum and Git HTTPS access. The replay script fetches pinned dependencies into `.agent/v001/cache`. Set `ACIR_LEAN` to an absolute path to reuse an existing clean checkout. Select the Lean toolchain with `elan toolchain install leanprover/lean4:v4.35.0`. Check the pins before replay. If an essential tool is missing, identify the required version and ask the user to install or select it.
+Provide a POSIX host with `/tmp`, standard shell utilities, gzip, base64, sha256sum and Git HTTPS access. Select the Lean toolchain with `elan toolchain install leanprover/lean4:v4.35.0`. Check the pins before replay. If an essential tool is missing, identify the required version and ask the user to install or select it.
+
+The verified run used a supplied clean acir-lean checkout. Set `ACIR_LEAN` to its absolute path. With the checkout alongside this repository, run
+
+```sh
+export ACIR_LEAN="$(git -C ../acir-lean rev-parse --show-toplevel)"
+git -C "$ACIR_LEAN" rev-parse HEAD
+git -C "$ACIR_LEAN" status --porcelain
+```
+
+Expect the exact acir-lean commit above and an empty status. The script fetches Poseidon into `.agent/v001/cache`. With `ACIR_LEAN` unset it also tries to fetch the tool, which requires repository access. An anonymous request for the tool returned HTTP 404. Each acir-lean citation gives the file path after the commit in its URL. Read the same pinned source locally, for example with `git -C "$ACIR_LEAN" show HEAD:TRUST.md`.
 
 Prefer working bubblewrap for checking untrusted code. This run used `ACIR_SANDBOX=auto`, which warns and continues if bubblewrap is unavailable. Use that fallback only with trusted files. Set `ACIR_SANDBOX=require` to stop in that case. The [tool assumptions](https://github.com/jilgolfo/acir-lean/blob/9d9d4c69bcb58d050d2348526a6c6f3774320397/TRUST.md#assumptions) concern Barretenberg 6.0.0. The Lean checks do not require a prover backend.
 
