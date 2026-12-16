@@ -1,0 +1,3188 @@
+{
+  "selected": "v001",
+  "versions": {
+    "v001": {
+      "reference": {
+        "repository": "https://github.com/jilgolfo/rln.nr-jilgolfo",
+        "branch": "main",
+        "commit": "f48fc4455a643ec4772fa8e41ae99582e41110cb"
+      },
+      "workspace": {
+        "manifest": "Nargo.toml",
+        "adaptation": null,
+        "default_member": "crates/signal",
+        "selection": "explicit --package for each binary"
+      },
+      "source_sha256": {
+        "Nargo.toml": "916576693ec9eca6776f4c5226ccfe4800d3fa4a702f4412ed52d6b28812c6db",
+        "crates/signal/Nargo.toml": "276cc6fe3ea30ed5f38b60d0d9e8a32d9d7766aeeb822ea40d7c1bdf59a2e30e",
+        "crates/signal/src/main.nr": "71b97b44ad60811367f0d9078642b04756dba6c8366049c3a9cae66f0c424664",
+        "crates/signal/src/utils.nr": "258bc3d43ced3ff63d0c3ac998d8cdd4fdb87928d5dd754ece8fc118044b17da",
+        "crates/withdraw/Nargo.toml": "f709f6fdfa174f0b8fa4c4b29479422c398247c922726d87e8cd4f7cfa5ba82b",
+        "crates/withdraw/src/main.nr": "172a391491c73beeb97664ef93a84f197d96f81084993d39cf3a5fa8fb94712c"
+      },
+      "toolchain": {
+        "transpiler": {
+          "name": "acir-lean",
+          "repository": "https://github.com/jilgolfo/acir-lean.git",
+          "commit": "9d9d4c69bcb58d050d2348526a6c6f3774320397",
+          "trusted_lock_sha256": "97827ca9d9966495fe31a4379496a0a93e2e53081bfe2213edc73a050046a6a4"
+        },
+        "nargo": {
+          "version": "1.0.0",
+          "commit": "275d3ab1a5c916c6ea73e8d6b943f685f574500c",
+          "format": "MsgpackCompact"
+        },
+        "lean": {
+          "version": "4.35.0",
+          "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+          "lake": "5.0.0-src+eb6cafb"
+        },
+        "backend_model": "Barretenberg 6.0.0",
+        "field": "BN254 scalar",
+        "flags": [
+          "--force"
+        ],
+        "inliner_aggressiveness": 9223372036854775807,
+        "sandbox": "auto"
+      },
+      "dependencies": {
+        "poseidon": {
+          "repository": "https://github.com/noir-lang/poseidon.git",
+          "commit": "e105cdd5c79c222860d53c5dfdb8fa8012b291c0",
+          "release": "v0.4.0",
+          "staged_path": "external/poseidon",
+          "tree": "b7e193dd876841ac99651df389f8e4453f4be9c5",
+          "legacy_reference": "https://github.com/noir-lang/noir/tree/ceaa1986628197bd1170147f6a07f0f98d21030a/noir_stdlib/src/hash/poseidon"
+        }
+      },
+      "source_dependencies": {},
+      "specification": {
+        "authority": "User-selected RLN documentation, formal specification of circom-rln mapped to the two Noir entry points",
+        "landing_page": "https://rate-limiting-nullifier.github.io/rln-docs/rln.html",
+        "formal_page": "https://rate-limiting-nullifier.github.io/rln-docs/formal_spec.html",
+        "repository": "https://github.com/Rate-Limiting-Nullifier/rln-docs",
+        "source_commit": "60f94e5e068073fac8c7e9b803680f34f737012a",
+        "pages_commit": "0001bfd5346b01974205e2fb30b0b2c2801a06f7",
+        "formal_html_sha256": "fd9385266f7acde0952bc089c03a3d97fc6ba3b522b15272277debb61c6b7760"
+      },
+      "replay": {
+        "script": "shared_proof_support/helper/global/replay.py",
+        "translation": "python3 shared_proof_support/helper/global/replay.py --entry ENTRY --target translation",
+        "host_tools": {
+          "python": "3.12.16",
+          "git": "2.54.0",
+          "patch": "2.8"
+        },
+        "properties": "python3 shared_proof_support/helper/global/replay.py --entry ENTRY --target ROW_ID",
+        "satisfiability": "python3 shared_proof_support/helper/global/replay.py --entry ENTRY --target satisfiability",
+        "poseidon": "python3 shared_proof_support/helper/global/replay.py --target poseidon",
+        "all": "python3 shared_proof_support/helper/global/replay.py --target all",
+        "clean": "python3 shared_proof_support/helper/global/replay.py --target all --clean"
+      },
+      "property_counts": {
+        "signal": {
+          "soundness": {
+            "pending": 0,
+            "partially verified": 0,
+            "verified (logical assumptions)": 0,
+            "verified": 3,
+            "disproven": 5
+          },
+          "completeness": {
+            "pending": 0,
+            "partially verified": 0,
+            "verified (logical assumptions)": 0,
+            "verified": 8,
+            "disproven": 0
+          }
+        },
+        "withdraw": {
+          "soundness": {
+            "pending": 0,
+            "partially verified": 0,
+            "verified (logical assumptions)": 0,
+            "verified": 2,
+            "disproven": 2
+          },
+          "completeness": {
+            "pending": 0,
+            "partially verified": 0,
+            "verified (logical assumptions)": 0,
+            "verified": 3,
+            "disproven": 0
+          }
+        }
+      },
+      "poseidon_reference": {
+        "module": "shared_proof_support.poseidon.Agreement",
+        "kernel": {
+          "RLN.Poseidon.unary_agreement": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "RLN.Poseidon.binary_agreement": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "RLN.Poseidon.ternary_agreement": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "RLN.Poseidon.scalar_agreement": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "RLN.Poseidon.first_step": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "RLN.Poseidon.full_step": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "RLN.Poseidon.sparse_step": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "RLN.Poseidon.sparse_steps": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "direct": "shared_proof_support/poseidon/Direct.lean",
+        "agreement": "shared_proof_support/poseidon/Agreement.lean"
+      },
+      "entries": {
+        "signal": {
+          "entry": "src/main.nr",
+          "function": "main",
+          "package": "crates/signal",
+          "modules": [
+            "src/utils.nr"
+          ],
+          "parameters": {
+            "DEPTH": 16
+          },
+          "overrides": {},
+          "dependencies": [
+            "poseidon"
+          ],
+          "patches": {
+            "Nargo.toml": {
+              "diff": "crates/signal/patches/Nargo.toml.diff",
+              "copy": "crates/signal/patches/Nargo_patch.toml",
+              "diff_sha256": "3978ee59c354fc5c1a2615654aa0e776da60bd3964c6bf0035d534438aa0f537",
+              "patched_sha256": "91ef49d4d8d774c506c13cc80474344995c6c169842a0d0ab3c87e73b4c11171"
+            },
+            "src/main.nr": {
+              "diff": "crates/signal/patches/src/main.diff",
+              "copy": "crates/signal/patches/src/main_patch.nr",
+              "diff_sha256": "995d5b271e3f2a2b213028b95d2eab427803cf4add365a7855d732e8c40a5d46",
+              "patched_sha256": "1ff0e04158fd1131ad0533004e1e404e2c2e911af3cfa1494cacf862d891f62e"
+            },
+            "src/utils.nr": {
+              "diff": "crates/signal/patches/src/utils.diff",
+              "copy": "crates/signal/patches/src/utils_patch.nr",
+              "diff_sha256": "96caaa3f79281ebba8e9fe3439929a895afa2cb521a8e16e97dfc18a3fee397e",
+              "patched_sha256": "efd48559ca04b42f990fea10ecb7fdf142ef65c9e416bc3fbdaa4098bf5b5f14"
+            }
+          },
+          "satisfiability": {
+            "status": "verified",
+            "assignment_side": "lower",
+            "fixed_assignments": {},
+            "input": {
+              "identity_secret": "42",
+              "user_message_limit": "4",
+              "message_id": "3",
+              "siblings": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10",
+                "11",
+                "12",
+                "13",
+                "14",
+                "15",
+                "16"
+              ],
+              "path_indices": [
+                "0",
+                "1",
+                "0",
+                "1",
+                "0",
+                "1",
+                "0",
+                "1",
+                "0",
+                "1",
+                "0",
+                "1",
+                "0",
+                "1",
+                "0",
+                "1"
+              ],
+              "x": "5",
+              "external_nullifier": "9"
+            },
+            "public_values": [
+              "5",
+              "9",
+              "1004306864391681753189263272787262970028195434614698487796012983806861937473",
+              "4844953359209095823312095360376737924554177132134053638040694060240371698047",
+              "17612663382449805652968327363833842302880379357985810172542019999683049541031"
+            ],
+            "witnesses": [
+              {
+                "input": "crates/signal/proofs/satisfiability/helper/global/Prover.toml",
+                "input_sha256": "a561e69284a1cefbb65dfb8dd5a56c879d55244f4b8fb4a0eb7a2fd3cf8af26c",
+                "module": "crates.signal.proofs.satisfiability.Witness",
+                "source_sha256": "266ec75fd94f971dc0638a64f2acc9b67b6fc12d7a6fa33fc3905337ca7a50ce",
+                "witness_sha256": "284325efc037f0d24681c766dd5c47152422e84e026dd040b0eeb4e2d3f58358"
+              }
+            ],
+            "theorem": "crates/signal/proofs/satisfiability/theorem.lean",
+            "declaration": "RLN.Signal.satisfiable",
+            "module": "crates.signal.proofs.satisfiability.theorem",
+            "trust": "crates/signal/proofs/satisfiability/TRUSTBOUNDARY.md",
+            "kernel": {
+              "RLN.Signal.satisfiable": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Sample.public_fixed": [
+                "propext"
+              ],
+              "RLN.Signal.Sample.private_fixed": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Sample.valid": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.signal.proofs.satisfiability.Witness.accepted": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.signal.proofs.satisfiability.Witness.publicInputs_eq": [
+                "propext"
+              ],
+              "crates.signal.proofs.satisfiability.Witness.acceptsPublic": [
+                "propext",
+                "Quot.sound"
+              ]
+            },
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target satisfiability"
+          },
+          "artifact": {
+            "compile": "nargo compile --package signal --force",
+            "inner_sha256": "7a6afad61e54e7bfde64e0f39415cf71a3e8369b15cf862af8ba21aeb18be4e4",
+            "inner_bytes": 2175455,
+            "source_abi": "crates/signal/transpile_acir_lean/abi.json",
+            "abi_sha256": "01f119c4f3beaee68cdd9e4eebde6e73848ceb7dc949736f636823ce74497bb5",
+            "public_layout": [
+              "x\t0\t1",
+              "external_nullifier\t1\t1",
+              "return\t2\t3",
+              "  return.y\t2\t1",
+              "  return.root\t3\t1",
+              "  return.nullifier\t4\t1",
+              "length\t5"
+            ],
+            "census": {
+              "functions": 1,
+              "wf": "true",
+              "assert_zero": 6471,
+              "brillig_call": 21,
+              "memory_init": 16,
+              "memory_op": 32,
+              "range": 9
+            },
+            "opcodes": 6549,
+            "range_bits": [
+              222,
+              32,
+              222,
+              32,
+              222,
+              32,
+              222,
+              32,
+              32
+            ],
+            "memory_types": [
+              "memory"
+            ],
+            "import_args": [
+              "--split"
+            ],
+            "cert_module": "crates.signal.transpile_acir_lean.Cert",
+            "abi_module": "crates.signal.transpile_acir_lean.ABI",
+            "files": {
+              "crates/signal/transpile_acir_lean/ABI.lean": "e2bfe128a1c14a74e0fd51da025516724a6348e705d42f70592795df844fd82a",
+              "crates/signal/transpile_acir_lean/Cert/P1.lean": "1a2e968ffa1148b25a5689f8c76728ddc53ecd5c2ac1c66ca9a0cb721aebee6d",
+              "crates/signal/transpile_acir_lean/Cert/P2.lean": "649586ef2791be1a496ebf56f34a98610336f48c7cc0f46f43ab3f5ab0e6457a",
+              "crates/signal/transpile_acir_lean/Cert/P3.lean": "b32ac8b41457423ccb00332ef0d96ab26e9e8c87ad1acb0cb51a26e5d84ad975",
+              "crates/signal/transpile_acir_lean/Cert/P4.lean": "9a4705356f891047daf44e86cc56e864f4e9dc7af7f6fe386efefe9c4446d16c",
+              "crates/signal/transpile_acir_lean/Cert.lean": "8b5d9f882b2d862ec652ccd1fb058c2da8ba84d0f8860dcb92ce8f3aac66559a"
+            },
+            "translation": "compiled",
+            "kernel": {
+              "crates.signal.transpile_acir_lean.Cert.program": [],
+              "crates.signal.transpile_acir_lean.Cert.wire_wf": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.signal.transpile_acir_lean.Cert.encodes": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "crates.signal.transpile_acir_lean.Cert.unique": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "crates.signal.transpile_acir_lean.Cert.structure_ok": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.entry": [
+                "propext"
+              ],
+              "RLN.Signal.public_layout": [],
+              "RLN.Signal.private_layout": [],
+              "RLN.Signal.return_layout": [],
+              "RLN.Signal.public_vector": [],
+              "RLN.Signal.R": [
+                "propext"
+              ],
+              "RLN.Signal.readPublic": [],
+              "RLN.Signal.readPrivate": []
+            },
+            "certificate_check": "passed",
+            "abi_check": "passed",
+            "trust": "crates/signal/transpile_acir_lean/TRUSTBOUNDARY.md",
+            "origin": "local patched compilation, no shipped artifact",
+            "json_note": "The file map includes temporary paths. Replay checks inner bytes and ABI separately.",
+            "obligations": [
+              "source and compatibility patch correspondence",
+              "compiler and ABI correspondence",
+              "encoding, extraction, kernel and backend model"
+            ]
+          },
+          "trust_index": "crates/signal/TRUSTBOUNDARY_INDEX.md",
+          "unpatched": "Noir 1.0.0 could not resolve std::hash::poseidon and requires u32 array indices",
+          "specification": {
+            "SPECIFICATION": "crates/signal/specification/SPECIFICATION.md",
+            "SPEC_DECISIONS": "crates/signal/specification/SPEC_DECISIONS.md",
+            "PROPOSITIONS": "crates/signal/specification/PROPOSITIONS.md"
+          }
+        },
+        "withdraw": {
+          "entry": "src/main.nr",
+          "function": "main",
+          "package": "crates/withdraw",
+          "modules": [],
+          "parameters": {},
+          "overrides": {},
+          "dependencies": [
+            "poseidon"
+          ],
+          "patches": {
+            "Nargo.toml": {
+              "diff": "crates/withdraw/patches/Nargo.toml.diff",
+              "copy": "crates/withdraw/patches/Nargo_patch.toml",
+              "diff_sha256": "d0072da3038db56fcdd67ce80d43cf4b2c550588a59abe0d5db1c5265d7b80c5",
+              "patched_sha256": "892226126707b428e49db839130e8d44f460df690803a60431f9c1b2a7334b6d"
+            },
+            "src/main.nr": {
+              "diff": "crates/withdraw/patches/src/main.diff",
+              "copy": "crates/withdraw/patches/src/main_patch.nr",
+              "diff_sha256": "1ecf20a80367c078988b1fd66c2373ede0321d259af542149ebfa293fbdffa46",
+              "patched_sha256": "f002b681d602787df9f8a1ad6b98b481544086bbe72dd4407bc1717d88beb756"
+            }
+          },
+          "satisfiability": {
+            "status": "verified",
+            "assignment_side": "lower",
+            "fixed_assignments": {},
+            "input": {
+              "identity_secret": "42",
+              "_address": "1234"
+            },
+            "public_values": [
+              "1234",
+              "12326503012965816391338144612242952408728683609716147019497703475006801258307"
+            ],
+            "witnesses": [
+              {
+                "input": "crates/withdraw/proofs/satisfiability/helper/global/Prover.toml",
+                "input_sha256": "5e0fc43ddaa3736dcc32801f32a5853584f8a454f80863bdb09e2c0ec570c156",
+                "module": "crates.withdraw.proofs.satisfiability.Witness",
+                "source_sha256": "5a28c1302b8dac981966b654f750151df29b07dd4ab2889fa86faf98a481369b",
+                "witness_sha256": "aaa4f23d87499755a8aa21b6f940c52e02f0ada794b3aa4d75836deaea0de551"
+              }
+            ],
+            "theorem": "crates/withdraw/proofs/satisfiability/theorem.lean",
+            "declaration": "RLN.Withdraw.satisfiable",
+            "module": "crates.withdraw.proofs.satisfiability.theorem",
+            "trust": "crates/withdraw/proofs/satisfiability/TRUSTBOUNDARY.md",
+            "kernel": {
+              "RLN.Withdraw.satisfiable": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.Sample.public_fixed": [
+                "propext"
+              ],
+              "RLN.Withdraw.Sample.private_fixed": [
+                "propext"
+              ],
+              "RLN.Withdraw.Sample.valid": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.withdraw.proofs.satisfiability.Witness.accepted": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.withdraw.proofs.satisfiability.Witness.publicInputs_eq": [
+                "propext"
+              ],
+              "crates.withdraw.proofs.satisfiability.Witness.acceptsPublic": [
+                "propext",
+                "Quot.sound"
+              ]
+            },
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry withdraw --target satisfiability"
+          },
+          "artifact": {
+            "compile": "nargo compile --package withdraw --force",
+            "inner_sha256": "05f8afdc8c15bdee1f0ee1f5dbcfc6133ea3bb7a58654dc8eedc687aba28993d",
+            "inner_bytes": 53417,
+            "source_abi": "crates/withdraw/transpile_acir_lean/abi.json",
+            "abi_sha256": "35480dd1181ec763868d27da62b2918147999607f1b87740fa3a693688061027",
+            "public_layout": [
+              "_address\t0\t1",
+              "return\t1\t1",
+              "length\t2"
+            ],
+            "census": {
+              "functions": 1,
+              "wf": "true",
+              "assert_zero": 330
+            },
+            "opcodes": 330,
+            "range_bits": [],
+            "memory_types": [],
+            "import_args": [],
+            "cert_module": "crates.withdraw.transpile_acir_lean.Cert",
+            "abi_module": "crates.withdraw.transpile_acir_lean.ABI",
+            "files": {
+              "crates/withdraw/transpile_acir_lean/ABI.lean": "183075f10c1837b4c7182b406385c6f036d99a7458721d693680414552a647ef",
+              "crates/withdraw/transpile_acir_lean/Cert.lean": "e7aaad99df0c53b5023e4e0b61a1367b84e5ea363557ee32b354e94d72fe810d"
+            },
+            "translation": "compiled",
+            "kernel": {
+              "crates.withdraw.transpile_acir_lean.Cert.program": [],
+              "crates.withdraw.transpile_acir_lean.Cert.wire_wf": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.withdraw.transpile_acir_lean.Cert.encodes": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "crates.withdraw.transpile_acir_lean.Cert.unique": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "crates.withdraw.transpile_acir_lean.Cert.structure_ok": [
+                "propext"
+              ],
+              "RLN.Withdraw.entry": [
+                "propext"
+              ],
+              "RLN.Withdraw.public_layout": [],
+              "RLN.Withdraw.private_layout": [],
+              "RLN.Withdraw.return_layout": [],
+              "RLN.Withdraw.public_vector": [],
+              "RLN.Withdraw.R": [
+                "propext"
+              ],
+              "RLN.Withdraw.readPublic": [],
+              "RLN.Withdraw.readPrivate": []
+            },
+            "certificate_check": "passed",
+            "abi_check": "passed",
+            "trust": "crates/withdraw/transpile_acir_lean/TRUSTBOUNDARY.md",
+            "origin": "local patched compilation, no shipped artifact",
+            "json_note": "The file map includes temporary paths. Replay checks inner bytes and ABI separately.",
+            "obligations": [
+              "source and compatibility patch correspondence",
+              "compiler and ABI correspondence",
+              "encoding, extraction, kernel and backend model"
+            ]
+          },
+          "trust_index": "crates/withdraw/TRUSTBOUNDARY_INDEX.md",
+          "unpatched": "Noir 1.0.0 could not resolve std::hash::poseidon",
+          "specification": {
+            "SPECIFICATION": "crates/withdraw/specification/SPECIFICATION.md",
+            "SPEC_DECISIONS": "crates/withdraw/specification/SPEC_DECISIONS.md",
+            "PROPOSITIONS": "crates/withdraw/specification/PROPOSITIONS.md"
+          }
+        }
+      },
+      "properties": {
+        "signal": {
+          "P1.1": {
+            "file_id": 1,
+            "direction": "soundness",
+            "claim": "For every upper-accepted ABI pair, every original direction field is zero or one.",
+            "theorem": "crates/signal/proofs/property_1/theorem_1.lean",
+            "trust": "crates/signal/proofs/property_1/TRUSTBOUNDARY.md",
+            "status": "disproven",
+            "declaration": "RLN.Signal.directions_refuted",
+            "module": "crates.signal.proofs.property_1.theorem_1",
+            "line": 13,
+            "kernel": {
+              "RLN.Signal.directions_refuted": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Direction.lower": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Direction.upper": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Direction.facts": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.honest": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.signal.proofs.property_1.Witness.accepted": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.signal.proofs.property_1.Witness.publicInputs_eq": [
+                "propext"
+              ],
+              "crates.signal.proofs.property_1.Witness.acceptsPublic": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.binary_path": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.normalized_bits": [
+                "propext"
+              ],
+              "RLN.Signal.normalized_order": [
+                "propext"
+              ],
+              "RLN.Signal.normalized_root": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Choice.selected": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.reads_run": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.accepted_iff": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.opcode_binding": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "supplement": "RLN.Signal.binary_path",
+            "witnesses": [
+              {
+                "input": "crates/signal/proofs/satisfiability/helper/global/Prover.toml",
+                "input_sha256": "a561e69284a1cefbb65dfb8dd5a56c879d55244f4b8fb4a0eb7a2fd3cf8af26c",
+                "module": "crates.signal.proofs.satisfiability.Witness",
+                "source_sha256": "266ec75fd94f971dc0638a64f2acc9b67b6fc12d7a6fa33fc3905337ca7a50ce",
+                "witness_sha256": "284325efc037f0d24681c766dd5c47152422e84e026dd040b0eeb4e2d3f58358"
+              },
+              {
+                "input": "crates/signal/proofs/property_1/helper/global/Prover.toml",
+                "input_sha256": "b3f2f21dd143c563675b2817b582623ac9f3070864506897311010a5cb17a8e5",
+                "module": "crates.signal.proofs.property_1.Witness",
+                "source_sha256": "53c631cd1d39384415ec3d1e02cdc056322ab9f8512e3e2e1643436cf4adde8b",
+                "witness_sha256": "d7c05ca08e392234c44a06fee258ec38192c43d8b80baeb108467b2e871edec9",
+                "binary_name": "case_1.bin"
+              }
+            ],
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target P1.1",
+            "logical_assumptions": [],
+            "case_analysis": "crates/signal/proofs/property_1/TRUSTBOUNDARY.md#case-analysis",
+            "conclusion": "**Disproven.** Direction 2 at level zero preserves all five public fields. The equality bit at each level gives a binary path with the same root and an accepted execution.",
+            "specification_predicates": [
+              "P1"
+            ]
+          },
+          "P2.1": {
+            "file_id": 2,
+            "direction": "soundness",
+            "claim": "For every upper-accepted ABI pair, the root comes from the unary identity commitment, the full limit and all sixteen ordered pair hashes.",
+            "theorem": "crates/signal/proofs/property_2/theorem_2.lean",
+            "trust": "crates/signal/proofs/property_2/TRUSTBOUNDARY.md",
+            "status": "verified",
+            "declaration": "RLN.Signal.root_sound",
+            "module": "crates.signal.proofs.property_2.theorem_2",
+            "line": 12,
+            "kernel": {
+              "RLN.Signal.root_sound": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.root_output": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.path_prefix": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.branch_output": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.pair_output": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.leaf_output": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.accepted_iff": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.opcode_binding": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Poseidon.unary_ordered": [
+                "propext"
+              ],
+              "RLN.Poseidon.binary_ordered": [
+                "propext"
+              ],
+              "RLN.Poseidon.identityBlock_ok": [
+                "propext"
+              ],
+              "RLN.Poseidon.leafBlock_ok": [
+                "propext"
+              ],
+              "RLN.Poseidon.pairBlock_ok": [
+                "propext"
+              ],
+              "RLN.Poseidon.rootBlock_ok": [
+                "propext"
+              ]
+            },
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target P2.1",
+            "logical_assumptions": [],
+            "case_analysis": "crates/signal/proofs/property_2/TRUSTBOUNDARY.md#case-analysis",
+            "conclusion": "The full limit enters the rate leaf and every ordered path hash fixes the returned root, even for nonbinary direction fields.",
+            "specification_predicates": [
+              "P2"
+            ]
+          },
+          "P3.1": {
+            "file_id": 3,
+            "direction": "soundness",
+            "claim": "For every upper-accepted ABI pair, the original message ID is below 2³².",
+            "theorem": "crates/signal/proofs/property_3/theorem_3.lean",
+            "trust": "crates/signal/proofs/property_3/TRUSTBOUNDARY.md",
+            "status": "disproven",
+            "declaration": "RLN.Signal.idWidth_refuted",
+            "module": "crates.signal.proofs.property_3.theorem_3",
+            "line": 12,
+            "kernel": {
+              "RLN.Signal.idWidth_refuted": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.idWidth_of_limitWidth_and_order": [],
+              "RLN.Signal.LargeId.lower": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.LargeId.upper": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.LargeId.facts": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.honest": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.signal.proofs.property_3.Witness.accepted": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.signal.proofs.property_3.Witness.publicInputs_eq": [
+                "propext"
+              ],
+              "crates.signal.proofs.property_3.Witness.acceptsPublic": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.id_residue": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.ordered_residues": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.counter_facts": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.cast_sound": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.less_sound": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.accepted_iff": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.opcode_binding": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "supplement": "RLN.Signal.id_residue",
+            "witnesses": [
+              {
+                "input": "crates/signal/proofs/satisfiability/helper/global/Prover.toml",
+                "input_sha256": "a561e69284a1cefbb65dfb8dd5a56c879d55244f4b8fb4a0eb7a2fd3cf8af26c",
+                "module": "crates.signal.proofs.satisfiability.Witness",
+                "source_sha256": "266ec75fd94f971dc0638a64f2acc9b67b6fc12d7a6fa33fc3905337ca7a50ce",
+                "witness_sha256": "284325efc037f0d24681c766dd5c47152422e84e026dd040b0eeb4e2d3f58358"
+              },
+              {
+                "input": "crates/signal/proofs/property_3/helper/global/Prover.toml",
+                "input_sha256": "65a2954c6a9f74fcb03fdc2445fbe0bbf1943c222bcd49d15b52a3fe437a0da9",
+                "module": "crates.signal.proofs.property_3.Witness",
+                "source_sha256": "e1244ceb38edead76099c16b0500eace4992a85f696e862b30db569256714189",
+                "witness_sha256": "49cd4e3906c7b83cfadde68e3093a84219775c25a08a2be2a9b927eeba0a0abb",
+                "binary_name": "case_3.bin"
+              }
+            ],
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target P3.1",
+            "logical_assumptions": [],
+            "case_analysis": "crates/signal/proofs/property_3/TRUSTBOUNDARY.md#case-analysis",
+            "conclusion": "**Disproven.** ID 2³² + 3 passes at limit 4 with the same root and a different share and nullifier than ID 3. Only the low ID is guaranteed below 2³² − 1 and the full limit.",
+            "specification_predicates": [
+              "P3"
+            ]
+          },
+          "P4.1": {
+            "file_id": 4,
+            "direction": "soundness",
+            "claim": "For every upper-accepted ABI pair, the original user limit is below 2³².",
+            "theorem": "crates/signal/proofs/property_4/theorem_4.lean",
+            "trust": "crates/signal/proofs/property_4/TRUSTBOUNDARY.md",
+            "status": "disproven",
+            "declaration": "RLN.Signal.limitWidth_refuted",
+            "module": "crates.signal.proofs.property_4.theorem_4",
+            "line": 12,
+            "kernel": {
+              "RLN.Signal.limitWidth_refuted": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.LargeLimit.lower": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.LargeLimit.upper": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.LargeLimit.facts": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.honest": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.signal.proofs.property_4.Witness.accepted": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.signal.proofs.property_4.Witness.publicInputs_eq": [
+                "propext"
+              ],
+              "crates.signal.proofs.property_4.Witness.acceptsPublic": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.limit_residue": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.ordered_residues": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.counter_facts": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.cast_sound": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.less_sound": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.accepted_iff": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.opcode_binding": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "supplement": "RLN.Signal.limit_residue",
+            "witnesses": [
+              {
+                "input": "crates/signal/proofs/satisfiability/helper/global/Prover.toml",
+                "input_sha256": "a561e69284a1cefbb65dfb8dd5a56c879d55244f4b8fb4a0eb7a2fd3cf8af26c",
+                "module": "crates.signal.proofs.satisfiability.Witness",
+                "source_sha256": "266ec75fd94f971dc0638a64f2acc9b67b6fc12d7a6fa33fc3905337ca7a50ce",
+                "witness_sha256": "284325efc037f0d24681c766dd5c47152422e84e026dd040b0eeb4e2d3f58358"
+              },
+              {
+                "input": "crates/signal/proofs/property_4/helper/global/Prover.toml",
+                "input_sha256": "16cda38974252cf6a6ec2133c4dd9ef46cd5fad9ddf0df73493faa81f61c6564",
+                "module": "crates.signal.proofs.property_4.Witness",
+                "source_sha256": "fa9ec2b8c3fd1e4f65398fae83471b03b2bf97579085004c47cab59935606cf8",
+                "witness_sha256": "5cd11c0be0df2981f8932f24e126133198a4f0af7d6c09fd9ee86cf4df69c065",
+                "binary_name": "case_4.bin"
+              }
+            ],
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target P4.1",
+            "logical_assumptions": [],
+            "case_analysis": "crates/signal/proofs/property_4/TRUSTBOUNDARY.md#case-analysis",
+            "conclusion": "**Disproven.** Limit 2³² + 4 passes with ID 3 and changes the root. The low limit must be positive and below 2³².",
+            "specification_predicates": [
+              "P4"
+            ]
+          },
+          "P5.1": {
+            "file_id": 5,
+            "direction": "soundness",
+            "claim": "For every upper-accepted ABI pair, the full message ID is strictly below the full user limit.",
+            "theorem": "crates/signal/proofs/property_5/theorem_5.lean",
+            "trust": "crates/signal/proofs/property_5/TRUSTBOUNDARY.md",
+            "status": "disproven",
+            "declaration": "RLN.Signal.fullOrder_refuted",
+            "module": "crates.signal.proofs.property_5.theorem_5",
+            "line": 12,
+            "kernel": {
+              "RLN.Signal.fullOrder_refuted": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.LargeId.lower": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.LargeId.upper": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.LargeId.facts": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.honest": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.signal.proofs.property_3.Witness.accepted": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.signal.proofs.property_3.Witness.publicInputs_eq": [
+                "propext"
+              ],
+              "crates.signal.proofs.property_3.Witness.acceptsPublic": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.residue_order": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.order_if_id_fits": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.ordered_residues": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.counter_facts": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.cast_sound": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.less_sound": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.accepted_iff": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.opcode_binding": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "supplement": "RLN.Signal.residue_order",
+            "witnesses": [
+              {
+                "input": "crates/signal/proofs/satisfiability/helper/global/Prover.toml",
+                "input_sha256": "a561e69284a1cefbb65dfb8dd5a56c879d55244f4b8fb4a0eb7a2fd3cf8af26c",
+                "module": "crates.signal.proofs.satisfiability.Witness",
+                "source_sha256": "266ec75fd94f971dc0638a64f2acc9b67b6fc12d7a6fa33fc3905337ca7a50ce",
+                "witness_sha256": "284325efc037f0d24681c766dd5c47152422e84e026dd040b0eeb4e2d3f58358"
+              },
+              {
+                "input": "crates/signal/proofs/property_3/helper/global/Prover.toml",
+                "input_sha256": "65a2954c6a9f74fcb03fdc2445fbe0bbf1943c222bcd49d15b52a3fe437a0da9",
+                "module": "crates.signal.proofs.property_3.Witness",
+                "source_sha256": "e1244ceb38edead76099c16b0500eace4992a85f696e862b30db569256714189",
+                "witness_sha256": "49cd4e3906c7b83cfadde68e3093a84219775c25a08a2be2a9b927eeba0a0abb",
+                "binary_name": "case_3.bin"
+              }
+            ],
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target P5.1",
+            "logical_assumptions": [],
+            "case_analysis": "crates/signal/proofs/property_5/TRUSTBOUNDARY.md#case-analysis",
+            "conclusion": "**Disproven.** The same large ID exceeds the full limit. Strict order holds for the two residues. An additional bound on the original ID suffices for full order.",
+            "specification_predicates": [
+              "P5"
+            ]
+          },
+          "P6.1": {
+            "file_id": 6,
+            "direction": "soundness",
+            "claim": "For every upper-accepted ABI pair, the share is the secret plus the slope times the signal coordinate, with the full ID in the slope.",
+            "theorem": "crates/signal/proofs/property_6/theorem_6.lean",
+            "trust": "crates/signal/proofs/property_6/TRUSTBOUNDARY.md",
+            "status": "verified",
+            "declaration": "RLN.Signal.share_sound",
+            "module": "crates.signal.proofs.property_6.theorem_6",
+            "line": 11,
+            "kernel": {
+              "RLN.Signal.share_sound": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.slope_output": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.share_output": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.share_iff": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.accepted_iff": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.opcode_binding": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Poseidon.ternary_ordered": [
+                "propext"
+              ],
+              "RLN.Poseidon.slopeBlock_ok": [
+                "propext"
+              ]
+            },
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target P6.1",
+            "logical_assumptions": [],
+            "case_analysis": "crates/signal/proofs/property_6/TRUSTBOUNDARY.md#case-analysis",
+            "conclusion": "The specified field share uses the full ID even when it exceeds the comparison width.",
+            "specification_predicates": [
+              "P6"
+            ]
+          },
+          "P7.1": {
+            "file_id": 7,
+            "direction": "soundness",
+            "claim": "For every upper-accepted ABI pair, the internal nullifier hashes that same three-input slope.",
+            "theorem": "crates/signal/proofs/property_7/theorem_7.lean",
+            "trust": "crates/signal/proofs/property_7/TRUSTBOUNDARY.md",
+            "status": "verified",
+            "declaration": "RLN.Signal.nullifier_sound",
+            "module": "crates.signal.proofs.property_7.theorem_7",
+            "line": 12,
+            "kernel": {
+              "RLN.Signal.nullifier_sound": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.slope_output": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.null_output": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.accepted_iff": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.opcode_binding": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Poseidon.ternary_ordered": [
+                "propext"
+              ],
+              "RLN.Poseidon.slopeBlock_ok": [
+                "propext"
+              ],
+              "RLN.Poseidon.unary_ordered": [
+                "propext"
+              ],
+              "RLN.Poseidon.commitBlock_ok": [
+                "propext"
+              ]
+            },
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target P7.1",
+            "logical_assumptions": [],
+            "case_analysis": "crates/signal/proofs/property_7/TRUSTBOUNDARY.md#case-analysis",
+            "conclusion": "The unary nullifier uses exactly the slope from the share equation.",
+            "specification_predicates": [
+              "P7"
+            ]
+          },
+          "P-shared.1": {
+            "file_id": 8,
+            "direction": "soundness",
+            "claim": "Every upper-accepted pair meets the entire ideal relation on the same public and private values.",
+            "theorem": "crates/signal/proofs/property_8/theorem_8.lean",
+            "trust": "crates/signal/proofs/property_8/TRUSTBOUNDARY.md",
+            "status": "disproven",
+            "declaration": "RLN.Signal.signalIdeal_refuted",
+            "module": "crates.signal.proofs.property_8.theorem_8",
+            "line": 17,
+            "kernel": {
+              "RLN.Signal.signalIdeal_refuted": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Direction.lower": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Direction.upper": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Direction.facts": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.honest": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.signal.proofs.property_1.Witness.accepted": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.signal.proofs.property_1.Witness.publicInputs_eq": [
+                "propext"
+              ],
+              "crates.signal.proofs.property_1.Witness.acceptsPublic": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.signal_sound": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.ideal_iff_on_accepted": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.root_sound": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.share_sound": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.nullifier_sound": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.binary_path": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.residue_order": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.id_residue": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.limit_residue": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.accepted_iff": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.opcode_binding": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.signal_exact": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.normalized_acceptance": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.realize_residues": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.construct": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.inverse_exists": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Pratt.field_units": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "supplement": "RLN.Signal.signal_sound",
+            "witnesses": [
+              {
+                "input": "crates/signal/proofs/satisfiability/helper/global/Prover.toml",
+                "input_sha256": "a561e69284a1cefbb65dfb8dd5a56c879d55244f4b8fb4a0eb7a2fd3cf8af26c",
+                "module": "crates.signal.proofs.satisfiability.Witness",
+                "source_sha256": "266ec75fd94f971dc0638a64f2acc9b67b6fc12d7a6fa33fc3905337ca7a50ce",
+                "witness_sha256": "284325efc037f0d24681c766dd5c47152422e84e026dd040b0eeb4e2d3f58358"
+              },
+              {
+                "input": "crates/signal/proofs/property_1/helper/global/Prover.toml",
+                "input_sha256": "b3f2f21dd143c563675b2817b582623ac9f3070864506897311010a5cb17a8e5",
+                "module": "crates.signal.proofs.property_1.Witness",
+                "source_sha256": "53c631cd1d39384415ec3d1e02cdc056322ab9f8512e3e2e1643436cf4adde8b",
+                "witness_sha256": "d7c05ca08e392234c44a06fee258ec38192c43d8b80baeb108467b2e871edec9",
+                "binary_name": "case_1.bin"
+              },
+              {
+                "input": "crates/signal/proofs/property_3/helper/global/Prover.toml",
+                "input_sha256": "65a2954c6a9f74fcb03fdc2445fbe0bbf1943c222bcd49d15b52a3fe437a0da9",
+                "module": "crates.signal.proofs.property_3.Witness",
+                "source_sha256": "e1244ceb38edead76099c16b0500eace4992a85f696e862b30db569256714189",
+                "witness_sha256": "49cd4e3906c7b83cfadde68e3093a84219775c25a08a2be2a9b927eeba0a0abb",
+                "binary_name": "case_3.bin"
+              },
+              {
+                "input": "crates/signal/proofs/property_4/helper/global/Prover.toml",
+                "input_sha256": "16cda38974252cf6a6ec2133c4dd9ef46cd5fad9ddf0df73493faa81f61c6564",
+                "module": "crates.signal.proofs.property_4.Witness",
+                "source_sha256": "fa9ec2b8c3fd1e4f65398fae83471b03b2bf97579085004c47cab59935606cf8",
+                "witness_sha256": "5cd11c0be0df2981f8932f24e126133198a4f0af7d6c09fd9ee86cf4df69c065",
+                "binary_name": "case_4.bin"
+              }
+            ],
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target P-shared.1",
+            "logical_assumptions": [],
+            "case_analysis": "crates/signal/proofs/property_8/TRUSTBOUNDARY.md#case-analysis",
+            "conclusion": "**Disproven.** Acceptance on either side is equivalent to strict residue order and all three output equations. On accepted pairs the ideal holds exactly when the original directions are bits and both full counters fit.",
+            "specification_predicates": [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7"
+            ]
+          },
+          "Q1.1": {
+            "file_id": 9,
+            "direction": "completeness",
+            "claim": "For every specification-valid ABI pair, construct a lower-accepted extension. Realize all sixteen equality tests and both reads at each level, with opposite selections.",
+            "theorem": "crates/signal/proofs/property_9/theorem_9.lean",
+            "trust": "crates/signal/proofs/property_9/TRUSTBOUNDARY.md",
+            "status": "verified",
+            "declaration": "RLN.Signal.directions_complete",
+            "module": "crates.signal.proofs.property_9.theorem_9",
+            "line": 19,
+            "kernel": {
+              "RLN.Signal.directions_complete": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.realize": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.joint_of_execution": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.segment_of_run": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.construct": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.inverse_exists": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Pratt.field_units": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Choice.selected": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.select_build": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.all_path_build": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.reads_run": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target Q1.1",
+            "logical_assumptions": [],
+            "case_analysis": "crates/signal/proofs/property_9/TRUSTBOUNDARY.md#case-analysis",
+            "conclusion": "One extension realizes every equality and the two complementary memory reads at all sixteen levels.",
+            "specification_predicates": [
+              "Q1"
+            ]
+          },
+          "Q2.1": {
+            "file_id": 10,
+            "direction": "completeness",
+            "claim": "For every specification-valid ABI pair, construct a lower-accepted extension. Realize the identity and rate hashes and the entire ordered path, returning the specified root.",
+            "theorem": "crates/signal/proofs/property_10/theorem_10.lean",
+            "trust": "crates/signal/proofs/property_10/TRUSTBOUNDARY.md",
+            "status": "verified",
+            "declaration": "RLN.Signal.path_complete",
+            "module": "crates.signal.proofs.property_10.theorem_10",
+            "line": 16,
+            "kernel": {
+              "RLN.Signal.path_complete": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.realize": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.joint_of_execution": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.segment_of_run": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.construct": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.inverse_exists": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Pratt.field_units": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.path_prefix": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.root_output": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.leaf_output": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.pair_output": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target Q2.1",
+            "logical_assumptions": [],
+            "case_analysis": "crates/signal/proofs/property_10/TRUSTBOUNDARY.md#case-analysis",
+            "conclusion": "The same extension realizes the leaf, every path prefix and the exact returned root.",
+            "specification_predicates": [
+              "Q2"
+            ]
+          },
+          "Q3.1": {
+            "file_id": 11,
+            "direction": "completeness",
+            "claim": "For every specification-valid ABI pair, construct a lower-accepted extension. Realize the first cast with zero high part and the original message ID as residue.",
+            "theorem": "crates/signal/proofs/property_11/theorem_11.lean",
+            "trust": "crates/signal/proofs/property_11/TRUSTBOUNDARY.md",
+            "status": "verified",
+            "declaration": "RLN.Signal.id_complete",
+            "module": "crates.signal.proofs.property_11.theorem_11",
+            "line": 12,
+            "kernel": {
+              "RLN.Signal.id_complete": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.realize": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.joint_of_execution": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.segment_of_run": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.construct": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.inverse_exists": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Pratt.field_units": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.counter_facts": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.decompose": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.cast_sound": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target Q3.1",
+            "logical_assumptions": [],
+            "case_analysis": "crates/signal/proofs/property_11/TRUSTBOUNDARY.md#case-analysis",
+            "conclusion": "The first decomposition has quotient zero and the original ID as remainder.",
+            "specification_predicates": [
+              "Q3"
+            ]
+          },
+          "Q4.1": {
+            "file_id": 12,
+            "direction": "completeness",
+            "claim": "For every specification-valid ABI pair, construct a lower-accepted extension. Realize the second cast with zero high part and the original limit as residue.",
+            "theorem": "crates/signal/proofs/property_12/theorem_12.lean",
+            "trust": "crates/signal/proofs/property_12/TRUSTBOUNDARY.md",
+            "status": "verified",
+            "declaration": "RLN.Signal.limit_complete",
+            "module": "crates.signal.proofs.property_12.theorem_12",
+            "line": 12,
+            "kernel": {
+              "RLN.Signal.limit_complete": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.realize": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.joint_of_execution": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.segment_of_run": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.construct": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.inverse_exists": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Pratt.field_units": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.counter_facts": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.decompose": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.cast_sound": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target Q4.1",
+            "logical_assumptions": [],
+            "case_analysis": "crates/signal/proofs/property_12/TRUSTBOUNDARY.md#case-analysis",
+            "conclusion": "The second decomposition has quotient zero and the full limit as remainder.",
+            "specification_predicates": [
+              "Q4"
+            ]
+          },
+          "Q5.1": {
+            "file_id": 13,
+            "direction": "completeness",
+            "claim": "For every specification-valid ABI pair, construct a lower-accepted extension. Realize the exact comparison residual with a zero high part.",
+            "theorem": "crates/signal/proofs/property_13/theorem_13.lean",
+            "trust": "crates/signal/proofs/property_13/TRUSTBOUNDARY.md",
+            "status": "verified",
+            "declaration": "RLN.Signal.order_complete",
+            "module": "crates.signal.proofs.property_13.theorem_13",
+            "line": 12,
+            "kernel": {
+              "RLN.Signal.order_complete": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.realize": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.joint_of_execution": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.segment_of_run": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.construct": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.inverse_exists": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Pratt.field_units": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.less_sound": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.counter_facts": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.counter_build": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.small_comparison": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target Q5.1",
+            "logical_assumptions": [],
+            "case_analysis": "crates/signal/proofs/property_13/TRUSTBOUNDARY.md#case-analysis",
+            "conclusion": "The comparison has zero high part and the exact bounded residual.",
+            "specification_predicates": [
+              "Q5"
+            ]
+          },
+          "Q6.1": {
+            "file_id": 14,
+            "direction": "completeness",
+            "claim": "For every specification-valid ABI pair, construct a lower-accepted extension. Build the coefficient from the full secret, external nullifier and ID, then realize the specified share.",
+            "theorem": "crates/signal/proofs/property_14/theorem_14.lean",
+            "trust": "crates/signal/proofs/property_14/TRUSTBOUNDARY.md",
+            "status": "verified",
+            "declaration": "RLN.Signal.share_complete",
+            "module": "crates.signal.proofs.property_14.theorem_14",
+            "line": 12,
+            "kernel": {
+              "RLN.Signal.share_complete": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.realize": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.joint_of_execution": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.segment_of_run": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.construct": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.inverse_exists": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Pratt.field_units": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.slope_output": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.share_build": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.share_iff": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target Q6.1",
+            "logical_assumptions": [],
+            "case_analysis": "crates/signal/proofs/property_14/TRUSTBOUNDARY.md#case-analysis",
+            "conclusion": "The assignment realizes the specified slope on wire 4704 and share on wire 37.",
+            "specification_predicates": [
+              "Q6"
+            ]
+          },
+          "Q7.1": {
+            "file_id": 15,
+            "direction": "completeness",
+            "claim": "For every specification-valid ABI pair, construct a lower-accepted extension. Reuse the coefficient in the unary hash and realize the specified internal nullifier.",
+            "theorem": "crates/signal/proofs/property_15/theorem_15.lean",
+            "trust": "crates/signal/proofs/property_15/TRUSTBOUNDARY.md",
+            "status": "verified",
+            "declaration": "RLN.Signal.nullifier_complete",
+            "module": "crates.signal.proofs.property_15.theorem_15",
+            "line": 12,
+            "kernel": {
+              "RLN.Signal.nullifier_complete": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.realize": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.joint_of_execution": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.segment_of_run": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.construct": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.inverse_exists": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Pratt.field_units": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.slope_output": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.null_output": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target Q7.1",
+            "logical_assumptions": [],
+            "case_analysis": "crates/signal/proofs/property_15/TRUSTBOUNDARY.md#case-analysis",
+            "conclusion": "The assignment reuses wire 4704 and returns its unary hash on wire 39.",
+            "specification_predicates": [
+              "Q7"
+            ]
+          },
+          "Q-shared.1": {
+            "file_id": 16,
+            "direction": "completeness",
+            "claim": "Every specification-valid pair has one compatible lower-side execution meeting every local obligation and returning the specified outputs.",
+            "theorem": "crates/signal/proofs/property_16/theorem_16.lean",
+            "trust": "crates/signal/proofs/property_16/TRUSTBOUNDARY.md",
+            "status": "verified",
+            "declaration": "RLN.Signal.signal_complete",
+            "module": "crates.signal.proofs.property_16.theorem_16",
+            "line": 17,
+            "kernel": {
+              "RLN.Signal.signal_complete": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.signal_joint": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.execute": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.run_of_steps": [
+                "propext"
+              ],
+              "RLN.Signal.op_count": [],
+              "RLN.Signal.joint_of_execution": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.realize": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.ideal_residues": [
+                "propext"
+              ],
+              "RLN.Signal.segment_of_run": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.construct": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.realize_residues": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.original": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.specified_returns": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.build_all": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Pratt.powers_cover": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Pratt.certify": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Pratt.field_units": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.inverse_exists": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.levels_located": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.identity_located": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.leaf_located": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.slope_located": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.null_located": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.accepted_iff": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.opcode_binding": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target Q-shared.1",
+            "logical_assumptions": [],
+            "case_analysis": "crates/signal/proofs/property_16/TRUSTBOUNDARY.md#case-analysis",
+            "conclusion": "All seven conditions hold together on one assignment for every ideal pair. The combined conditions imply a complete lower execution.",
+            "specification_predicates": [
+              "Q1",
+              "Q2",
+              "Q3",
+              "Q4",
+              "Q5",
+              "Q6",
+              "Q7"
+            ]
+          }
+        },
+        "withdraw": {
+          "P1.1": {
+            "file_id": 1,
+            "direction": "soundness",
+            "claim": "For every upper-accepted ABI pair, the original public recipient is a canonical 160-bit address under decision D2.",
+            "theorem": "crates/withdraw/proofs/property_1/theorem_1.lean",
+            "trust": "crates/withdraw/proofs/property_1/TRUSTBOUNDARY.md",
+            "status": "disproven",
+            "declaration": "RLN.Withdraw.addressBound_refuted",
+            "module": "crates.withdraw.proofs.property_1.theorem_1",
+            "line": 12,
+            "kernel": {
+              "RLN.Withdraw.addressBound_refuted": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.LargeAddress.lower": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.LargeAddress.upper": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.LargeAddress.facts": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.honest": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.withdraw.proofs.property_1.Witness.accepted": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.withdraw.proofs.property_1.Witness.publicInputs_eq": [
+                "propext"
+              ],
+              "crates.withdraw.proofs.property_1.Witness.acceptsPublic": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.recipient_public": [
+                "propext"
+              ]
+            },
+            "supplement": "RLN.Withdraw.recipient_public",
+            "witnesses": [
+              {
+                "input": "crates/withdraw/proofs/satisfiability/helper/global/Prover.toml",
+                "input_sha256": "5e0fc43ddaa3736dcc32801f32a5853584f8a454f80863bdb09e2c0ec570c156",
+                "module": "crates.withdraw.proofs.satisfiability.Witness",
+                "source_sha256": "5a28c1302b8dac981966b654f750151df29b07dd4ab2889fa86faf98a481369b",
+                "witness_sha256": "aaa4f23d87499755a8aa21b6f940c52e02f0ada794b3aa4d75836deaea0de551"
+              },
+              {
+                "input": "crates/withdraw/proofs/property_1/helper/global/Prover.toml",
+                "input_sha256": "82969613080212adeb41f15f1c9ed2b34c8b799a0a9c72ad8f2ae96022715cab",
+                "module": "crates.withdraw.proofs.property_1.Witness",
+                "source_sha256": "f3bac7c7c542f13fa7bb370c579647256b39cf6c4972369c99317d0647dd0175",
+                "witness_sha256": "ec37aae85efa4c4ade28733bedd7132dfe752427df9d114b1b883a9107d01aaf",
+                "binary_name": "case_1.bin"
+              }
+            ],
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry withdraw --target P1.1",
+            "logical_assumptions": [],
+            "case_analysis": "crates/withdraw/proofs/property_1/TRUSTBOUNDARY.md#case-analysis",
+            "conclusion": "**Disproven under D2.** The field 2¹⁶⁰ + 1234 is accepted in the first public slot. The entire field is preserved.",
+            "specification_predicates": [
+              "P1"
+            ]
+          },
+          "P2.1": {
+            "file_id": 2,
+            "direction": "soundness",
+            "claim": "For every upper-accepted ABI pair, the returned identity commitment is the unary Poseidon hash of the supplied secret, independent of the address.",
+            "theorem": "crates/withdraw/proofs/property_2/theorem_2.lean",
+            "trust": "crates/withdraw/proofs/property_2/TRUSTBOUNDARY.md",
+            "status": "verified",
+            "declaration": "RLN.Withdraw.commitment",
+            "module": "crates.withdraw.proofs.property_2.theorem_2",
+            "line": 12,
+            "kernel": {
+              "RLN.Withdraw.commitment": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.accepted_iff": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.commit_ops": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.commit_output": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Poseidon.commitBlock_ok": [
+                "propext"
+              ],
+              "RLN.Poseidon.unary_ordered": [
+                "propext"
+              ]
+            },
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry withdraw --target P2.1",
+            "logical_assumptions": [],
+            "case_analysis": "crates/withdraw/proofs/property_2/TRUSTBOUNDARY.md#case-analysis",
+            "conclusion": "The unary commitment equation holds for every accepted pair and uses only the secret.",
+            "specification_predicates": [
+              "P2"
+            ]
+          },
+          "P-shared.1": {
+            "file_id": 3,
+            "direction": "soundness",
+            "claim": "For every upper-accepted pair, any replacement field address admits a lower-accepted assignment with the same secret and commitment. This is a new public instance.",
+            "theorem": "crates/withdraw/proofs/property_3/theorem_3.lean",
+            "trust": "crates/withdraw/proofs/property_3/TRUSTBOUNDARY.md",
+            "status": "verified",
+            "declaration": "RLN.Withdraw.replace_address",
+            "module": "crates.withdraw.proofs.property_3.theorem_3",
+            "line": 13,
+            "kernel": {
+              "RLN.Withdraw.replace_address": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.commit_located": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.construct": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.execute": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.field_complete": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.realize": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry withdraw --target P-shared.1",
+            "logical_assumptions": [],
+            "case_analysis": "crates/withdraw/proofs/property_3/TRUSTBOUNDARY.md#case-analysis",
+            "conclusion": "Every other field recipient gives a fresh accepted assignment with the same secret and commitment. This does not change an existing proof.",
+            "specification_predicates": [
+              "P1",
+              "P2"
+            ]
+          },
+          "P-shared.2": {
+            "file_id": 4,
+            "direction": "soundness",
+            "claim": "Every upper-accepted pair meets the entire ideal relation on the same public and private values.",
+            "theorem": "crates/withdraw/proofs/property_4/theorem_4.lean",
+            "trust": "crates/withdraw/proofs/property_4/TRUSTBOUNDARY.md",
+            "status": "disproven",
+            "declaration": "RLN.Withdraw.withdrawIdeal_refuted",
+            "module": "crates.withdraw.proofs.property_4.theorem_4",
+            "line": 12,
+            "kernel": {
+              "RLN.Withdraw.withdrawIdeal_refuted": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.LargeAddress.lower": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.LargeAddress.upper": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.LargeAddress.facts": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.honest": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.withdraw.proofs.property_1.Witness.accepted": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.withdraw.proofs.property_1.Witness.publicInputs_eq": [
+                "propext"
+              ],
+              "crates.withdraw.proofs.property_1.Witness.acceptsPublic": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.withdrawal_sound": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.withdrawal_exact": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "supplement": "RLN.Withdraw.withdrawal_sound",
+            "witnesses": [
+              {
+                "input": "crates/withdraw/proofs/satisfiability/helper/global/Prover.toml",
+                "input_sha256": "5e0fc43ddaa3736dcc32801f32a5853584f8a454f80863bdb09e2c0ec570c156",
+                "module": "crates.withdraw.proofs.satisfiability.Witness",
+                "source_sha256": "5a28c1302b8dac981966b654f750151df29b07dd4ab2889fa86faf98a481369b",
+                "witness_sha256": "aaa4f23d87499755a8aa21b6f940c52e02f0ada794b3aa4d75836deaea0de551"
+              },
+              {
+                "input": "crates/withdraw/proofs/property_1/helper/global/Prover.toml",
+                "input_sha256": "82969613080212adeb41f15f1c9ed2b34c8b799a0a9c72ad8f2ae96022715cab",
+                "module": "crates.withdraw.proofs.property_1.Witness",
+                "source_sha256": "f3bac7c7c542f13fa7bb370c579647256b39cf6c4972369c99317d0647dd0175",
+                "witness_sha256": "ec37aae85efa4c4ade28733bedd7132dfe752427df9d114b1b883a9107d01aaf",
+                "binary_name": "case_1.bin"
+              }
+            ],
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry withdraw --target P-shared.2",
+            "logical_assumptions": [],
+            "case_analysis": "crates/withdraw/proofs/property_4/TRUSTBOUNDARY.md#case-analysis",
+            "conclusion": "**Disproven under D2.** On either side, acceptance is equivalent to the commitment equation with the address unrestricted.",
+            "specification_predicates": [
+              "P1",
+              "P2"
+            ]
+          },
+          "Q1.1": {
+            "file_id": 5,
+            "direction": "completeness",
+            "claim": "For every specification-valid ABI pair, construct a lower-accepted extension. Carry the recipient unchanged into the first public slot of an accepted extension.",
+            "theorem": "crates/withdraw/proofs/property_5/theorem_5.lean",
+            "trust": "crates/withdraw/proofs/property_5/TRUSTBOUNDARY.md",
+            "status": "verified",
+            "declaration": "RLN.Withdraw.recipient_complete",
+            "module": "crates.withdraw.proofs.property_5.theorem_5",
+            "line": 12,
+            "kernel": {
+              "RLN.Withdraw.recipient_complete": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.realize": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.construct": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.execute": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry withdraw --target Q1.1",
+            "logical_assumptions": [],
+            "case_analysis": "crates/withdraw/proofs/property_5/TRUSTBOUNDARY.md#case-analysis",
+            "conclusion": "The address occupies the first public slot in the constructed assignment.",
+            "specification_predicates": [
+              "Q1"
+            ]
+          },
+          "Q2.1": {
+            "file_id": 6,
+            "direction": "completeness",
+            "claim": "For every specification-valid ABI pair, construct a lower-accepted extension. Execute the unary hash on the secret and return the specified commitment for any permitted address.",
+            "theorem": "crates/withdraw/proofs/property_6/theorem_6.lean",
+            "trust": "crates/withdraw/proofs/property_6/TRUSTBOUNDARY.md",
+            "status": "verified",
+            "declaration": "RLN.Withdraw.commitment_complete",
+            "module": "crates.withdraw.proofs.property_6.theorem_6",
+            "line": 12,
+            "kernel": {
+              "RLN.Withdraw.commitment_complete": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.realize": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.construct": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.execute": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry withdraw --target Q2.1",
+            "logical_assumptions": [],
+            "case_analysis": "crates/withdraw/proofs/property_6/TRUSTBOUNDARY.md#case-analysis",
+            "conclusion": "The same assignment realizes all 330 equations for the specified commitment and secret.",
+            "specification_predicates": [
+              "Q2"
+            ]
+          },
+          "Q-shared.1": {
+            "file_id": 7,
+            "direction": "completeness",
+            "claim": "Every specification-valid pair has one compatible lower-side execution meeting every local obligation and returning the specified outputs.",
+            "theorem": "crates/withdraw/proofs/property_7/theorem_7.lean",
+            "trust": "crates/withdraw/proofs/property_7/TRUSTBOUNDARY.md",
+            "status": "verified",
+            "declaration": "RLN.Withdraw.withdrawal_complete",
+            "module": "crates.withdraw.proofs.property_7.theorem_7",
+            "line": 16,
+            "kernel": {
+              "RLN.Withdraw.withdrawal_complete": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.withdrawal_joint": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.construct": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.execute": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.field_complete": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry withdraw --target Q-shared.1",
+            "logical_assumptions": [],
+            "case_analysis": "crates/withdraw/proofs/property_7/TRUSTBOUNDARY.md#case-analysis",
+            "conclusion": "One compatible assignment exists for every ideal pair. The construction extends to every field recipient.",
+            "specification_predicates": [
+              "Q1",
+              "Q2"
+            ]
+          }
+        }
+      },
+      "project": "rln.nr",
+      "component": "Rate-Limiting Nullifier circuits",
+      "validation": {
+        "trusted_files_checked": 55,
+        "trusted_oleans_rebuilt_and_matched": 45,
+        "sandbox_observed": "bwrap unavailable, auto fallback in the workspace sandbox"
+      },
+      "trust_review": {
+        "scope": "The two compiled compatibility builds and their exact assignment-level relations",
+        "reports": 27,
+        "kernel_dependencies_checked": 176,
+        "accepted_standard_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "additional_logical_assumptions": [],
+        "foundational_assumptions": [
+          "A-KERNEL"
+        ],
+        "external_correspondence": [
+          "A-BYTES",
+          "A-ENCODING",
+          "A-ABI",
+          "A-BACKEND",
+          "Noir compilation and patch equivalence",
+          "deployment identity"
+        ],
+        "field": "The required inverse property for nonzero BN254 scalars follows from RLN.Signal.Pratt.field_units and RLN.Signal.inverse_exists",
+        "external_checks": "See section 12 of each specification and the applicable trust report. No application, payout code or deployed verifier was in scope."
+      },
+      "modeling_assumptions": {
+        "signal": {
+          "D1": "Poseidon parameters",
+          "D2": "Depth and unsigned width",
+          "D3": "Leaf and path",
+          "D4": "Message and context"
+        },
+        "withdraw": {
+          "D1": "Poseidon parameters",
+          "D2": "Recipient representation",
+          "D3": "Recipient binding"
+        }
+      },
+      "finalization": {
+        "scope_replay": {
+          "command": "python3 shared_proof_support/helper/global/replay.py --entry signal --target P3.1",
+          "status": "passed",
+          "declarations": 37,
+          "modules_reused": 45,
+          "modules_rebuilt": 0
+        },
+        "status": "passed",
+        "started_utc": "2026-12-16T11:57:24Z",
+        "completed_utc": "2026-12-16T12:13:48Z",
+        "version": "v001",
+        "entries": [
+          "signal",
+          "withdraw"
+        ],
+        "replay_inputs_sha256": "96674142a88c0b9b69fb7ab418cabc911fd7d4c8e148e731f5c6772d1ecaa615",
+        "replay_inputs": {
+          ".gitignore": {
+            "mode": "100644",
+            "sha256": "82e3fe4d1e2849d5aef63f285802dc91d6a41b8600c0632f62cc36f742885ddd"
+          },
+          "LICENSE": {
+            "mode": "100644",
+            "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+          },
+          "Nargo.toml": {
+            "mode": "100644",
+            "sha256": "916576693ec9eca6776f4c5226ccfe4800d3fa4a702f4412ed52d6b28812c6db"
+          },
+          "crates/signal/Nargo.toml": {
+            "mode": "100644",
+            "sha256": "276cc6fe3ea30ed5f38b60d0d9e8a32d9d7766aeeb822ea40d7c1bdf59a2e30e"
+          },
+          "crates/signal/patches/Nargo.toml.diff": {
+            "mode": "100644",
+            "sha256": "3978ee59c354fc5c1a2615654aa0e776da60bd3964c6bf0035d534438aa0f537"
+          },
+          "crates/signal/patches/Nargo_patch.toml": {
+            "mode": "100644",
+            "sha256": "91ef49d4d8d774c506c13cc80474344995c6c169842a0d0ab3c87e73b4c11171"
+          },
+          "crates/signal/patches/src/main.diff": {
+            "mode": "100644",
+            "sha256": "995d5b271e3f2a2b213028b95d2eab427803cf4add365a7855d732e8c40a5d46"
+          },
+          "crates/signal/patches/src/main_patch.nr": {
+            "mode": "100644",
+            "sha256": "1ff0e04158fd1131ad0533004e1e404e2c2e911af3cfa1494cacf862d891f62e"
+          },
+          "crates/signal/patches/src/utils.diff": {
+            "mode": "100644",
+            "sha256": "96caaa3f79281ebba8e9fe3439929a895afa2cb521a8e16e97dfc18a3fee397e"
+          },
+          "crates/signal/patches/src/utils_patch.nr": {
+            "mode": "100644",
+            "sha256": "efd48559ca04b42f990fea10ecb7fdf142ef65c9e416bc3fbdaa4098bf5b5f14"
+          },
+          "crates/signal/proofs/property_1/Counterexample.lean": {
+            "mode": "100644",
+            "sha256": "29e03b6e157a0e69d69c247010e82ba9fdef0b4f1c81474b3d1d82406bd2c10c"
+          },
+          "crates/signal/proofs/property_1/Normalized.lean": {
+            "mode": "100644",
+            "sha256": "159a06b63d2e98e2c96ac751dbef8012f8873f71dd13f217bd0918507c557c4b"
+          },
+          "crates/signal/proofs/property_1/Selector.lean": {
+            "mode": "100644",
+            "sha256": "f156fab1188ce6dede5e85732073d6f90e664507bf39cdf9d0c5e77acfc5106e"
+          },
+          "crates/signal/proofs/property_1/Witness.lean": {
+            "mode": "100644",
+            "sha256": "53c631cd1d39384415ec3d1e02cdc056322ab9f8512e3e2e1643436cf4adde8b"
+          },
+          "crates/signal/proofs/property_1/helper/global/Prover.toml": {
+            "mode": "100644",
+            "sha256": "b3f2f21dd143c563675b2817b582623ac9f3070864506897311010a5cb17a8e5"
+          },
+          "crates/signal/proofs/property_1/theorem_1.lean": {
+            "mode": "100644",
+            "sha256": "4c4f987310e34a42eec138949f04cb9c198ffa11a1868fceceb7d5bd60bcb108"
+          },
+          "crates/signal/proofs/property_10/theorem_10.lean": {
+            "mode": "100644",
+            "sha256": "bd66018c33093462567a10be4cacaccd9e53f7a8e9c5b7e3cda07a9ed2b92ae1"
+          },
+          "crates/signal/proofs/property_11/Wide.lean": {
+            "mode": "100644",
+            "sha256": "0032ccaebd6d60c3e3c2e5f5e36060d3758cf27bfaa8f8f81589435c8340d108"
+          },
+          "crates/signal/proofs/property_11/theorem_11.lean": {
+            "mode": "100644",
+            "sha256": "8591430a2bed2e10962efedb8777b0e76e76f30141e58ec2f513c6f2e4062d55"
+          },
+          "crates/signal/proofs/property_12/theorem_12.lean": {
+            "mode": "100644",
+            "sha256": "b4bb86222aa5f64697521cc290227dd5fcc9ebdffa685e34c6e65e0ccadd8920"
+          },
+          "crates/signal/proofs/property_13/Counters.lean": {
+            "mode": "100644",
+            "sha256": "0b6e8e172e5cfb255fdcf7d0961456026c21d6b7ee5ab425fed6c3a328536eaf"
+          },
+          "crates/signal/proofs/property_13/theorem_13.lean": {
+            "mode": "100644",
+            "sha256": "79eda40f37ec534f0695aae6a0f16ae1c68f6fbe9847a99193ef83cf54262f5c"
+          },
+          "crates/signal/proofs/property_14/theorem_14.lean": {
+            "mode": "100644",
+            "sha256": "e6dafd68d84132116c7a7ed6c54669d59b75393728042ac73ae4ae203d1d2ffd"
+          },
+          "crates/signal/proofs/property_15/theorem_15.lean": {
+            "mode": "100644",
+            "sha256": "05aff9464d41663f7fa44c2f74215e71128bda0f4de2851cc915124fff294387"
+          },
+          "crates/signal/proofs/property_16/Construct.lean": {
+            "mode": "100644",
+            "sha256": "935c6e9645f6e6f8c2acb89ef6392fd3f9b45794a5102a58d554ef32cd0f3e7d"
+          },
+          "crates/signal/proofs/property_16/Intervals.lean": {
+            "mode": "100644",
+            "sha256": "4f853c545c9f91941ab8ab484cc83da5a6d537ebacc3a86f359e8584c416bc21"
+          },
+          "crates/signal/proofs/property_16/Joint.lean": {
+            "mode": "100644",
+            "sha256": "4168b6a09452138c3eeea8806565c73cce8fe22811b066e2999a6b570b32925a"
+          },
+          "crates/signal/proofs/property_16/ModExp.lean": {
+            "mode": "100644",
+            "sha256": "82f4e8a701c551e454cce3ec6b3072e047084734d94ac1aeab795784d9ee8b3b"
+          },
+          "crates/signal/proofs/property_16/Pratt.lean": {
+            "mode": "100644",
+            "sha256": "0d5e9fd057a355d51ecaec2a38e5ef732bb501cc221b63db71f04f4d6c9b66b6"
+          },
+          "crates/signal/proofs/property_16/Stages.lean": {
+            "mode": "100644",
+            "sha256": "47d6b17071c4c00fd63e5c6410bb5020e7f43891e69068f14c02514b7d0d7bd1"
+          },
+          "crates/signal/proofs/property_16/Units.lean": {
+            "mode": "100644",
+            "sha256": "5b231a2960e1111dbde3b611104f82bb58f7486c071b779c2749d77a47d16336"
+          },
+          "crates/signal/proofs/property_16/theorem_16.lean": {
+            "mode": "100644",
+            "sha256": "c1b38621e7308c9941ca4de975fe85ef59c312a8641d6c0cdba7b6368df31140"
+          },
+          "crates/signal/proofs/property_2/Merkle.lean": {
+            "mode": "100644",
+            "sha256": "33c42f13de36d64dcbe0881ab3f93e9ea18d5905455c64c02fd33691ac7cc2ce"
+          },
+          "crates/signal/proofs/property_2/theorem_2.lean": {
+            "mode": "100644",
+            "sha256": "b389892d982a86e522f5034efd3909668793cb6ef4b2af13fd0da834360e79fd"
+          },
+          "crates/signal/proofs/property_3/Cast.lean": {
+            "mode": "100644",
+            "sha256": "2dbbc18a2aa362df59b49d581b9136085584fab3c9ae2c2d984d9bf8233baa84"
+          },
+          "crates/signal/proofs/property_3/Counterexample.lean": {
+            "mode": "100644",
+            "sha256": "b4f5aac28d7075dac385726b71a4393daa442fe2590fe20b208355ee234b5b9c"
+          },
+          "crates/signal/proofs/property_3/Witness.lean": {
+            "mode": "100644",
+            "sha256": "e1244ceb38edead76099c16b0500eace4992a85f696e862b30db569256714189"
+          },
+          "crates/signal/proofs/property_3/helper/global/Prover.toml": {
+            "mode": "100644",
+            "sha256": "65a2954c6a9f74fcb03fdc2445fbe0bbf1943c222bcd49d15b52a3fe437a0da9"
+          },
+          "crates/signal/proofs/property_3/theorem_3.lean": {
+            "mode": "100644",
+            "sha256": "77c1b0f8165409e61f4abf4febcc6a3cc084169f749e8b879a58dc48f95331fa"
+          },
+          "crates/signal/proofs/property_4/Counterexample.lean": {
+            "mode": "100644",
+            "sha256": "9c8791131a5772e112cd0148d6adaa071d99665fa5edd6dabbc1cee1cade5755"
+          },
+          "crates/signal/proofs/property_4/Witness.lean": {
+            "mode": "100644",
+            "sha256": "fa9ec2b8c3fd1e4f65398fae83471b03b2bf97579085004c47cab59935606cf8"
+          },
+          "crates/signal/proofs/property_4/helper/global/Prover.toml": {
+            "mode": "100644",
+            "sha256": "16cda38974252cf6a6ec2133c4dd9ef46cd5fad9ddf0df73493faa81f61c6564"
+          },
+          "crates/signal/proofs/property_4/theorem_4.lean": {
+            "mode": "100644",
+            "sha256": "60f6145bee8fa84045f021e5ef4331caacb47e19f265344dc764f091f5e259e8"
+          },
+          "crates/signal/proofs/property_5/Comparison.lean": {
+            "mode": "100644",
+            "sha256": "a4adf9fbb3e9be77720aacf4e1bfe5e5aecd072d2e4a6b2cbe76cf305fdfb11f"
+          },
+          "crates/signal/proofs/property_5/Residues.lean": {
+            "mode": "100644",
+            "sha256": "497ceec8ad286e47f92682e87c79b9b3f3ddb5dad239fa0cd97d1b680ebe4e32"
+          },
+          "crates/signal/proofs/property_5/theorem_5.lean": {
+            "mode": "100644",
+            "sha256": "8924b2dcdd24883e90759a38216d19207fda652b5153fc4425ec9dd0cc0ad77e"
+          },
+          "crates/signal/proofs/property_6/Share.lean": {
+            "mode": "100644",
+            "sha256": "68c275711bb5b335e8774f823b57506b2c729ba05ea9fb1d66a2281114c034d6"
+          },
+          "crates/signal/proofs/property_6/theorem_6.lean": {
+            "mode": "100644",
+            "sha256": "952fa76a1b2540204e10e1c858acb97a458e3129c6f119922fbdd3cdcd6aef8f"
+          },
+          "crates/signal/proofs/property_7/theorem_7.lean": {
+            "mode": "100644",
+            "sha256": "a1892945deee290bf4605cc4d53e79ea28c643dbd23a705c84422becf33dbed3"
+          },
+          "crates/signal/proofs/property_8/Binding.lean": {
+            "mode": "100644",
+            "sha256": "9b3b81ce7fd89702b0ad07ddc5a2696a80b91e6cfee6cf71db6be84aae08ad8e"
+          },
+          "crates/signal/proofs/property_8/Bounds.lean": {
+            "mode": "100644",
+            "sha256": "9ca7f49f9d728040331fff2d157a5749f03fcc36ff4266e2382d36223cd61a1a"
+          },
+          "crates/signal/proofs/property_8/Honest.lean": {
+            "mode": "100644",
+            "sha256": "5752d17654d222777d86fc3d31e2107d27821ef2cd2862b201557a568d3c7846"
+          },
+          "crates/signal/proofs/property_8/Layout.lean": {
+            "mode": "100644",
+            "sha256": "0930543e5001de87cd75b326c221d1e42a003bee5531186cfc970a4b56bf64ea"
+          },
+          "crates/signal/proofs/property_8/Pieces1.lean": {
+            "mode": "100644",
+            "sha256": "e29b3e205320a03e64d19fa3231a2d6118acd37a79d1a9fc8a4f73be5ab419ac"
+          },
+          "crates/signal/proofs/property_8/Pieces2.lean": {
+            "mode": "100644",
+            "sha256": "cbef16fc39eefdc9effcd9d6b43921b51f8a69c014f6bcfb4d50cb5febf1e8ca"
+          },
+          "crates/signal/proofs/property_8/Pieces3.lean": {
+            "mode": "100644",
+            "sha256": "bf5956ea550c5019ff4c0ef9f24d27c7b1502c4ca4f5e4e0e4702a23649a5a0c"
+          },
+          "crates/signal/proofs/property_8/Pieces4.lean": {
+            "mode": "100644",
+            "sha256": "dd6f66f5b0c5f0d705f5b8d9c68ae7a4edf5f781c66613308ec92ccf40d7213f"
+          },
+          "crates/signal/proofs/property_8/Pieces5.lean": {
+            "mode": "100644",
+            "sha256": "e895faefe834cc1a8cf25a853d295b5dcbd116e5ecbc627e604ed37084af741b"
+          },
+          "crates/signal/proofs/property_8/Program.lean": {
+            "mode": "100644",
+            "sha256": "77d36befb8df505494669d4f4df439ebd07fe3c8c0b48e76ee5a7f97f6535edd"
+          },
+          "crates/signal/proofs/property_8/Run.lean": {
+            "mode": "100644",
+            "sha256": "998268b4d6f69b12fa5c8acec02bcfcd25d7cce686b88033e112373bc92fa314"
+          },
+          "crates/signal/proofs/property_8/Slices.lean": {
+            "mode": "100644",
+            "sha256": "89e6141a20b014d5874a683dd181b272a83f3bb9d916bb5379c23b3bd2071b48"
+          },
+          "crates/signal/proofs/property_8/Statement.lean": {
+            "mode": "100644",
+            "sha256": "c3b245a09f6b4cfad43aae991743a082569b339d4e378792935d73f066c59eb9"
+          },
+          "crates/signal/proofs/property_8/Wiring.lean": {
+            "mode": "100644",
+            "sha256": "98bdf8ee0e8e5f5a03e8887602a6c33c2a33227ada45f2974c54100b811c758a"
+          },
+          "crates/signal/proofs/property_8/theorem_8.lean": {
+            "mode": "100644",
+            "sha256": "3699849730eae5cc4b677f0408c2e54016ad380aaf826bc3f05078ae84191618"
+          },
+          "crates/signal/proofs/property_9/Path.lean": {
+            "mode": "100644",
+            "sha256": "43a5a05bf3da6c1540a0b6db50e3879a8cb3273da9ae187642c0aba88b17e55a"
+          },
+          "crates/signal/proofs/property_9/theorem_9.lean": {
+            "mode": "100644",
+            "sha256": "a253229f9ce1d6e7db17ffc75ee491303d64c18ac21158d42eba661005d000eb"
+          },
+          "crates/signal/proofs/satisfiability/Sample.lean": {
+            "mode": "100644",
+            "sha256": "ff057d0eb3c1ba65d7ce3e92a36efdf99873dddd33cb4d0f7b094a654d169f93"
+          },
+          "crates/signal/proofs/satisfiability/Witness.lean": {
+            "mode": "100644",
+            "sha256": "266ec75fd94f971dc0638a64f2acc9b67b6fc12d7a6fa33fc3905337ca7a50ce"
+          },
+          "crates/signal/proofs/satisfiability/helper/global/Prover.toml": {
+            "mode": "100644",
+            "sha256": "a561e69284a1cefbb65dfb8dd5a56c879d55244f4b8fb4a0eb7a2fd3cf8af26c"
+          },
+          "crates/signal/proofs/satisfiability/theorem.lean": {
+            "mode": "100644",
+            "sha256": "2058db679ac76055b9da4c0a628fac097cb22308ea6c92bd7fdf15b9fbadbdd4"
+          },
+          "crates/signal/src/main.nr": {
+            "mode": "100644",
+            "sha256": "71b97b44ad60811367f0d9078642b04756dba6c8366049c3a9cae66f0c424664"
+          },
+          "crates/signal/src/utils.nr": {
+            "mode": "100644",
+            "sha256": "258bc3d43ced3ff63d0c3ac998d8cdd4fdb87928d5dd754ece8fc118044b17da"
+          },
+          "crates/signal/transpile_acir_lean/ABI.lean": {
+            "mode": "100644",
+            "sha256": "e2bfe128a1c14a74e0fd51da025516724a6348e705d42f70592795df844fd82a"
+          },
+          "crates/signal/transpile_acir_lean/Cert.lean": {
+            "mode": "100644",
+            "sha256": "8b5d9f882b2d862ec652ccd1fb058c2da8ba84d0f8860dcb92ce8f3aac66559a"
+          },
+          "crates/signal/transpile_acir_lean/Cert/P1.lean": {
+            "mode": "100644",
+            "sha256": "1a2e968ffa1148b25a5689f8c76728ddc53ecd5c2ac1c66ca9a0cb721aebee6d"
+          },
+          "crates/signal/transpile_acir_lean/Cert/P2.lean": {
+            "mode": "100644",
+            "sha256": "649586ef2791be1a496ebf56f34a98610336f48c7cc0f46f43ab3f5ab0e6457a"
+          },
+          "crates/signal/transpile_acir_lean/Cert/P3.lean": {
+            "mode": "100644",
+            "sha256": "b32ac8b41457423ccb00332ef0d96ab26e9e8c87ad1acb0cb51a26e5d84ad975"
+          },
+          "crates/signal/transpile_acir_lean/Cert/P4.lean": {
+            "mode": "100644",
+            "sha256": "9a4705356f891047daf44e86cc56e864f4e9dc7af7f6fe386efefe9c4446d16c"
+          },
+          "crates/signal/transpile_acir_lean/abi.json": {
+            "mode": "100644",
+            "sha256": "01f119c4f3beaee68cdd9e4eebde6e73848ceb7dc949736f636823ce74497bb5"
+          },
+          "crates/withdraw/Nargo.toml": {
+            "mode": "100644",
+            "sha256": "f709f6fdfa174f0b8fa4c4b29479422c398247c922726d87e8cd4f7cfa5ba82b"
+          },
+          "crates/withdraw/patches/Nargo.toml.diff": {
+            "mode": "100644",
+            "sha256": "d0072da3038db56fcdd67ce80d43cf4b2c550588a59abe0d5db1c5265d7b80c5"
+          },
+          "crates/withdraw/patches/Nargo_patch.toml": {
+            "mode": "100644",
+            "sha256": "892226126707b428e49db839130e8d44f460df690803a60431f9c1b2a7334b6d"
+          },
+          "crates/withdraw/patches/src/main.diff": {
+            "mode": "100644",
+            "sha256": "1ecf20a80367c078988b1fd66c2373ede0321d259af542149ebfa293fbdffa46"
+          },
+          "crates/withdraw/patches/src/main_patch.nr": {
+            "mode": "100644",
+            "sha256": "f002b681d602787df9f8a1ad6b98b481544086bbe72dd4407bc1717d88beb756"
+          },
+          "crates/withdraw/proofs/property_1/Counterexample.lean": {
+            "mode": "100644",
+            "sha256": "d82e70187f7e4e6310720f1c38d696e4bd133dd5e899f98cd3b21c180ddacce4"
+          },
+          "crates/withdraw/proofs/property_1/Witness.lean": {
+            "mode": "100644",
+            "sha256": "f3bac7c7c542f13fa7bb370c579647256b39cf6c4972369c99317d0647dd0175"
+          },
+          "crates/withdraw/proofs/property_1/helper/global/Prover.toml": {
+            "mode": "100644",
+            "sha256": "82969613080212adeb41f15f1c9ed2b34c8b799a0a9c72ad8f2ae96022715cab"
+          },
+          "crates/withdraw/proofs/property_1/theorem_1.lean": {
+            "mode": "100644",
+            "sha256": "4e59b6b664e2328c5fa2ee495673cab55a187f1900e5e7deef23ba428144b4e7"
+          },
+          "crates/withdraw/proofs/property_2/Block.lean": {
+            "mode": "100644",
+            "sha256": "37e5b13943fdd74367db162de4e4d5ad163507eb6d2622a4a9c4448cc007ea38"
+          },
+          "crates/withdraw/proofs/property_2/theorem_2.lean": {
+            "mode": "100644",
+            "sha256": "8b412f31908f3d5f313e11a8e1056226fe355f77a250e1694eaab12a373dc114"
+          },
+          "crates/withdraw/proofs/property_3/theorem_3.lean": {
+            "mode": "100644",
+            "sha256": "e6c6cac36353fd7f758253456b11b00c100aeff13b68736dca5ab3995ea6d32e"
+          },
+          "crates/withdraw/proofs/property_4/Honest.lean": {
+            "mode": "100644",
+            "sha256": "334121630375268bf4c6000e7a5b73e6100636409a4cf7e01b3d0c5da1ca1e36"
+          },
+          "crates/withdraw/proofs/property_4/Statement.lean": {
+            "mode": "100644",
+            "sha256": "543676fc746013183ab782b508755cb1879bc691c3afa646909af2702216c113"
+          },
+          "crates/withdraw/proofs/property_4/theorem_4.lean": {
+            "mode": "100644",
+            "sha256": "d9580d6965a8dfd8c3d20d9c4468d14e6726ac8e3d3ff0212cc1e68f79ae4041"
+          },
+          "crates/withdraw/proofs/property_5/theorem_5.lean": {
+            "mode": "100644",
+            "sha256": "64f52bd796c66e8e28c6b90d16b7b4e323202130e130e07cba03652d7c49f919"
+          },
+          "crates/withdraw/proofs/property_6/theorem_6.lean": {
+            "mode": "100644",
+            "sha256": "09bd463324c27f2fa1eaf112eb510ffa45a3db992a634cd92498ee3ad573d91b"
+          },
+          "crates/withdraw/proofs/property_7/Extension.lean": {
+            "mode": "100644",
+            "sha256": "57e7ac011a6c98a17dcbc1eb0195e804b1d79f7ca3ba1ae48b32f34aafb636e1"
+          },
+          "crates/withdraw/proofs/property_7/theorem_7.lean": {
+            "mode": "100644",
+            "sha256": "e59a56d3400b49a024c7ded69cbdba27293896ec96f954526e9d01f851ed8321"
+          },
+          "crates/withdraw/proofs/satisfiability/Sample.lean": {
+            "mode": "100644",
+            "sha256": "7e0214e764ae0dd57fe4c06eedb6d50d05597776d6eb7245d525964469249d17"
+          },
+          "crates/withdraw/proofs/satisfiability/Witness.lean": {
+            "mode": "100644",
+            "sha256": "5a28c1302b8dac981966b654f750151df29b07dd4ab2889fa86faf98a481369b"
+          },
+          "crates/withdraw/proofs/satisfiability/helper/global/Prover.toml": {
+            "mode": "100644",
+            "sha256": "5e0fc43ddaa3736dcc32801f32a5853584f8a454f80863bdb09e2c0ec570c156"
+          },
+          "crates/withdraw/proofs/satisfiability/theorem.lean": {
+            "mode": "100644",
+            "sha256": "62cb4a32c04eb64807ac9aad4c6bdc5885277832e022ab23d242243822fc0c34"
+          },
+          "crates/withdraw/src/main.nr": {
+            "mode": "100644",
+            "sha256": "172a391491c73beeb97664ef93a84f197d96f81084993d39cf3a5fa8fb94712c"
+          },
+          "crates/withdraw/transpile_acir_lean/ABI.lean": {
+            "mode": "100644",
+            "sha256": "183075f10c1837b4c7182b406385c6f036d99a7458721d693680414552a647ef"
+          },
+          "crates/withdraw/transpile_acir_lean/Cert.lean": {
+            "mode": "100644",
+            "sha256": "e7aaad99df0c53b5023e4e0b61a1367b84e5ea363557ee32b354e94d72fe810d"
+          },
+          "crates/withdraw/transpile_acir_lean/abi.json": {
+            "mode": "100644",
+            "sha256": "35480dd1181ec763868d27da62b2918147999607f1b87740fa3a693688061027"
+          },
+          "lean-toolchain": {
+            "mode": "100644",
+            "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+          },
+          "shared_proof_support/Construction.lean": {
+            "mode": "100644",
+            "sha256": "0746e1e8f69e0cccddca083f128d71937840cc6a03c41dd13ce9f6bc7d114eee"
+          },
+          "shared_proof_support/helper/global/replay.py": {
+            "mode": "100644",
+            "sha256": "85feca56825f9b0ef7af97780705bf15e02531aa450d13f17dff2f2e0ef5a01e"
+          },
+          "shared_proof_support/helper/global/stage.py": {
+            "mode": "100644",
+            "sha256": "8b7165053e0249b3b881b5bafe87c79ee52615bba5c254b916971135833dc92e"
+          },
+          "shared_proof_support/poseidon/Agreement.lean": {
+            "mode": "100644",
+            "sha256": "cc662cbe7573252d9cedaabf561a0d422333d3e1eedc60a578b7099647fdd6a6"
+          },
+          "shared_proof_support/poseidon/Arithmetic.lean": {
+            "mode": "100644",
+            "sha256": "76ca20e941c916c2cfa530ece069e7089489e72a80ef47c3b66fac7c558d6299"
+          },
+          "shared_proof_support/poseidon/Circuit.lean": {
+            "mode": "100644",
+            "sha256": "49be3a866a6050ea550dc092cf558aa65ec3075de7d93c932d4bd5be5e70759c"
+          },
+          "shared_proof_support/poseidon/Direct.lean": {
+            "mode": "100644",
+            "sha256": "feea8b6fc4d6efcb5dfc60ac9719780a57f4b29940281128192db05539838273"
+          },
+          "shared_proof_support/poseidon/Equations.lean": {
+            "mode": "100644",
+            "sha256": "a1679ddb108cfa654652c4a0660456af97b1c2a52c50076ecb43b30200a5d7ed"
+          },
+          "shared_proof_support/poseidon/Hash.lean": {
+            "mode": "100644",
+            "sha256": "cb596146302c54ab2c04b590d262adac3cd295d8f7a364de9a9103fc713b2c38"
+          },
+          "shared_proof_support/poseidon/Initial.lean": {
+            "mode": "100644",
+            "sha256": "0e4ff002fba15247713f8811c11157316dc296a77ac64f6d1d09d0fbf6f0ab3d"
+          },
+          "shared_proof_support/poseidon/Instances.lean": {
+            "mode": "100644",
+            "sha256": "40bd91d6d69f93437c56c456115d52c500bba23f65365eb1699aeae6ffbf2f1a"
+          },
+          "shared_proof_support/poseidon/LICENSE": {
+            "mode": "100644",
+            "sha256": "4458503dd48e88c4e0b945fb252a08b93c40ec757309b8ffa7c594dfa1e35104"
+          },
+          "shared_proof_support/poseidon/Leaf.lean": {
+            "mode": "100644",
+            "sha256": "6620d12b5f04a267792d39d7dc29f85d7d282b818ac106bfdf708da8df12086c"
+          },
+          "shared_proof_support/poseidon/Ordered.lean": {
+            "mode": "100644",
+            "sha256": "469839fda6d3c672ed666a7ce6510190b471ffe6ce51c523ff9187243b5465d9"
+          },
+          "shared_proof_support/poseidon/Pair.lean": {
+            "mode": "100644",
+            "sha256": "66574629743b4eb066d2a57abd8568a4adf5e78d415fcf12e3fb6e084ad3a69c"
+          },
+          "shared_proof_support/poseidon/Parameters.lean": {
+            "mode": "100644",
+            "sha256": "2673442c82f8236d43bff03607d469990f833d265d1e53c2581f9473d88c4c14"
+          },
+          "shared_proof_support/poseidon/Reference.lean": {
+            "mode": "100644",
+            "sha256": "4ee82b7e820c2b14e3b69bf91f46d4e21aaeab1060559edc28b64739a1b6f1ac"
+          },
+          "shared_proof_support/poseidon/Rounds.lean": {
+            "mode": "100644",
+            "sha256": "265167a8f038b920ec276ff5cd852b796024b180ca870ef53503aeb2ecda6367"
+          },
+          "shared_proof_support/poseidon/Slope.lean": {
+            "mode": "100644",
+            "sha256": "2e5150b7cc59499682e8bee721b2ed362dbff2846fe7d8b5eb8e613bf6fcd0e4"
+          },
+          "shared_proof_support/poseidon/Symbols.lean": {
+            "mode": "100644",
+            "sha256": "4bfe75adc2c87c5ad819b734281aaa77526cb7a2e95a1e715e40aeec49d75ac2"
+          },
+          "shared_proof_support/poseidon/Unary.lean": {
+            "mode": "100644",
+            "sha256": "90ba21e211dec6c0470797c9b8a15f93c334a8955113bb176d2eded7202edb29"
+          }
+        },
+        "digest_convention": "SHA-256 of UTF-8 compact JSON with object keys sorted and Unicode unescaped. The replay input map uses repository-relative paths, Git modes and SHA-256 file digests.",
+        "toolchain": {
+          "transpiler": {
+            "name": "acir-lean",
+            "repository": "https://github.com/jilgolfo/acir-lean.git",
+            "commit": "9d9d4c69bcb58d050d2348526a6c6f3774320397",
+            "trusted_lock_sha256": "97827ca9d9966495fe31a4379496a0a93e2e53081bfe2213edc73a050046a6a4"
+          },
+          "nargo": {
+            "version": "1.0.0",
+            "commit": "275d3ab1a5c916c6ea73e8d6b943f685f574500c",
+            "format": "MsgpackCompact"
+          },
+          "lean": {
+            "version": "4.35.0",
+            "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+            "lake": "5.0.0-src+eb6cafb"
+          },
+          "backend_model": "Barretenberg 6.0.0",
+          "field": "BN254 scalar",
+          "flags": [
+            "--force"
+          ],
+          "inliner_aggressiveness": 9223372036854775807,
+          "sandbox": "auto"
+        },
+        "command": "python3 shared_proof_support/helper/global/replay.py --target all --clean",
+        "settings": {
+          "ACIR_SANDBOX": "auto",
+          "ACIR_LEAN": "supplied clean checkout at the pinned revision",
+          "platform": "Linux x86_64",
+          "entry_workers": 2
+        },
+        "dependencies": {
+          "acir-lean": "Reused the pinned Lake build after its trusted files matched. Lake reported success.",
+          "poseidon": "Reused the pinned Git object and regenerated the staged source, with its tree ID and all hash tables checked.",
+          "project": "Fresh translation and proof storage. Shared Lean modules compiled once before concurrent entry suites."
+        },
+        "source_counts": {
+          "def": 1194,
+          "theorem": 828,
+          "structure": 14,
+          "abbrev": 14,
+          "inductive": 2,
+          "instance": 1
+        },
+        "modules_built": 98,
+        "project_modules_reused": 0,
+        "declarations": {
+          "distinct": 176,
+          "translation_and_abi": 26,
+          "satisfiability_and_support": 14,
+          "properties_and_support": 128,
+          "hash_agreement_and_support": 8,
+          "credited": {
+            "signal": {
+              "P1.1": [
+                "disproven",
+                "RLN.Signal.directions_refuted"
+              ],
+              "P2.1": [
+                "verified",
+                "RLN.Signal.root_sound"
+              ],
+              "P3.1": [
+                "disproven",
+                "RLN.Signal.idWidth_refuted"
+              ],
+              "P4.1": [
+                "disproven",
+                "RLN.Signal.limitWidth_refuted"
+              ],
+              "P5.1": [
+                "disproven",
+                "RLN.Signal.fullOrder_refuted"
+              ],
+              "P6.1": [
+                "verified",
+                "RLN.Signal.share_sound"
+              ],
+              "P7.1": [
+                "verified",
+                "RLN.Signal.nullifier_sound"
+              ],
+              "P-shared.1": [
+                "disproven",
+                "RLN.Signal.signalIdeal_refuted"
+              ],
+              "Q1.1": [
+                "verified",
+                "RLN.Signal.directions_complete"
+              ],
+              "Q2.1": [
+                "verified",
+                "RLN.Signal.path_complete"
+              ],
+              "Q3.1": [
+                "verified",
+                "RLN.Signal.id_complete"
+              ],
+              "Q4.1": [
+                "verified",
+                "RLN.Signal.limit_complete"
+              ],
+              "Q5.1": [
+                "verified",
+                "RLN.Signal.order_complete"
+              ],
+              "Q6.1": [
+                "verified",
+                "RLN.Signal.share_complete"
+              ],
+              "Q7.1": [
+                "verified",
+                "RLN.Signal.nullifier_complete"
+              ],
+              "Q-shared.1": [
+                "verified",
+                "RLN.Signal.signal_complete"
+              ]
+            },
+            "withdraw": {
+              "P1.1": [
+                "disproven",
+                "RLN.Withdraw.addressBound_refuted"
+              ],
+              "P2.1": [
+                "verified",
+                "RLN.Withdraw.commitment"
+              ],
+              "P-shared.1": [
+                "verified",
+                "RLN.Withdraw.replace_address"
+              ],
+              "P-shared.2": [
+                "disproven",
+                "RLN.Withdraw.withdrawIdeal_refuted"
+              ],
+              "Q1.1": [
+                "verified",
+                "RLN.Withdraw.recipient_complete"
+              ],
+              "Q2.1": [
+                "verified",
+                "RLN.Withdraw.commitment_complete"
+              ],
+              "Q-shared.1": [
+                "verified",
+                "RLN.Withdraw.withdrawal_complete"
+              ]
+            }
+          }
+        },
+        "satisfiability": {
+          "signal": {
+            "status": "verified",
+            "declaration": "RLN.Signal.satisfiable",
+            "side": "lower"
+          },
+          "withdraw": {
+            "status": "verified",
+            "declaration": "RLN.Withdraw.satisfiable",
+            "side": "lower"
+          }
+        },
+        "regeneration": {
+          "signal": {
+            "certificate": "passed",
+            "abi": "passed",
+            "artifact_sha256": "7a6afad61e54e7bfde64e0f39415cf71a3e8369b15cf862af8ba21aeb18be4e4",
+            "witnesses": {
+              "crates.signal.proofs.satisfiability.Witness": "284325efc037f0d24681c766dd5c47152422e84e026dd040b0eeb4e2d3f58358",
+              "crates.signal.proofs.property_1.Witness": "d7c05ca08e392234c44a06fee258ec38192c43d8b80baeb108467b2e871edec9",
+              "crates.signal.proofs.property_3.Witness": "49cd4e3906c7b83cfadde68e3093a84219775c25a08a2be2a9b927eeba0a0abb",
+              "crates.signal.proofs.property_4.Witness": "5cd11c0be0df2981f8932f24e126133198a4f0af7d6c09fd9ee86cf4df69c065"
+            }
+          },
+          "withdraw": {
+            "certificate": "passed",
+            "abi": "passed",
+            "artifact_sha256": "05f8afdc8c15bdee1f0ee1f5dbcfc6133ea3bb7a58654dc8eedc687aba28993d",
+            "witnesses": {
+              "crates.withdraw.proofs.satisfiability.Witness": "aaa4f23d87499755a8aa21b6f940c52e02f0ada794b3aa4d75836deaea0de551",
+              "crates.withdraw.proofs.property_1.Witness": "ec37aae85efa4c4ade28733bedd7132dfe752427df9d114b1b883a9107d01aaf"
+            }
+          }
+        },
+        "rows": {
+          "signal": {
+            "soundness": {
+              "pending": 0,
+              "partially verified": 0,
+              "verified (logical assumptions)": 0,
+              "verified": 3,
+              "disproven": 5
+            },
+            "completeness": {
+              "pending": 0,
+              "partially verified": 0,
+              "verified (logical assumptions)": 0,
+              "verified": 8,
+              "disproven": 0
+            }
+          },
+          "withdraw": {
+            "soundness": {
+              "pending": 0,
+              "partially verified": 0,
+              "verified (logical assumptions)": 0,
+              "verified": 2,
+              "disproven": 2
+            },
+            "completeness": {
+              "pending": 0,
+              "partially verified": 0,
+              "verified (logical assumptions)": 0,
+              "verified": 3,
+              "disproven": 0
+            }
+          }
+        },
+        "aggregate": {
+          "soundness": {
+            "verified": 5,
+            "disproven": 7
+          },
+          "completeness": {
+            "verified": 11,
+            "disproven": 0
+          }
+        },
+        "composition": {
+          "signal": {
+            "ideal_soundness": "disproven",
+            "exact_relation": "RLN.Signal.signal_exact",
+            "ideal_completeness": "verified"
+          },
+          "withdraw": {
+            "ideal_soundness": "disproven",
+            "exact_relation": "RLN.Withdraw.withdrawal_exact",
+            "ideal_completeness": "verified"
+          }
+        },
+        "kernel_check": "Lean.collectAxioms matched all credited inventories. Each individual inventory appears with its translation, witness, property or hash agreement record.",
+        "entry_points": [
+          "crates/signal/src/main.nr",
+          "crates/withdraw/src/main.nr"
+        ]
+      }
+    }
+  }
+}
