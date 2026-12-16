@@ -97,13 +97,25 @@ def query(n):
     targets=[ns+'.env','«'+n+'-0.0.0::main»']
     if n=='allow_list': targets+=['«allow_list-0.0.0::position»']
     if n=='secret_commitment': targets+=['«std-1.0.0-beta.14::hash::blake3»']
-    src='import '+ns+'.Extracted\nopen Lean\n'
+    src='import '+ns+'.Extracted\n'
+    decls=record.get('proofs',{}).get(n,{})
+    for module,roots in decls.items():
+        src+='import '+module+'\n'
+        targets+=['Ledger.'+n+'.'+root for root in roots]
+    src+='open Lean\n' 
     src+='run_cmd do\n  for n in ['+', '.join('``'+t for t in targets)+'] do\n    for ax in (← collectAxioms n) do\n      IO.println s!"{n} {ax}"\n'
     f=a/'state'/(n+'.lean')
+    stamp=f.with_suffix('.sha256')
+    sig=digest((src+str(sorted((k,x) for k,x in done.items() if n+'-' in k or '/'+n+'/' in k))).encode())
+    log=a/'logs'/(n+'.axioms')
+    if stamp.exists() and log.exists() and stamp.read_text()==sig+digest(log.read_bytes()):
+        print('reuse inventory',n)
+        return
     f.write_text(src)
     res=get('lean','-j2',f)
     assert 'sorryAx' not in res
     (a/'logs'/(n+'.axioms')).write_text(res+'\n')
+    stamp.write_text(sig+digest(log.read_bytes()))
     print(n,len(res.splitlines()),'dependencies')
 with ThreadPoolExecutor(5) as pool:
     list(pool.map(query,names))

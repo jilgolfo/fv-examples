@@ -9,39 +9,93 @@
       "entries": {
         "order_total": {
           "package": "crates/order_total",
-          "entry": "main"
+          "entry": "main",
+          "satisfiability": {
+            "status": "verified",
+            "theorem": "crates/order_total/proofs/satisfiability/theorem.lean",
+            "trust": "crates/order_total/proofs/satisfiability/TRUSTBOUNDARY.md",
+            "witness": "3 \u00d7 4 = 12"
+          }
         },
         "mid_price": {
           "package": "crates/mid_price",
-          "entry": "main"
+          "entry": "main",
+          "satisfiability": {
+            "status": "verified",
+            "theorem": "crates/mid_price/proofs/satisfiability/theorem.lean",
+            "trust": "crates/mid_price/proofs/satisfiability/TRUSTBOUNDARY.md",
+            "witness": "10 + 15 = 2 \u00d7 12 + 1"
+          }
         },
         "payout_choice": {
           "package": "crates/payout_choice",
-          "entry": "main"
+          "entry": "main",
+          "satisfiability": {
+            "status": "verified",
+            "theorem": "crates/payout_choice/proofs/satisfiability/theorem.lean",
+            "trust": "crates/payout_choice/proofs/satisfiability/TRUSTBOUNDARY.md",
+            "witness": "first 5, second 9, selector 0, chosen 5"
+          }
         },
         "quota_slot": {
           "package": "crates/quota_slot",
-          "entry": "main"
+          "entry": "main",
+          "satisfiability": {
+            "status": "verified",
+            "theorem": "crates/quota_slot/proofs/satisfiability/theorem.lean",
+            "trust": "crates/quota_slot/proofs/satisfiability/TRUSTBOUNDARY.md",
+            "witness": "limit 3 and slot 1"
+          }
         },
         "pool_fee": {
           "package": "crates/pool_fee",
-          "entry": "main"
+          "entry": "main",
+          "satisfiability": {
+            "status": "verified",
+            "theorem": "crates/pool_fee/proofs/satisfiability/theorem.lean",
+            "trust": "crates/pool_fee/proofs/satisfiability/TRUSTBOUNDARY.md",
+            "witness": "amount 12345, rate 30, fee 37 and remainder 350"
+          }
         },
         "allow_list": {
           "package": "crates/allow_list",
-          "entry": "main"
+          "entry": "main",
+          "satisfiability": {
+            "status": "verified",
+            "theorem": "crates/allow_list/proofs/satisfiability/theorem.lean",
+            "trust": "crates/allow_list/proofs/satisfiability/TRUSTBOUNDARY.md",
+            "witness": "list [11,22,33,44], item 22 and internal index 1"
+          }
         },
         "note_pair": {
           "package": "crates/note_pair",
-          "entry": "main"
+          "entry": "main",
+          "satisfiability": {
+            "status": "verified",
+            "theorem": "crates/note_pair/proofs/satisfiability/theorem.lean",
+            "trust": "crates/note_pair/proofs/satisfiability/TRUSTBOUNDARY.md",
+            "witness": "notes 3 and 5, total 8"
+          }
         },
         "scale_factor": {
           "package": "crates/scale_factor",
-          "entry": "main"
+          "entry": "main",
+          "satisfiability": {
+            "status": "verified",
+            "theorem": "crates/scale_factor/proofs/satisfiability/theorem.lean",
+            "trust": "crates/scale_factor/proofs/satisfiability/TRUSTBOUNDARY.md",
+            "witness": "input 3 and return 10"
+          }
         },
         "secret_commitment": {
           "package": "crates/secret_commitment",
-          "entry": "main"
+          "entry": "main",
+          "satisfiability": {
+            "status": "verified",
+            "theorem": "crates/secret_commitment/proofs/satisfiability/theorem.lean",
+            "trust": "crates/secret_commitment/proofs/satisfiability/TRUSTBOUNDARY.md",
+            "witness": "32 zero bytes and their Lampe BLAKE3 digest"
+          }
         }
       },
       "transpiler": "PlanetMacro/lampe",
@@ -162,7 +216,63 @@
       ],
       "replay": "python3 helper/global/replay.py",
       "patches": [],
-      "translation": "36 modules compiled, regeneration identical, default parameters, isolated packages"
+      "translation": "36 modules compiled, regeneration identical, default parameters, isolated packages",
+      "proofs": {
+        "order_total": {
+          "crates.order_total.proofs.satisfiability.theorem": [
+            "run",
+            "satisfiable"
+          ]
+        },
+        "mid_price": {
+          "crates.mid_price.proofs.satisfiability.theorem": [
+            "run",
+            "satisfiable"
+          ]
+        },
+        "payout_choice": {
+          "crates.payout_choice.proofs.satisfiability.theorem": [
+            "run",
+            "satisfiable"
+          ]
+        },
+        "quota_slot": {
+          "crates.quota_slot.proofs.satisfiability.theorem": [
+            "run",
+            "satisfiable"
+          ]
+        },
+        "pool_fee": {
+          "crates.pool_fee.proofs.satisfiability.theorem": [
+            "run",
+            "satisfiable"
+          ]
+        },
+        "allow_list": {
+          "crates.allow_list.proofs.satisfiability.theorem": [
+            "run",
+            "satisfiable"
+          ]
+        },
+        "note_pair": {
+          "crates.note_pair.proofs.satisfiability.theorem": [
+            "run",
+            "satisfiable"
+          ]
+        },
+        "scale_factor": {
+          "crates.scale_factor.proofs.satisfiability.theorem": [
+            "run",
+            "satisfiable"
+          ]
+        },
+        "secret_commitment": {
+          "crates.secret_commitment.proofs.satisfiability.theorem": [
+            "run",
+            "satisfiable"
+          ]
+        }
+      }
     }
   }
 }
