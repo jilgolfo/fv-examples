@@ -1,12 +1,14 @@
 # Trust boundary for bid_range extraction
 
+[Proposition index](../specification/PROPOSITIONS.md#proposition-index) · [Circuit specification](../specification/SPECIFICATION.md#10-circuit-statement)
+
 ## Claim
 
 The original [bid_range entry](../src/main.nr#L3-L6) translates with public floor and cap followed by private bid, all u64. Unit adds no ABI value. The comparison covers all arguments of R(x,w).
 
 ## Checked declaration
 
-Lean compiled [`«bid_range-0.0.0::main»` and `«bid_range-0.0.0».Main.env`](bid_range-0.0.0/Extracted/Main.lean#L10) and the [combined `«bid_range-0.0.0».env`](bid_range-0.0.0/Extracted.lean#L9-L10). These definitions have no hypotheses. No correspondence theorem is credited here.
+Lean compiled [`«bid_range-0.0.0::main»` and `«bid_range-0.0.0».Main.env`](bid_range-0.0.0/Extracted/Main.lean#L10) and the [combined `«bid_range-0.0.0».env`](bid_range-0.0.0/Extracted.lean#L9-L10). These definitions have no hypotheses. Regeneration matched all emitted Lean files. The portable Lake configuration binds both dependencies to the pinned checkout. No correspondence theorem is credited here.
 
 ## Case analysis
 

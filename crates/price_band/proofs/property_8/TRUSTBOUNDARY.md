@@ -4,7 +4,7 @@
 
 ## Claim
 
-Pass rate check for all typed public x and private w, $`S(x,w)\Rightarrow b\le B`$. `reference` (r) and `band_bps` (b) and `tick` (h) and `price` (a) and `width` (m) and `rest` (d) and `steps` (s).
+Pass rate check for all typed public x and private w, $`S(x,w)\Rightarrow b\le B`$. `reference` (r), `band_bps` (b), `tick` (h), `price` (a), `width` (m), `rest` (d), `steps` (s).
 
 ## Checked declaration
 
@@ -12,11 +12,13 @@ Pass rate check for all typed public x and private w, $`S(x,w)\Rightarrow b\le B
 
 ## Case analysis
 
-The [entry](../../transpile_lampe/price_band-0.0.0/Extracted/Main.lean#L10-L18) uses the values in [ABI order](../satisfiability/Witness.lean#L10-L12). The [ideal predicate](../property_1/Model.lean#L7) supplies the operands and guards. The local condition is sufficient for this part of the trace. The final row combines all parts.
+The [entry](../../transpile_lampe/price_band-0.0.0/Extracted/Main.lean#L10-L18) uses the values in [ABI order](../satisfiability/Witness.lean#L10-L12). The [ideal predicate](../property_1/Model.lean#L15) supplies the operands and guards. The local condition is sufficient for this part of the trace. The final row combines all parts.
+
+Equality at 10000 satisfies the inclusive comparison.
 
 ## Circuit trust boundary
 
-No external check is assumed. The verifier must bind the public inputs to the intended instance for deployment. No verifier was supplied for this agent review.
+No external check is assumed. The [verifier](../../../../docs/specification.md#L3) must bind the public inputs to the intended instance for deployment. No verifier was supplied for this agent review.
 
 <details>
 <summary>Compiler assumptions</summary>

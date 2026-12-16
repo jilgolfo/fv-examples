@@ -4,7 +4,7 @@
 
 ## Claim
 
-Positive tick for all typed public x and private w, $`R(x,w)\Rightarrow 0\lt h`$. `reference` (r) and `band_bps` (b) and `tick` (h) and `price` (a) and `width` (m) and `rest` (d) and `steps` (s).
+Positive tick for all typed public x and private w, $`R(x,w)\Rightarrow 0\lt h`$. `reference` (r), `band_bps` (b), `tick` (h), `price` (a), `width` (m), `rest` (d), `steps` (s).
 
 ## Checked declaration
 
@@ -12,18 +12,19 @@ Positive tick for all typed public x and private w, $`R(x,w)\Rightarrow 0\lt h`$
 
 ## Case analysis
 
-A zero tick passes when the price is zero and the band reaches zero. See [Owner](../../../../docs/specification.md#L32-L34) and the [strict reading](../../specification/SPEC_DECISIONS.md#d1). The public tick enters only the product at [line 22](../../src/main.nr#L22). No positivity check exists. This violates an explicit requirement, independent of endpoint policy. The [original entry](../../src/main.nr#L3-L23) and [unpatched translation](../../transpile_lampe/price_band-0.0.0/Extracted/Main.lean#L10-L18) use the same comparisons and operands. Lean refutes the full implication above.
+A zero tick passes when the price is zero and the band reaches zero. See [Owner](../../../../docs/specification.md#L32-L34) and the [strict reading](../../specification/SPEC_DECISIONS.md#d1). The [public tick](../../src/main.nr#L6) enters only the product at [line 22](../../src/main.nr#L22). No positivity check exists. This violates an explicit requirement, independent of endpoint policy. The [original entry](../../src/main.nr#L3-L23) and [unpatched translation](../../transpile_lampe/price_band-0.0.0/Extracted/Main.lean#L10-L18) use the same comparisons and operands. Lean refutes the full implication above.
 
-Accepted in ABI order, `(1, 10000, 0, 0, 1, 0, 0)`. See [`Price.zeroCase`](../property_5/theorem_5.lean#L6). Zero tick forces zero price and equality at the lower edge, so it cannot violate positivity in isolation under an open band. 
+Accepted in ABI order, `(1, 10000, 0, 0, 1, 0, 0)`. See [`Price.zeroCase`](../property_5/theorem_5.lean#L6). Zero tick forces zero price and equality at the lower edge, so it cannot violate positivity in isolation under an open band.
 
 | Part of the claim | State | Lean result | Circuit code | Enforced outside the circuit |
 | --- | --- | --- | --- | --- |
 | Positive tick $`0\lt h`$ | not in the circuit | [`Price.positiveTick`](../property_5/theorem_5.lean#L15) | [main](../../src/main.nr#L22) | none found |
 
+[F1 · Zero tick](../property_5/theorem_5.lean#L23) is confirmed. The exception requires a positive reference, rate 10000, width equal to reference, and zero price and remainder. Enforce a positive tick before evaluating the grid equation to exclude this case.
 
 ## Circuit trust boundary
 
-No external check is assumed. The verifier must bind the public inputs to the intended instance for deployment. No verifier was supplied for this agent review.
+No external check is assumed. The [verifier](../../../../docs/specification.md#L3) must bind the public inputs to the intended instance for deployment. No verifier was supplied for this agent review.
 
 <details>
 <summary>Compiler assumptions</summary>

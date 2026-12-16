@@ -1,12 +1,14 @@
 # Trust boundary for price_band extraction
 
+[Proposition index](../specification/PROPOSITIONS.md#proposition-index) · [Circuit specification](../specification/SPECIFICATION.md#10-circuit-statement)
+
 ## Claim
 
 The original [price_band entry](../src/main.nr#L3-L23) translates with public reference, band_bps and tick followed by private price, width, rest and steps, all u32. Unit adds no ABI value. The comparison covers all arguments of R(x,w).
 
 ## Checked declaration
 
-Lean compiled [`«price_band-0.0.0::main»` and `«price_band-0.0.0».Main.env`](price_band-0.0.0/Extracted/Main.lean#L10) and the [combined `«price_band-0.0.0».env`](price_band-0.0.0/Extracted.lean#L9-L10). These definitions have no hypotheses. No correspondence theorem is credited here.
+Lean compiled [`«price_band-0.0.0::main»` and `«price_band-0.0.0».Main.env`](price_band-0.0.0/Extracted/Main.lean#L10) and the [combined `«price_band-0.0.0».env`](price_band-0.0.0/Extracted.lean#L9-L10). These definitions have no hypotheses. Regeneration matched all emitted Lean files. The portable Lake configuration binds both dependencies to the pinned checkout. No correspondence theorem is credited here.
 
 ## Case analysis
 

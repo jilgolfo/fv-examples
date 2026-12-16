@@ -4,7 +4,7 @@
 
 ## Claim
 
-Full completeness for all typed public x and private w, $`S(x,w)\Rightarrow R(x,w)`$. `reference` (r) and `band_bps` (b) and `tick` (h) and `price` (a) and `width` (m) and `rest` (d) and `steps` (s).
+Full completeness for all typed public x and private w, $`S(x,w)\Rightarrow R(x,w)`$. `reference` (r), `band_bps` (b), `tick` (h), `price` (a), `width` (m), `rest` (d), `steps` (s).
 
 ## Checked declaration
 
@@ -16,7 +16,7 @@ The [entry](../../transpile_lampe/price_band-0.0.0/Extracted/Main.lean#L10-L18) 
 
 ## Circuit trust boundary
 
-No external check is assumed. The verifier must bind the public inputs to the intended instance for deployment. No verifier was supplied for this agent review.
+No external check is assumed. The [verifier](../../../../docs/specification.md#L3) must bind the public inputs to the intended instance for deployment. No verifier was supplied for this agent review.
 
 <details>
 <summary>Compiler assumptions</summary>

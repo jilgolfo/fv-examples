@@ -4,7 +4,7 @@
 
 ## Claim
 
-Realize both comparisons for all typed public x and private w, $`S(x,w)\Rightarrow f\le a\land a\lt c`$. `floor` (f) and `cap` (c) and `bid` (a).
+Realize both comparisons for all typed public x and private w, $`S(x,w)\Rightarrow f\le a\land a\lt c`$. `floor` (f), `cap` (c), `bid` (a).
 
 ## Checked declaration
 
@@ -14,9 +14,11 @@ Realize both comparisons for all typed public x and private w, $`S(x,w)\Rightarr
 
 The [entry](../../transpile_lampe/bid_range-0.0.0/Extracted/Main.lean#L10-L14) uses the values in [ABI order](../satisfiability/Witness.lean#L10-L12). The [ideal predicate](../property_1/Model.lean#L7) supplies the operands and guards. The local condition is sufficient for this part of the trace. The final row combines all parts.
 
+Strict floor implies the required weak comparison. The cap remains strict.
+
 ## Circuit trust boundary
 
-No external check is assumed. The verifier must bind the public inputs to the intended instance for deployment. No verifier was supplied for this agent review.
+No external check is assumed. The [verifier](../../../../docs/specification.md#L3) must bind the public inputs to the intended instance for deployment. No verifier was supplied for this agent review.
 
 <details>
 <summary>Compiler assumptions</summary>

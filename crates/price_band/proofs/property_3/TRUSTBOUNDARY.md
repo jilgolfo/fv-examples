@@ -4,7 +4,7 @@
 
 ## Claim
 
-Strict lower edge for all typed public x and private w, $`R(x,w)\Rightarrow r\lt a+m`$. `reference` (r) and `band_bps` (b) and `tick` (h) and `price` (a) and `width` (m) and `rest` (d) and `steps` (s).
+Strict lower edge for all typed public x and private w, $`R(x,w)\Rightarrow r\lt a+m`$. `reference` (r), `band_bps` (b), `tick` (h), `price` (a), `width` (m), `rest` (d), `steps` (s).
 
 ## Checked declaration
 
@@ -14,16 +14,17 @@ Strict lower edge for all typed public x and private w, $`R(x,w)\Rightarrow r\lt
 
 The price may equal the lower band edge. See [Owner](../../../../docs/specification.md#L32-L34) and the [strict reading](../../specification/SPEC_DECISIONS.md#d1). The [original entry](../../src/main.nr#L3-L23) and [unpatched translation](../../transpile_lampe/price_band-0.0.0/Extracted/Main.lean#L10-L18) use the same comparisons and operands. Lean refutes the full implication above.
 
-Accepted in ABI order, `(10000, 100, 5, 9900, 100, 0, 1980)`. See [`Price.edgeCase`](../property_3/theorem_3.lean#L6). 
+Accepted in ABI order, `(10000, 100, 5, 9900, 100, 0, 1980)`. See [`Price.edgeCase`](../property_3/theorem_3.lean#L6).
 
 | Part of the claim | State | Lean result | Circuit code | Enforced outside the circuit |
 | --- | --- | --- | --- | --- |
 | Strict lower edge $`r\lt a+m`$ | not in the circuit | [`Price.lowerStrict`](../property_3/theorem_3.lean#L15) | [main](../../src/main.nr#L18) | none found |
 
+[F3 · Lower band equality](../property_3/theorem_3.lean#L22) is accepted. The [price comparisons and grid](../../src/main.nr#L18-L22) permit a grid point at that edge. This conflicts with the agent’s open-interval interpretation. The owner did not specify endpoint inclusion.
 
 ## Circuit trust boundary
 
-No external check is assumed. The verifier must bind the public inputs to the intended instance for deployment. No verifier was supplied for this agent review.
+No external check is assumed. The [verifier](../../../../docs/specification.md#L3) must bind the public inputs to the intended instance for deployment. No verifier was supplied for this agent review.
 
 <details>
 <summary>Compiler assumptions</summary>

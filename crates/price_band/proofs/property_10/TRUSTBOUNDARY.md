@@ -4,7 +4,7 @@
 
 ## Claim
 
-Safe band comparisons for all typed public x and private w, $`S(x,w)\Rightarrow m\le r\land r\le a+m\land a\lt r+m`$. `reference` (r) and `band_bps` (b) and `tick` (h) and `price` (a) and `width` (m) and `rest` (d) and `steps` (s).
+Safe band comparisons for all typed public x and private w, $`S(x,w)\Rightarrow m\le r\land r\le a+m\land a\lt r+m`$. `reference` (r), `band_bps` (b), `tick` (h), `price` (a), `width` (m), `rest` (d), `steps` (s).
 
 ## Checked declaration
 
@@ -12,11 +12,11 @@ Safe band comparisons for all typed public x and private w, $`S(x,w)\Rightarrow 
 
 ## Case analysis
 
-The [entry](../../transpile_lampe/price_band-0.0.0/Extracted/Main.lean#L10-L18) uses the values in [ABI order](../satisfiability/Witness.lean#L10-L12). The [ideal predicate](../property_1/Model.lean#L7) supplies the operands and guards. Multiplying the rate bound by the reference and using the decomposition gives width at most reference, preventing subtraction underflow.
+The [entry](../../transpile_lampe/price_band-0.0.0/Extracted/Main.lean#L10-L18) uses the values in [ABI order](../satisfiability/Witness.lean#L10-L12). The [ideal predicate](../property_1/Model.lean#L15) supplies the operands and guards. Multiplying the rate bound by the reference and using the decomposition gives width at most reference, preventing subtraction underflow.
 
 ## Circuit trust boundary
 
-No external check is assumed. The verifier must bind the public inputs to the intended instance for deployment. No verifier was supplied for this agent review.
+No external check is assumed. The [verifier](../../../../docs/specification.md#L3) must bind the public inputs to the intended instance for deployment. No verifier was supplied for this agent review.
 
 <details>
 <summary>Compiler assumptions</summary>
@@ -30,6 +30,6 @@ Transferring [Price.bandCheck](theorem_10.lean#L10) to the original circuit assu
 <details>
 <summary>Lean standard assumptions</summary>
 
-The agent review accepts these standard Lean foundations for [`Price.bandCheck`](theorem_10.lean#L10) via natural-number order and the arithmetic proof. `propext`, `Quot.sound` · [resolved]
+The agent review accepts these standard Lean foundations for [`Price.bandCheck`](theorem_10.lean#L10) through the [omega proof](theorem_10.lean#L13-L14) and its order rewrites. The checked dependencies are [propositional extensionality](https://github.com/leanprover/lean4/blob/f72c35b3f637c8c6571d353742168ab66cc22c00/src/lean/Init/Core.lean#L1591) and [quotient soundness](https://github.com/leanprover/lean4/blob/f72c35b3f637c8c6571d353742168ab66cc22c00/src/lean/Init/Core.lean#L1776). `propext`, `Quot.sound` · [resolved]
 
 </details>

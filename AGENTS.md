@@ -14,6 +14,18 @@ Check availability and compare the installed versions with those pins before rep
 
 ## Replay
 
-Run `bash helper/global/replay.sh bid_range price_band` to regenerate the unpatched packages, compare the emitted files, validate dependency pins and build their Lean definitions. Check a witness with `bash helper/global/check.sh bid_range satisfiability` or substitute `price_band`. A successful proof prints only the three standard Lean axioms.
+Start at the checkout root. Run the following to check the positive-tick result.
 
-Use the scoped command for the proof under review. Reserve the clean full replay for final verification. Tracked sources and pinned dependencies must suffice in a new checkout. The replay may create ignored local directories under `.agent/` and `helper/local/`.
+```sh
+bash helper/global/check.sh price_band 5
+```
+
+The first argument selects `bid_range` or `price_band`. The second is the numeric proof folder ID from the [build record](build-parameters.json), or `satisfiability` for the witness. For example, `bash helper/global/check.sh bid_range satisfiability` checks the sealed bid witness. Use `bash helper/global/replay.sh bid_range price_band` to check translations alone.
+
+For a clean verification of all published results, run from a fresh checkout with network access to the pinned dependencies.
+
+```sh
+bash helper/global/check.sh all
+```
+
+The script verifies source hashes, stages unpatched files under `.agent/v001/work/transpile`, regenerates Lean and compares the output after fixing the generated Lake dependency paths. It builds with the pinned Lampe runtime and standard library, then compiles the selected import closure into new storage. It checks full axiom names with `Lean.collectAxioms`. Lake may reuse matching third-party objects. The full command ends with `PASS 74 declarations in 25 proof modules and 2 translations`. A scoped run reports just its closure. A failure exits nonzero. A pass confirms the recorded proofs, including refutations. Check the proposition status and linked case analysis before relying on any guarantee.

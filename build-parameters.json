@@ -489,6 +489,802 @@
             "Price.unrelatedRejected": "crates/price_band/proofs/property_2/Readings.lean#L7"
           }
         }
+      },
+      "inventory": {
+        "modules": {
+          "crates.bid_range.proofs.property_1.Model": {
+            "package": "bid_range",
+            "source": "crates/bid_range/proofs/property_1/Model.lean",
+            "imports": [
+              "crates.bid_range.proofs.satisfiability.Witness",
+              "crates.shared_proof_support.Entry"
+            ],
+            "declarations": {
+              "Bid.S": [],
+              "Bid.Actual": [],
+              "Bid.sampleIdeal": [],
+              "Bid.bodyExpr": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "Bid.lookup": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "Bid.characterize": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ]
+            }
+          },
+          "crates.bid_range.proofs.property_1.theorem_1": {
+            "package": "bid_range",
+            "source": "crates/bid_range/proofs/property_1/theorem_1.lean",
+            "imports": [
+              "crates.bid_range.proofs.property_1.Model"
+            ],
+            "declarations": {
+              "Bid.floorCase": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "Bid.floorStrict": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "Bid.floorBound": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ]
+            }
+          },
+          "crates.bid_range.proofs.property_2.theorem_2": {
+            "package": "bid_range",
+            "source": "crates/bid_range/proofs/property_2/theorem_2.lean",
+            "imports": [
+              "crates.bid_range.proofs.property_1.Model"
+            ],
+            "declarations": {
+              "Bid.capStrict": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ]
+            }
+          },
+          "crates.bid_range.proofs.property_3.theorem_3": {
+            "package": "bid_range",
+            "source": "crates/bid_range/proofs/property_3/theorem_3.lean",
+            "imports": [
+              "crates.bid_range.proofs.property_1.Model",
+              "crates.bid_range.proofs.property_1.theorem_1",
+              "crates.bid_range.proofs.property_2.theorem_2"
+            ],
+            "declarations": {
+              "Bid.soundness": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "Bid.retained": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ]
+            }
+          },
+          "crates.bid_range.proofs.property_4.theorem_4": {
+            "package": "bid_range",
+            "source": "crates/bid_range/proofs/property_4/theorem_4.lean",
+            "imports": [
+              "crates.bid_range.proofs.property_1.Model"
+            ],
+            "declarations": {
+              "Bid.comparisons": []
+            }
+          },
+          "crates.bid_range.proofs.property_5.theorem_5": {
+            "package": "bid_range",
+            "source": "crates/bid_range/proofs/property_5/theorem_5.lean",
+            "imports": [
+              "crates.bid_range.proofs.property_1.Model",
+              "crates.bid_range.proofs.property_4.theorem_4"
+            ],
+            "declarations": {
+              "Bid.completeness": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ]
+            }
+          },
+          "crates.bid_range.proofs.satisfiability.Witness": {
+            "package": "bid_range",
+            "source": "crates/bid_range/proofs/satisfiability/Witness.lean",
+            "imports": [
+              "crates.shared_proof_support.satisfiability.Steps"
+            ],
+            "declarations": {
+              "Bid.X": [],
+              "Bid.W": [],
+              "Bid.R": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "Bid.sample": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ]
+            }
+          },
+          "crates.bid_range.proofs.satisfiability.theorem": {
+            "package": "bid_range",
+            "source": "crates/bid_range/proofs/satisfiability/theorem.lean",
+            "imports": [
+              "crates.bid_range.proofs.satisfiability.Witness"
+            ],
+            "declarations": {
+              "Bid.satisfiable": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ]
+            }
+          },
+          "crates.price_band.proofs.property_1.Model": {
+            "package": "price_band",
+            "source": "crates/price_band/proofs/property_1/Model.lean",
+            "imports": [
+              "crates.price_band.proofs.satisfiability.Witness",
+              "crates.shared_proof_support.Entry"
+            ],
+            "declarations": {
+              "Price.refN": [],
+              "Price.rateN": [],
+              "Price.tickN": [],
+              "Price.priceN": [],
+              "Price.widthN": [],
+              "Price.restN": [],
+              "Price.stepsN": [],
+              "Price.S": [],
+              "Price.Actual": [],
+              "Price.sampleIdeal": [],
+              "Price.bodyExpr": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "Price.lookup": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "Price.characterize": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ]
+            }
+          },
+          "crates.price_band.proofs.property_1.theorem_1": {
+            "package": "price_band",
+            "source": "crates/price_band/proofs/property_1/theorem_1.lean",
+            "imports": [
+              "crates.price_band.proofs.property_1.Model"
+            ],
+            "declarations": {
+              "Price.rate": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ]
+            }
+          },
+          "crates.price_band.proofs.property_10.theorem_10": {
+            "package": "price_band",
+            "source": "crates/price_band/proofs/property_10/theorem_10.lean",
+            "imports": [
+              "crates.price_band.proofs.property_1.Model"
+            ],
+            "declarations": {
+              "Price.bandCheck": [
+                "Quot.sound",
+                "propext"
+              ]
+            }
+          },
+          "crates.price_band.proofs.property_11.theorem_11": {
+            "package": "price_band",
+            "source": "crates/price_band/proofs/property_11/theorem_11.lean",
+            "imports": [
+              "crates.price_band.proofs.property_1.Model"
+            ],
+            "declarations": {
+              "Price.gridCheck": []
+            }
+          },
+          "crates.price_band.proofs.property_12.theorem_12": {
+            "package": "price_band",
+            "source": "crates/price_band/proofs/property_12/theorem_12.lean",
+            "imports": [
+              "crates.price_band.proofs.property_1.Model",
+              "crates.price_band.proofs.property_8.theorem_8",
+              "crates.price_band.proofs.property_9.theorem_9",
+              "crates.price_band.proofs.property_10.theorem_10",
+              "crates.price_band.proofs.property_11.theorem_11"
+            ],
+            "declarations": {
+              "Price.completeness": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ]
+            }
+          },
+          "crates.price_band.proofs.property_2.theorem_2": {
+            "package": "price_band",
+            "source": "crates/price_band/proofs/property_2/theorem_2.lean",
+            "imports": [
+              "crates.price_band.proofs.property_1.Model"
+            ],
+            "declarations": {
+              "Price.division": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ]
+            }
+          },
+          "crates.price_band.proofs.property_3.theorem_3": {
+            "package": "price_band",
+            "source": "crates/price_band/proofs/property_3/theorem_3.lean",
+            "imports": [
+              "crates.price_band.proofs.property_1.Model"
+            ],
+            "declarations": {
+              "Price.edgeCase": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "Price.lowerStrict": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "Price.lowerBound": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ]
+            }
+          },
+          "crates.price_band.proofs.property_4.theorem_4": {
+            "package": "price_band",
+            "source": "crates/price_band/proofs/property_4/theorem_4.lean",
+            "imports": [
+              "crates.price_band.proofs.property_1.Model"
+            ],
+            "declarations": {
+              "Price.upperStrict": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ]
+            }
+          },
+          "crates.price_band.proofs.property_5.theorem_5": {
+            "package": "price_band",
+            "source": "crates/price_band/proofs/property_5/theorem_5.lean",
+            "imports": [
+              "crates.price_band.proofs.property_1.Model"
+            ],
+            "declarations": {
+              "Price.zeroCase": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "Price.positiveTick": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "Price.tickBoundary": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ]
+            }
+          },
+          "crates.price_band.proofs.property_6.theorem_6": {
+            "package": "price_band",
+            "source": "crates/price_band/proofs/property_6/theorem_6.lean",
+            "imports": [
+              "crates.price_band.proofs.property_1.Model"
+            ],
+            "declarations": {
+              "Price.multiple": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ]
+            }
+          },
+          "crates.price_band.proofs.property_7.theorem_7": {
+            "package": "price_band",
+            "source": "crates/price_band/proofs/property_7/theorem_7.lean",
+            "imports": [
+              "crates.price_band.proofs.property_1.Model",
+              "crates.price_band.proofs.property_1.theorem_1",
+              "crates.price_band.proofs.property_2.theorem_2",
+              "crates.price_band.proofs.property_3.theorem_3",
+              "crates.price_band.proofs.property_4.theorem_4",
+              "crates.price_band.proofs.property_5.theorem_5",
+              "crates.price_band.proofs.property_6.theorem_6"
+            ],
+            "declarations": {
+              "Price.soundness": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "Price.retained": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ]
+            }
+          },
+          "crates.price_band.proofs.property_8.theorem_8": {
+            "package": "price_band",
+            "source": "crates/price_band/proofs/property_8/theorem_8.lean",
+            "imports": [
+              "crates.price_band.proofs.property_1.Model"
+            ],
+            "declarations": {
+              "Price.rateCheck": []
+            }
+          },
+          "crates.price_band.proofs.property_9.theorem_9": {
+            "package": "price_band",
+            "source": "crates/price_band/proofs/property_9/theorem_9.lean",
+            "imports": [
+              "crates.price_band.proofs.property_1.Model"
+            ],
+            "declarations": {
+              "Price.divisionCheck": []
+            }
+          },
+          "crates.price_band.proofs.satisfiability.Witness": {
+            "package": "price_band",
+            "source": "crates/price_band/proofs/satisfiability/Witness.lean",
+            "imports": [
+              "crates.shared_proof_support.satisfiability.Steps"
+            ],
+            "declarations": {
+              "Price.X": [],
+              "Price.W": [],
+              "Price.R": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "Price.sample": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ]
+            }
+          },
+          "crates.price_band.proofs.satisfiability.theorem": {
+            "package": "price_band",
+            "source": "crates/price_band/proofs/satisfiability/theorem.lean",
+            "imports": [
+              "crates.price_band.proofs.satisfiability.Witness"
+            ],
+            "declarations": {
+              "Price.satisfiable": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ]
+            }
+          },
+          "crates.shared_proof_support.Entry": {
+            "package": "shared",
+            "source": "crates/shared_proof_support/Entry.lean",
+            "imports": [
+              "crates.shared_proof_support.satisfiability.Steps"
+            ],
+            "declarations": {
+              "OrderBand.skipRun": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ]
+            }
+          },
+          "crates.shared_proof_support.satisfiability.Steps": {
+            "package": "shared",
+            "source": "crates/shared_proof_support/satisfiability/Steps.lean",
+            "imports": [],
+            "declarations": {
+              "OrderBand.Step": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "OrderBand.bindStep": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "OrderBand.uLeqStep": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "OrderBand.uLtStep": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "OrderBand.uEqStep": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "OrderBand.uAddStep": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "OrderBand.uMulStep": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "OrderBand.uSubStep": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "OrderBand.assertStep": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "OrderBand.castStep": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "OrderBand.litStep": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "OrderBand.Run": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "OrderBand.seqStep": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ]
+            }
+          }
+        },
+        "extractions": {
+          "bid_range": {
+            "\u00abbid_range-0.0.0::main\u00bb": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "\u00abbid_range-0.0.0\u00bb.Main.env": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "\u00abbid_range-0.0.0\u00bb.env": [
+              "Classical.choice",
+              "Lampe.Crypto.Secp256k1.G_nonsingular._native.native_decide.ax_1",
+              "Lampe.Crypto.Secp256r1.G_nonsingular._native.native_decide.ax_1",
+              "Quot.sound",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_107590001._native.native_decide.ax_1_1",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_107590001._native.native_decide.ax_1_2",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_107590001._native.native_decide.ax_1_3",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_107590001._native.native_decide.ax_1_4",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_107590001._native.native_decide.ax_1_5",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_107590001._native.native_decide.ax_1_6",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_115792089237316195423570985008687907853269984665640564039457584007908834671663._native.native_decide.ax_1_1",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_115792089237316195423570985008687907853269984665640564039457584007908834671663._native.native_decide.ax_1_2",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_115792089237316195423570985008687907853269984665640564039457584007908834671663._native.native_decide.ax_1_3",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_115792089237316195423570985008687907853269984665640564039457584007908834671663._native.native_decide.ax_1_4",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_115792089237316195423570985008687907853269984665640564039457584007908834671663._native.native_decide.ax_1_5",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_115792089237316195423570985008687907853269984665640564039457584007908834671663._native.native_decide.ax_1_6",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_132896956044521568488119._native.native_decide.ax_1_1",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_132896956044521568488119._native.native_decide.ax_1_2",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_132896956044521568488119._native.native_decide.ax_1_3",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_132896956044521568488119._native.native_decide.ax_1_4",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_173378833005251801._native.native_decide.ax_1_1",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_173378833005251801._native.native_decide.ax_1_2",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_173378833005251801._native.native_decide.ax_1_3",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_173378833005251801._native.native_decide.ax_1_4",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_173378833005251801._native.native_decide.ax_1_5",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_173378833005251801._native.native_decide.ax_1_6",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_205115282021455665897114700593932402728804164701536103180137503955397371._native.native_decide.ax_1_1",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_205115282021455665897114700593932402728804164701536103180137503955397371._native.native_decide.ax_1_2",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_205115282021455665897114700593932402728804164701536103180137503955397371._native.native_decide.ax_1_3",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_205115282021455665897114700593932402728804164701536103180137503955397371._native.native_decide.ax_1_4",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_205115282021455665897114700593932402728804164701536103180137503955397371._native.native_decide.ax_1_5",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_205115282021455665897114700593932402728804164701536103180137503955397371._native.native_decide.ax_1_6",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_205115282021455665897114700593932402728804164701536103180137503955397371._native.native_decide.ax_1_7",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_205115282021455665897114700593932402728804164701536103180137503955397371._native.native_decide.ax_1_8",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_205115282021455665897114700593932402728804164701536103180137503955397371._native.native_decide.ax_1_9",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_22149492674086928081353._native.native_decide.ax_1_1",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_22149492674086928081353._native.native_decide.ax_1_2",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_22149492674086928081353._native.native_decide.ax_1_3",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_22149492674086928081353._native.native_decide.ax_1_4",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_22149492674086928081353._native.native_decide.ax_1_5",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_255515944373312847190720520512484175977._native.native_decide.ax_1_1",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_255515944373312847190720520512484175977._native.native_decide.ax_1_10",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_255515944373312847190720520512484175977._native.native_decide.ax_1_11",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_255515944373312847190720520512484175977._native.native_decide.ax_1_2",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_255515944373312847190720520512484175977._native.native_decide.ax_1_3",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_255515944373312847190720520512484175977._native.native_decide.ax_1_4",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_255515944373312847190720520512484175977._native.native_decide.ax_1_5",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_255515944373312847190720520512484175977._native.native_decide.ax_1_6",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_255515944373312847190720520512484175977._native.native_decide.ax_1_7",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_255515944373312847190720520512484175977._native.native_decide.ax_1_8",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_255515944373312847190720520512484175977._native.native_decide.ax_1_9",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_11290956913871._native.native_decide.ax_1_1",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_11290956913871._native.native_decide.ax_1_2",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_11290956913871._native.native_decide.ax_1_3",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_11290956913871._native.native_decide.ax_1_4",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_11290956913871._native.native_decide.ax_1_5",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_115792089210356248762697446949407573530086143415290314195533631308867097853951._native.native_decide.ax_1_1",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_115792089210356248762697446949407573530086143415290314195533631308867097853951._native.native_decide.ax_1_10",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_115792089210356248762697446949407573530086143415290314195533631308867097853951._native.native_decide.ax_1_11",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_115792089210356248762697446949407573530086143415290314195533631308867097853951._native.native_decide.ax_1_12",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_115792089210356248762697446949407573530086143415290314195533631308867097853951._native.native_decide.ax_1_2",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_115792089210356248762697446949407573530086143415290314195533631308867097853951._native.native_decide.ax_1_3",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_115792089210356248762697446949407573530086143415290314195533631308867097853951._native.native_decide.ax_1_4",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_115792089210356248762697446949407573530086143415290314195533631308867097853951._native.native_decide.ax_1_5",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_115792089210356248762697446949407573530086143415290314195533631308867097853951._native.native_decide.ax_1_6",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_115792089210356248762697446949407573530086143415290314195533631308867097853951._native.native_decide.ax_1_7",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_115792089210356248762697446949407573530086143415290314195533631308867097853951._native.native_decide.ax_1_8",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_115792089210356248762697446949407573530086143415290314195533631308867097853951._native.native_decide.ax_1_9",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_204061199._native.native_decide.ax_1_1",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_204061199._native.native_decide.ax_1_2",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_204061199._native.native_decide.ax_1_3",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_204061199._native.native_decide.ax_1_4",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_204061199._native.native_decide.ax_1_5",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_204061199._native.native_decide.ax_1_6",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_34282281433._native.native_decide.ax_1_1",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_34282281433._native.native_decide.ax_1_2",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_34282281433._native.native_decide.ax_1_3",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_34282281433._native.native_decide.ax_1_4",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_34282281433._native.native_decide.ax_1_5",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_46076956964474543._native.native_decide.ax_1_1",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_46076956964474543._native.native_decide.ax_1_2",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_46076956964474543._native.native_decide.ax_1_3",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_46076956964474543._native.native_decide.ax_1_4",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_46076956964474543._native.native_decide.ax_1_5",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_46076956964474543._native.native_decide.ax_1_6",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_66417393611._native.native_decide.ax_1_1",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_66417393611._native.native_decide.ax_1_2",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_66417393611._native.native_decide.ax_1_3",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_66417393611._native.native_decide.ax_1_4",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_66417393611._native.native_decide.ax_1_5",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_66417393611._native.native_decide.ax_1_6",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_66417393611._native.native_decide.ax_1_7",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_774023187263532362759620327192479577272145303._native.native_decide.ax_1_1",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_774023187263532362759620327192479577272145303._native.native_decide.ax_1_2",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_774023187263532362759620327192479577272145303._native.native_decide.ax_1_3",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_774023187263532362759620327192479577272145303._native.native_decide.ax_1_4",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_774023187263532362759620327192479577272145303._native.native_decide.ax_1_5",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_774023187263532362759620327192479577272145303._native.native_decide.ax_1_6",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_774023187263532362759620327192479577272145303._native.native_decide.ax_1_7",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_835945042244614951780389953367877943453916927241._native.native_decide.ax_1_1",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_835945042244614951780389953367877943453916927241._native.native_decide.ax_1_2",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_835945042244614951780389953367877943453916927241._native.native_decide.ax_1_3",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_835945042244614951780389953367877943453916927241._native.native_decide.ax_1_4",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_835945042244614951780389953367877943453916927241._native.native_decide.ax_1_5",
+              "propext"
+            ]
+          },
+          "price_band": {
+            "\u00abprice_band-0.0.0::main\u00bb": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "\u00abprice_band-0.0.0\u00bb.Main.env": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "\u00abprice_band-0.0.0\u00bb.env": [
+              "Classical.choice",
+              "Lampe.Crypto.Secp256k1.G_nonsingular._native.native_decide.ax_1",
+              "Lampe.Crypto.Secp256r1.G_nonsingular._native.native_decide.ax_1",
+              "Quot.sound",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_107590001._native.native_decide.ax_1_1",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_107590001._native.native_decide.ax_1_2",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_107590001._native.native_decide.ax_1_3",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_107590001._native.native_decide.ax_1_4",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_107590001._native.native_decide.ax_1_5",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_107590001._native.native_decide.ax_1_6",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_115792089237316195423570985008687907853269984665640564039457584007908834671663._native.native_decide.ax_1_1",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_115792089237316195423570985008687907853269984665640564039457584007908834671663._native.native_decide.ax_1_2",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_115792089237316195423570985008687907853269984665640564039457584007908834671663._native.native_decide.ax_1_3",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_115792089237316195423570985008687907853269984665640564039457584007908834671663._native.native_decide.ax_1_4",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_115792089237316195423570985008687907853269984665640564039457584007908834671663._native.native_decide.ax_1_5",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_115792089237316195423570985008687907853269984665640564039457584007908834671663._native.native_decide.ax_1_6",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_132896956044521568488119._native.native_decide.ax_1_1",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_132896956044521568488119._native.native_decide.ax_1_2",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_132896956044521568488119._native.native_decide.ax_1_3",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_132896956044521568488119._native.native_decide.ax_1_4",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_173378833005251801._native.native_decide.ax_1_1",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_173378833005251801._native.native_decide.ax_1_2",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_173378833005251801._native.native_decide.ax_1_3",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_173378833005251801._native.native_decide.ax_1_4",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_173378833005251801._native.native_decide.ax_1_5",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_173378833005251801._native.native_decide.ax_1_6",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_205115282021455665897114700593932402728804164701536103180137503955397371._native.native_decide.ax_1_1",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_205115282021455665897114700593932402728804164701536103180137503955397371._native.native_decide.ax_1_2",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_205115282021455665897114700593932402728804164701536103180137503955397371._native.native_decide.ax_1_3",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_205115282021455665897114700593932402728804164701536103180137503955397371._native.native_decide.ax_1_4",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_205115282021455665897114700593932402728804164701536103180137503955397371._native.native_decide.ax_1_5",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_205115282021455665897114700593932402728804164701536103180137503955397371._native.native_decide.ax_1_6",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_205115282021455665897114700593932402728804164701536103180137503955397371._native.native_decide.ax_1_7",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_205115282021455665897114700593932402728804164701536103180137503955397371._native.native_decide.ax_1_8",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_205115282021455665897114700593932402728804164701536103180137503955397371._native.native_decide.ax_1_9",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_22149492674086928081353._native.native_decide.ax_1_1",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_22149492674086928081353._native.native_decide.ax_1_2",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_22149492674086928081353._native.native_decide.ax_1_3",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_22149492674086928081353._native.native_decide.ax_1_4",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_22149492674086928081353._native.native_decide.ax_1_5",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_255515944373312847190720520512484175977._native.native_decide.ax_1_1",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_255515944373312847190720520512484175977._native.native_decide.ax_1_10",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_255515944373312847190720520512484175977._native.native_decide.ax_1_11",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_255515944373312847190720520512484175977._native.native_decide.ax_1_2",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_255515944373312847190720520512484175977._native.native_decide.ax_1_3",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_255515944373312847190720520512484175977._native.native_decide.ax_1_4",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_255515944373312847190720520512484175977._native.native_decide.ax_1_5",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_255515944373312847190720520512484175977._native.native_decide.ax_1_6",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_255515944373312847190720520512484175977._native.native_decide.ax_1_7",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_255515944373312847190720520512484175977._native.native_decide.ax_1_8",
+              "_private.Lampe.Crypto.Secp256k1.Prime.0.Lampe.Crypto.Secp256k1.prime_255515944373312847190720520512484175977._native.native_decide.ax_1_9",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_11290956913871._native.native_decide.ax_1_1",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_11290956913871._native.native_decide.ax_1_2",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_11290956913871._native.native_decide.ax_1_3",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_11290956913871._native.native_decide.ax_1_4",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_11290956913871._native.native_decide.ax_1_5",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_115792089210356248762697446949407573530086143415290314195533631308867097853951._native.native_decide.ax_1_1",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_115792089210356248762697446949407573530086143415290314195533631308867097853951._native.native_decide.ax_1_10",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_115792089210356248762697446949407573530086143415290314195533631308867097853951._native.native_decide.ax_1_11",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_115792089210356248762697446949407573530086143415290314195533631308867097853951._native.native_decide.ax_1_12",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_115792089210356248762697446949407573530086143415290314195533631308867097853951._native.native_decide.ax_1_2",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_115792089210356248762697446949407573530086143415290314195533631308867097853951._native.native_decide.ax_1_3",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_115792089210356248762697446949407573530086143415290314195533631308867097853951._native.native_decide.ax_1_4",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_115792089210356248762697446949407573530086143415290314195533631308867097853951._native.native_decide.ax_1_5",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_115792089210356248762697446949407573530086143415290314195533631308867097853951._native.native_decide.ax_1_6",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_115792089210356248762697446949407573530086143415290314195533631308867097853951._native.native_decide.ax_1_7",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_115792089210356248762697446949407573530086143415290314195533631308867097853951._native.native_decide.ax_1_8",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_115792089210356248762697446949407573530086143415290314195533631308867097853951._native.native_decide.ax_1_9",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_204061199._native.native_decide.ax_1_1",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_204061199._native.native_decide.ax_1_2",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_204061199._native.native_decide.ax_1_3",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_204061199._native.native_decide.ax_1_4",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_204061199._native.native_decide.ax_1_5",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_204061199._native.native_decide.ax_1_6",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_34282281433._native.native_decide.ax_1_1",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_34282281433._native.native_decide.ax_1_2",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_34282281433._native.native_decide.ax_1_3",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_34282281433._native.native_decide.ax_1_4",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_34282281433._native.native_decide.ax_1_5",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_46076956964474543._native.native_decide.ax_1_1",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_46076956964474543._native.native_decide.ax_1_2",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_46076956964474543._native.native_decide.ax_1_3",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_46076956964474543._native.native_decide.ax_1_4",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_46076956964474543._native.native_decide.ax_1_5",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_46076956964474543._native.native_decide.ax_1_6",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_66417393611._native.native_decide.ax_1_1",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_66417393611._native.native_decide.ax_1_2",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_66417393611._native.native_decide.ax_1_3",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_66417393611._native.native_decide.ax_1_4",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_66417393611._native.native_decide.ax_1_5",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_66417393611._native.native_decide.ax_1_6",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_66417393611._native.native_decide.ax_1_7",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_774023187263532362759620327192479577272145303._native.native_decide.ax_1_1",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_774023187263532362759620327192479577272145303._native.native_decide.ax_1_2",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_774023187263532362759620327192479577272145303._native.native_decide.ax_1_3",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_774023187263532362759620327192479577272145303._native.native_decide.ax_1_4",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_774023187263532362759620327192479577272145303._native.native_decide.ax_1_5",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_774023187263532362759620327192479577272145303._native.native_decide.ax_1_6",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_774023187263532362759620327192479577272145303._native.native_decide.ax_1_7",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_835945042244614951780389953367877943453916927241._native.native_decide.ax_1_1",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_835945042244614951780389953367877943453916927241._native.native_decide.ax_1_2",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_835945042244614951780389953367877943453916927241._native.native_decide.ax_1_3",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_835945042244614951780389953367877943453916927241._native.native_decide.ax_1_4",
+              "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_835945042244614951780389953367877943453916927241._native.native_decide.ax_1_5",
+              "propext"
+            ]
+          }
+        },
+        "sha256": {
+          "crates/bid_range/proofs/property_1/Model.lean": "8ffc732b7d4a40b02a7dddf9a2f02ea4c1dafe7615fdc6e2f16596b84477a759",
+          "crates/bid_range/proofs/property_1/theorem_1.lean": "7368576752d9acd41f9df393e810d23064596d825d0caa2d76245854f3ded22f",
+          "crates/bid_range/proofs/property_2/theorem_2.lean": "b04065610b45e94b261d1ce39d9c48af87c013728e4b07ad3620aca778f51e3d",
+          "crates/bid_range/proofs/property_3/theorem_3.lean": "9de9506f30328f783920364e86c1703da251c5e664843832ffce2e543a3ec045",
+          "crates/bid_range/proofs/property_4/theorem_4.lean": "da070d5bb42567a138b5f468490b483b740d027b12964a99497b9000b2ef03c3",
+          "crates/bid_range/proofs/property_5/theorem_5.lean": "863456472bea8a5a30e90e3231c56b8cc6ab2c7eea263bdc71b9a9d7a7495c63",
+          "crates/bid_range/proofs/satisfiability/Witness.lean": "cfde3a968274dbc656e7a826c577dbb87948933c314e5d3ff06ce2c88186e849",
+          "crates/bid_range/proofs/satisfiability/theorem.lean": "bad5394252be5e677c76672b8503243283959597a4d8bd46fe574eb95c51f875",
+          "crates/price_band/proofs/property_1/Model.lean": "3d8ca8c54839acb8d8745d7b3d66eaaae2cbb423ea6e9aa6c15534852f59505e",
+          "crates/price_band/proofs/property_1/theorem_1.lean": "1134117fadb6b03e0dc77f48f5d78050bd96b9309e03daced9f53399468dbf55",
+          "crates/price_band/proofs/property_10/theorem_10.lean": "5f92f2d5bc34ece1c7224f879a6b45338a3b61297f1ab6b876ffc47e7604397f",
+          "crates/price_band/proofs/property_11/theorem_11.lean": "439a3c11a2a2190edd0fbf42deca560b8151a3d78e40aec24d49d9f8cadf7628",
+          "crates/price_band/proofs/property_12/theorem_12.lean": "6a5eeb0051a88ddf0102f86a4b1a258df1e4b66cb6f1a3c56d7f32abfdfe545f",
+          "crates/price_band/proofs/property_2/theorem_2.lean": "feebefa5e42c1a71c26b4580839aa947d166779c9301003e9709a7bb9668b2ae",
+          "crates/price_band/proofs/property_3/theorem_3.lean": "83390918c4e73a9009ae440feb82dd60af3bff2368ec4f9197464a882876e4f6",
+          "crates/price_band/proofs/property_4/theorem_4.lean": "c1cfcb48da654ab3de478941eb487248786ff74ffb1915bcb9634ea7ce5f3d47",
+          "crates/price_band/proofs/property_5/theorem_5.lean": "e3fb1fab8f74aba2e737fac3b434921bece84baa5646d042d62163b5f3a329b1",
+          "crates/price_band/proofs/property_6/theorem_6.lean": "731fde59a17366e92dae07a999171e938762a824e9471f648fc967c57515cfb2",
+          "crates/price_band/proofs/property_7/theorem_7.lean": "3aaf2953d7c02a7d423cd7b234b3e7469b9635b492521a1015900c7bcf25357d",
+          "crates/price_band/proofs/property_8/theorem_8.lean": "fb72d26904fd8d7e28b9eb9866f5e6be8f371db3acffeebb6c483c6710218c53",
+          "crates/price_band/proofs/property_9/theorem_9.lean": "9d151ce17da18da7a177403c6ee07876a18147b5ac8160ac6d713197c1bfae91",
+          "crates/price_band/proofs/satisfiability/Witness.lean": "7587ccc3589e06b0d116ec55dad5d63959c646966f434ca02cb8c2ef3bea61ad",
+          "crates/price_band/proofs/satisfiability/theorem.lean": "8a10ea8c30aa7f7726e4a5a3500a55994cb89db3342085cf2f4eee74b32ccb9c",
+          "crates/shared_proof_support/Entry.lean": "f38c601dca2bcac7549a3c0dd730fedf8f0dd27a842bb29606fac5e993361404",
+          "crates/shared_proof_support/satisfiability/Steps.lean": "5a52eeabb3aac51d71d6a50df9a5c4f4ec39ed31a0d77db67317a1d919d3563f",
+          "lean-toolchain": "7dc000621e0046d1aada809e2b7177e64454645cf4c741e9daaf79c99ec2e7a2",
+          "helper/global/check.py": "36fd7e294632eac02aafd90a1b5d8f971e0a50df7a0d7193c8de819d7ede7298",
+          "helper/global/check.sh": "f47dc7c2d444946b02d800efafdd94e2024b3032208a1ae1facc184382545cce",
+          "helper/global/replay.sh": "64d51988b8d9962e2e1247702ad3a262f4986e3152cdee3e9c1fd4fec96a6016",
+          "Nargo.toml": "677ec2a537c3e5ef0c94ec0329c65c5e10749106566f5d0728108b5de18affe2",
+          "crates/bid_range/Nargo.toml": "ff564dd78b136e1e227d7b3dcb2c5c5d3dd1c0c4d5d3b9a744a0a977bc6c471d",
+          "crates/bid_range/Prover.toml": "79dcfc576c9f2c2e2d3d144e8902dcc8118629ef87f940589a7a61db9c6afd50",
+          "crates/bid_range/src/main.nr": "9cc5056af490c94ac97d4db59b241511fafb6cf18852645c7129db9267a5b051",
+          "crates/bid_range/transpile_lampe/bid_range-0.0.0.lean": "58a557b9d0d69dd1d2eb253c65220fb873e35cd5d42ec22709ee81a46db4b57c",
+          "crates/bid_range/transpile_lampe/lake-manifest.json": "37bd8ad70db51f3fcf62ccfa5db83b62d7f1373d2757151ff70d819ff209db04",
+          "crates/bid_range/transpile_lampe/lakefile.toml": "be19eaa91e196fba2c93cf7f1442dfb1bbfeb41960db14a690a8ea5031ebb81d",
+          "crates/bid_range/transpile_lampe/bid_range-0.0.0/Extracted/GeneratedTypes.lean": "b740b8b49ced8ddd8b1832c68d7e1540a2af7ca497fa414adc8bafb383f2ddbe",
+          "crates/bid_range/transpile_lampe/bid_range-0.0.0/Extracted/Main.lean": "fe3c8e3d38a0b09108b0e31ca8fcc1ab3b95b2ff2e359d2fe1523194c42392e6",
+          "crates/bid_range/transpile_lampe/bid_range-0.0.0/Extracted.lean": "f078a80a75590cbe81e8be51145467d1a5526e52b85312d16666e2ded02884a8",
+          "crates/price_band/Nargo.toml": "47d1d90d2605d0db760d37745729ff9fc7fe770c99eebca23862b402fa018082",
+          "crates/price_band/Prover.toml": "c303b813609b87d08b3880eba81d94ea6fe56f5ea1379f77c2433afcedca1dff",
+          "crates/price_band/src/main.nr": "e8a6d25ab4501be00c268069a1777bc04a4a1f79275856874bff1dd3932362bd",
+          "crates/price_band/transpile_lampe/lake-manifest.json": "877aedcf0383f27cf0d83dea5e882580a34e11ad5b6272c21d70768f88f6cdc4",
+          "crates/price_band/transpile_lampe/lakefile.toml": "a81e4f4ea93f22c6ff384da4bcae3f2c9e65fe793dffe30787ec93091c2c67f1",
+          "crates/price_band/transpile_lampe/price_band-0.0.0.lean": "ba0293800f254fd0f62b85a981edfb273bf0c5dc7ad99749b73460cd07a90e10",
+          "crates/price_band/transpile_lampe/price_band-0.0.0/Extracted/GeneratedTypes.lean": "b740b8b49ced8ddd8b1832c68d7e1540a2af7ca497fa414adc8bafb383f2ddbe",
+          "crates/price_band/transpile_lampe/price_band-0.0.0/Extracted/Main.lean": "fb5bd910d0324bb44ba840737e9dbd818bf6765f91a584e00dd1c718aa500d2b",
+          "crates/price_band/transpile_lampe/price_band-0.0.0/Extracted.lean": "f594b861fefe3e7399bdff78782e60f4105892e170961996b999bce27d40cf8e"
+        }
+      },
+      "replay": "bash helper/global/check.sh all",
+      "review": {
+        "logical_premises": [],
+        "unresolved": [
+          "Noir to Lampe correspondence and backend correctness",
+          "Verifier public input and key binding"
+        ],
+        "incremental": "Reused unpatched compiled entry modules and pinned runtime. Built shared steps once, both witness suites and the two property suites including affected consumers. Checked comparison lemmas separately."
       }
     }
   }

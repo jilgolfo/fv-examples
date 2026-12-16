@@ -4,7 +4,7 @@
 
 ## Claim
 
-Full soundness for all typed public x and private w, $`R(x,w)\Rightarrow S(x,w)`$. `reference` (r) and `band_bps` (b) and `tick` (h) and `price` (a) and `width` (m) and `rest` (d) and `steps` (s).
+Full soundness for all typed public x and private w, $`R(x,w)\Rightarrow S(x,w)`$. `reference` (r), `band_bps` (b), `tick` (h), `price` (a), `width` (m), `rest` (d), `steps` (s).
 
 ## Checked declaration
 
@@ -12,9 +12,9 @@ Full soundness for all typed public x and private w, $`R(x,w)\Rightarrow S(x,w)`
 
 ## Case analysis
 
-The price may equal the lower band edge. A zero tick passes when the price is zero and the band reaches zero. See [Owner](../../../../docs/specification.md#L32-L34) and the [strict reading](../../specification/SPEC_DECISIONS.md#d1). The public tick enters only the product at [line 22](../../src/main.nr#L22). No positivity check exists. This violates an explicit requirement, independent of endpoint policy. The [original entry](../../src/main.nr#L3-L23) and [unpatched translation](../../transpile_lampe/price_band-0.0.0/Extracted/Main.lean#L10-L18) use the same comparisons and operands. Lean refutes the full implication above.
+The price may equal the lower band edge. A zero tick passes when the price is zero and the band reaches zero. See [Owner](../../../../docs/specification.md#L32-L34) and the [strict reading](../../specification/SPEC_DECISIONS.md#d1). The [public tick](../../src/main.nr#L6) enters only the product at [line 22](../../src/main.nr#L22). No positivity check exists. This violates an explicit requirement, independent of endpoint policy. The [original entry](../../src/main.nr#L3-L23) and [unpatched translation](../../transpile_lampe/price_band-0.0.0/Extracted/Main.lean#L10-L18) use the same comparisons and operands. Lean refutes the full implication above.
 
-Accepted in ABI order, `(10000, 100, 5, 9900, 100, 0, 1980)`. See [`Price.edgeCase`](../property_3/theorem_3.lean#L6). Accepted in ABI order, `(1, 10000, 0, 0, 1, 0, 0)`. See [`Price.zeroCase`](../property_5/theorem_5.lean#L6). Zero tick forces zero price and equality at the lower edge, so it cannot violate positivity in isolation under an open band. 
+Accepted in ABI order, `(10000, 100, 5, 9900, 100, 0, 1980)`. See [`Price.edgeCase`](../property_3/theorem_3.lean#L6). Accepted in ABI order, `(1, 10000, 0, 0, 1, 0, 0)`. See [`Price.zeroCase`](../property_5/theorem_5.lean#L6). Zero tick forces zero price and equality at the lower edge, so it cannot violate positivity in isolation under an open band.
 
 | Part of the claim | State | Lean result | Circuit code | Enforced outside the circuit |
 | --- | --- | --- | --- | --- |
@@ -25,10 +25,15 @@ Accepted in ABI order, `(10000, 100, 5, 9900, 100, 0, 1980)`. See [`Price.edgeCa
 | Positive tick $`0\lt h`$ | not in the circuit | [`Price.positiveTick`](../property_5/theorem_5.lean#L15) | [main](../../src/main.nr#L22) | none found |
 | Tick count and divisibility $`a=sh`$ | proved | [`Price.multiple`](../property_6/theorem_6.lean#L10) | [main](../../src/main.nr#L22) | not needed |
 
+The [retained composition](theorem_7.lean#L20) combines all other clauses with the inclusive lower edge and the precise zero-tick exception.
+
+[F1 · Zero tick](../property_5/theorem_5.lean#L23) is confirmed. The exception requires a positive reference, rate 10000, width equal to reference, and zero price and remainder. Enforce a positive tick before evaluating the grid equation to exclude this case.
+
+[F3 · Lower band equality](../property_3/theorem_3.lean#L22) is accepted. The [price comparisons and grid](../../src/main.nr#L18-L22) permit a grid point at that edge. This conflicts with the agent’s open-interval interpretation. The owner did not specify endpoint inclusion.
 
 ## Circuit trust boundary
 
-No external check is assumed. The verifier must bind the public inputs to the intended instance for deployment. No verifier was supplied for this agent review.
+No external check is assumed. The [verifier](../../../../docs/specification.md#L3) must bind the public inputs to the intended instance for deployment. No verifier was supplied for this agent review.
 
 <details>
 <summary>Compiler assumptions</summary>

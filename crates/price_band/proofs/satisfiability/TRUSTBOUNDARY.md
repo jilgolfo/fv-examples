@@ -1,5 +1,7 @@
 # Trust boundary for price_band satisfiability
 
+[Proposition index](../../specification/PROPOSITIONS.md#proposition-index) · [Circuit specification](../../specification/SPECIFICATION.md#10-circuit-statement)
+
 ## Claim
 
 For each Lampe prime, including BN254, some complete public and private assignment returns unit successfully from the empty state. There are no fixed inputs.

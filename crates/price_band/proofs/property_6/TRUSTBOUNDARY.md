@@ -4,7 +4,7 @@
 
 ## Claim
 
-Tick count and divisibility for all typed public x and private w, $`R(x,w)\Rightarrow a=sh`$. `reference` (r) and `band_bps` (b) and `tick` (h) and `price` (a) and `width` (m) and `rest` (d) and `steps` (s).
+Tick count and divisibility for all typed public x and private w, $`R(x,w)\Rightarrow a=sh`$. `reference` (r), `band_bps` (b), `tick` (h), `price` (a), `width` (m), `rest` (d), `steps` (s).
 
 ## Checked declaration
 
@@ -14,9 +14,11 @@ Tick count and divisibility for all typed public x and private w, $`R(x,w)\Right
 
 The [entry](../../transpile_lampe/price_band-0.0.0/Extracted/Main.lean#L10-L18) uses the values in [ABI order](../satisfiability/Witness.lean#L10-L12). Inverting the unique function lookup and each successful step yields this conjunct of the [exact acceptance characterization](../property_1/Model.lean#L52).
 
+The 64-bit product recovers the exact price. This equality alone permits a zero tick and zero price.
+
 ## Circuit trust boundary
 
-No external check is assumed. The verifier must bind the public inputs to the intended instance for deployment. No verifier was supplied for this agent review.
+No external check is assumed. The [verifier](../../../../docs/specification.md#L3) must bind the public inputs to the intended instance for deployment. No verifier was supplied for this agent review.
 
 <details>
 <summary>Compiler assumptions</summary>

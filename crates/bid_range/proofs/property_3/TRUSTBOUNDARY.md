@@ -4,7 +4,7 @@
 
 ## Claim
 
-Full soundness for all typed public x and private w, $`R(x,w)\Rightarrow S(x,w)`$. `floor` (f) and `cap` (c) and `bid` (a).
+Full soundness for all typed public x and private w, $`R(x,w)\Rightarrow S(x,w)`$. `floor` (f), `cap` (c), `bid` (a).
 
 ## Checked declaration
 
@@ -14,17 +14,20 @@ Full soundness for all typed public x and private w, $`R(x,w)\Rightarrow S(x,w)`
 
 The bid may equal the floor. See [Owner](../../../../docs/specification.md#L21) and the [strict reading](../../specification/SPEC_DECISIONS.md#d1). The [original entry](../../src/main.nr#L3-L6) and [unpatched translation](../../transpile_lampe/bid_range-0.0.0/Extracted/Main.lean#L10-L14) use the same comparisons and operands. Lean refutes the full implication above.
 
-Accepted in ABI order, `(100, 200, 100)`. See [`Bid.floorCase`](../property_1/theorem_1.lean#L6). 
+Accepted in ABI order, `(100, 200, 100)`. See [`Bid.floorCase`](../property_1/theorem_1.lean#L6).
 
 | Part of the claim | State | Lean result | Circuit code | Enforced outside the circuit |
 | --- | --- | --- | --- | --- |
 | Strict floor $`f\lt a`$ | not in the circuit | [`Bid.floorStrict`](../property_1/theorem_1.lean#L15) | [main](../../src/main.nr#L4) | none found |
 | Strict cap $`a\lt c`$ | proved | [`Bid.capStrict`](../property_2/theorem_2.lean#L10) | [main](../../src/main.nr#L5) | not needed |
 
+The [retained composition](theorem_3.lean#L16) combines all other clauses with the inclusive lower edge.
+
+[F2 · Floor equality](../property_1/theorem_1.lean#L21) is accepted because [both bid uses](../../src/main.nr#L3-L5) permit it when the cap is higher. This conflicts with the agent’s open-interval interpretation. The owner did not specify endpoint inclusion.
 
 ## Circuit trust boundary
 
-No external check is assumed. The verifier must bind the public inputs to the intended instance for deployment. No verifier was supplied for this agent review.
+No external check is assumed. The [verifier](../../../../docs/specification.md#L3) must bind the public inputs to the intended instance for deployment. No verifier was supplied for this agent review.
 
 <details>
 <summary>Compiler assumptions</summary>
