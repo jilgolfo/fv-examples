@@ -14,4 +14,13 @@ theorem addressBound_refuted :
   intro h
   exact LargeAddress.facts.1 (h _ _ LargeAddress.upper)
 
+/-- Weaker soundness guarantee for P1. Every accepted assignment carries the
+entire supplied field in the first public slot, with no truncation here. -/
+theorem recipient_public (v : Public) (w : Private) (h : R .upper v w) :
+    ∃ σ, crates.withdraw.transpile_acir_lean.Cert.program.accepts .upper σ ∧
+      readPublic σ = v ∧ readPrivate σ = w ∧ σ 1 = v.address ∧
+      main.publicInputs σ = [v.address.val, v.commitment.val] := by
+  obtain ⟨σ, accepted, rfl, rfl⟩ := h
+  exact ⟨σ, accepted, rfl, rfl, rfl, public_vector σ⟩
+
 end RLN.Withdraw
