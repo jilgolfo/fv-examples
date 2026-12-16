@@ -1364,7 +1364,80 @@
             "claim": "For every specification-valid ABI pair, construct a lower-accepted extension. Realize all sixteen equality tests and both reads at each level, with opposite selections.",
             "theorem": "crates/signal/proofs/property_9/theorem_9.lean",
             "trust": "crates/signal/proofs/property_9/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified",
+            "history": [
+              {
+                "step": 0,
+                "status": "pending",
+                "reason": "Initial assignment-level claim"
+              },
+              {
+                "step": 10,
+                "status": "verified",
+                "reason": "Realize all sixteen selector intervals and both complementary memory reads."
+              }
+            ],
+            "module": "crates.signal.proofs.property_9.theorem_9",
+            "declaration": "RLN.Signal.directions_complete",
+            "line": 19,
+            "kernel": {
+              "RLN.Signal.directions_complete": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.realize": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.joint_of_execution": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.segment_of_run": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.construct": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.inverse_exists": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Pratt.field_units": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Choice.selected": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.select_build": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.all_path_build": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.reads_run": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "logical_assumptions": [],
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target Q1.1"
           },
           "Q2.1": {
             "file_id": 10,
@@ -1372,7 +1445,80 @@
             "claim": "For every specification-valid ABI pair, construct a lower-accepted extension. Realize the identity and rate hashes and the entire ordered path, returning the specified root.",
             "theorem": "crates/signal/proofs/property_10/theorem_10.lean",
             "trust": "crates/signal/proofs/property_10/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified",
+            "history": [
+              {
+                "step": 0,
+                "status": "pending",
+                "reason": "Initial assignment-level claim"
+              },
+              {
+                "step": 10,
+                "status": "verified",
+                "reason": "Realize the initial hashes, all intermediate path values and the root."
+              }
+            ],
+            "module": "crates.signal.proofs.property_10.theorem_10",
+            "declaration": "RLN.Signal.path_complete",
+            "line": 16,
+            "kernel": {
+              "RLN.Signal.path_complete": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.realize": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.joint_of_execution": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.segment_of_run": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.construct": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.inverse_exists": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Pratt.field_units": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.path_prefix": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.root_output": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.leaf_output": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.pair_output": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "logical_assumptions": [],
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target Q2.1"
           },
           "Q3.1": {
             "file_id": 11,
@@ -1380,7 +1526,75 @@
             "claim": "For every specification-valid ABI pair, construct a lower-accepted extension. Realize the first cast with zero high part and the original message ID as residue.",
             "theorem": "crates/signal/proofs/property_11/theorem_11.lean",
             "trust": "crates/signal/proofs/property_11/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified",
+            "history": [
+              {
+                "step": 0,
+                "status": "pending",
+                "reason": "Initial assignment-level claim"
+              },
+              {
+                "step": 10,
+                "status": "verified",
+                "reason": "Supply a zero quotient and the original ID at the first cast."
+              }
+            ],
+            "module": "crates.signal.proofs.property_11.theorem_11",
+            "declaration": "RLN.Signal.id_complete",
+            "line": 12,
+            "kernel": {
+              "RLN.Signal.id_complete": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.realize": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.joint_of_execution": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.segment_of_run": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.construct": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.inverse_exists": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Pratt.field_units": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.counter_facts": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.decompose": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.cast_sound": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "logical_assumptions": [],
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target Q3.1"
           },
           "Q4.1": {
             "file_id": 12,
@@ -1388,7 +1602,75 @@
             "claim": "For every specification-valid ABI pair, construct a lower-accepted extension. Realize the second cast with zero high part and the original limit as residue.",
             "theorem": "crates/signal/proofs/property_12/theorem_12.lean",
             "trust": "crates/signal/proofs/property_12/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified",
+            "history": [
+              {
+                "step": 0,
+                "status": "pending",
+                "reason": "Initial assignment-level claim"
+              },
+              {
+                "step": 10,
+                "status": "verified",
+                "reason": "Supply a zero quotient and the original limit at the second cast."
+              }
+            ],
+            "module": "crates.signal.proofs.property_12.theorem_12",
+            "declaration": "RLN.Signal.limit_complete",
+            "line": 12,
+            "kernel": {
+              "RLN.Signal.limit_complete": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.realize": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.joint_of_execution": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.segment_of_run": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.construct": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.inverse_exists": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Pratt.field_units": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.counter_facts": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.decompose": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.cast_sound": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "logical_assumptions": [],
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target Q4.1"
           },
           "Q5.1": {
             "file_id": 13,
@@ -1396,7 +1678,80 @@
             "claim": "For every specification-valid ABI pair, construct a lower-accepted extension. Realize the exact comparison residual with a zero high part.",
             "theorem": "crates/signal/proofs/property_13/theorem_13.lean",
             "trust": "crates/signal/proofs/property_13/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified",
+            "history": [
+              {
+                "step": 0,
+                "status": "pending",
+                "reason": "Initial assignment-level claim"
+              },
+              {
+                "step": 10,
+                "status": "verified",
+                "reason": "Realize the strict comparison with its exact integer difference."
+              }
+            ],
+            "module": "crates.signal.proofs.property_13.theorem_13",
+            "declaration": "RLN.Signal.order_complete",
+            "line": 12,
+            "kernel": {
+              "RLN.Signal.order_complete": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.realize": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.joint_of_execution": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.segment_of_run": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.construct": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.inverse_exists": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Pratt.field_units": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.less_sound": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.counter_facts": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.counter_build": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.small_comparison": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "logical_assumptions": [],
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target Q5.1"
           },
           "Q6.1": {
             "file_id": 14,
@@ -1404,7 +1759,75 @@
             "claim": "For every specification-valid ABI pair, construct a lower-accepted extension. Build the coefficient from the full secret, external nullifier and ID, then realize the specified share.",
             "theorem": "crates/signal/proofs/property_14/theorem_14.lean",
             "trust": "crates/signal/proofs/property_14/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified",
+            "history": [
+              {
+                "step": 0,
+                "status": "pending",
+                "reason": "Initial assignment-level claim"
+              },
+              {
+                "step": 10,
+                "status": "verified",
+                "reason": "Bind the full-ID coefficient and the specified share."
+              }
+            ],
+            "module": "crates.signal.proofs.property_14.theorem_14",
+            "declaration": "RLN.Signal.share_complete",
+            "line": 12,
+            "kernel": {
+              "RLN.Signal.share_complete": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.realize": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.joint_of_execution": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.segment_of_run": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.construct": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.inverse_exists": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Pratt.field_units": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.slope_output": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.share_build": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.share_iff": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "logical_assumptions": [],
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target Q6.1"
           },
           "Q7.1": {
             "file_id": 15,
@@ -1412,7 +1835,70 @@
             "claim": "For every specification-valid ABI pair, construct a lower-accepted extension. Reuse the coefficient in the unary hash and realize the specified internal nullifier.",
             "theorem": "crates/signal/proofs/property_15/theorem_15.lean",
             "trust": "crates/signal/proofs/property_15/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified",
+            "history": [
+              {
+                "step": 0,
+                "status": "pending",
+                "reason": "Initial assignment-level claim"
+              },
+              {
+                "step": 10,
+                "status": "verified",
+                "reason": "Reuse the same coefficient for the specified internal nullifier."
+              }
+            ],
+            "module": "crates.signal.proofs.property_15.theorem_15",
+            "declaration": "RLN.Signal.nullifier_complete",
+            "line": 12,
+            "kernel": {
+              "RLN.Signal.nullifier_complete": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.realize": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.joint_of_execution": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.segment_of_run": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.construct": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.inverse_exists": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Pratt.field_units": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.slope_output": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.null_output": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "logical_assumptions": [],
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target Q7.1"
           },
           "Q-shared.1": {
             "file_id": 16,
@@ -1888,10 +2374,10 @@
             "disproven": 5
           },
           "completeness": {
-            "pending": 8,
+            "pending": 1,
             "partially verified": 0,
             "verified (logical assumptions)": 0,
-            "verified": 0,
+            "verified": 7,
             "disproven": 0
           }
         },
