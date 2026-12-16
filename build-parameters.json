@@ -1188,6 +1188,11 @@
                 "step": 8,
                 "status": "disproven",
                 "reason": "Acceptance implies the residue comparison, normalized path, and all exact hash and share outputs on the same pair. The ideal then holds precisely with the original direction and two width restrictions."
+              },
+              {
+                "step": 9,
+                "status": "disproven",
+                "reason": "The residue comparison and the three outputs are also sufficient, including all nonbinary and large field inputs."
               }
             ],
             "module": "crates.signal.proofs.property_8.theorem_8",
@@ -1279,6 +1284,36 @@
                 "propext",
                 "Classical.choice",
                 "Quot.sound"
+              ],
+              "RLN.Signal.signal_exact": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.normalized_acceptance": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.realize_residues": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.construct": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.inverse_exists": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Pratt.field_units": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
               ]
             },
             "witnesses": [
@@ -1296,6 +1331,22 @@
                 "source_sha256": "53c631cd1d39384415ec3d1e02cdc056322ab9f8512e3e2e1643436cf4adde8b",
                 "witness_sha256": "d7c05ca08e392234c44a06fee258ec38192c43d8b80baeb108467b2e871edec9",
                 "binary_name": "case_1.bin"
+              },
+              {
+                "input": "crates/signal/proofs/property_3/helper/global/Prover.toml",
+                "input_sha256": "65a2954c6a9f74fcb03fdc2445fbe0bbf1943c222bcd49d15b52a3fe437a0da9",
+                "module": "crates.signal.proofs.property_3.Witness",
+                "source_sha256": "e1244ceb38edead76099c16b0500eace4992a85f696e862b30db569256714189",
+                "witness_sha256": "49cd4e3906c7b83cfadde68e3093a84219775c25a08a2be2a9b927eeba0a0abb",
+                "binary_name": "case_3.bin"
+              },
+              {
+                "input": "crates/signal/proofs/property_4/helper/global/Prover.toml",
+                "input_sha256": "16cda38974252cf6a6ec2133c4dd9ef46cd5fad9ddf0df73493faa81f61c6564",
+                "module": "crates.signal.proofs.property_4.Witness",
+                "source_sha256": "fa9ec2b8c3fd1e4f65398fae83471b03b2bf97579085004c47cab59935606cf8",
+                "witness_sha256": "5cd11c0be0df2981f8932f24e126133198a4f0af7d6c09fd9ee86cf4df69c065",
+                "binary_name": "case_4.bin"
               }
             ],
             "finding": "Accepted paths and counters can violate the ideal",
@@ -1303,8 +1354,9 @@
             "priority": 3,
             "logical_assumptions": [],
             "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target P-shared.1",
-            "qualification": "<br>The normalized path, residue bounds and all three output equations hold together.",
-            "supplement": "RLN.Signal.signal_sound"
+            "qualification": "<br>The output equations and strict low-bit order exactly characterize the accepted pairs on both sides.",
+            "supplement": "RLN.Signal.signal_sound",
+            "exact": "RLN.Signal.signal_exact"
           },
           "Q1.1": {
             "file_id": 9,
