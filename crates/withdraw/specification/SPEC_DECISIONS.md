@@ -28,7 +28,12 @@ An agent wrote this record. No person confirmed a decision unless its row says s
 
 **Check of the ideal clauses.** Lean checked the recipient bound and the unary commitment equation on secret 42 and recipient 1234. This exercises the canonical case of D2. The address replacement claim concerns every recipient field and needs a separate proof. The [honest assignment theorem](../proofs/property_4/Honest.lean#L11) checks one accepted example of the [whole assignment predicate](../proofs/property_4/Statement.lean). It gives no universal guarantee.
 
-None.
+| ID | Row | Ideal clause | Clause that the circuit meets | What an attacker is free to do | Cause | Evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| W1 | [P1.1](PROPOSITIONS.md#soundness-propositions) | [$`[a]\lt 2^{160}`$](SPECIFICATION.md#p-1) | Weaker universal guarantee under review. | Supply a noncanonical recipient field along with a correct commitment. | refuted | [Negation](../proofs/property_1/theorem_1.lean#L12) · [accepted assignment](../proofs/property_1/Counterexample.lean#L21) · [input](../proofs/property_1/helper/global/Prover.toml) |
+| W-all | [P-shared.2](PROPOSITIONS.md#soundness-propositions) | [$`R^{\mathrm{upper}}(x,w)\Rightarrow S(x,w)`$](SPECIFICATION.md#combined) | The original conjunction fails. Composition for a restricted conclusion is open. | Use a recipient outside the canonical interval. | refuted | [Negation](../proofs/property_4/theorem_4.lean#L12) · [case](../proofs/property_1/Counterexample.lean) |
+
+**Scope of the case.** The [witness](../proofs/property_1/Counterexample.lean#L21-L30) changes only the public address. Its commitment still satisfies P2. The discrepancy concerns the strict D2 decision. The [withdrawal description](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/60f94e5e068073fac8c7e9b803680f34f737012a/src/formal_spec.md#L99-L110) supplies no explicit 160-bit circuit bound. The two addresses define two distinct public instances.
 
 ## 4. Corrections of this specification
 

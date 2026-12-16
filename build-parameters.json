@@ -474,7 +474,77 @@
             "claim": "For every upper-accepted ABI pair, every original direction field is zero or one.",
             "theorem": "crates/signal/proofs/property_1/theorem_1.lean",
             "trust": "crates/signal/proofs/property_1/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "disproven",
+            "history": [
+              {
+                "step": 0,
+                "status": "pending",
+                "reason": "Initial assignment-level claim"
+              },
+              {
+                "step": 2,
+                "status": "disproven",
+                "reason": "A direction equal to 2 has the same five public values as the honest zero at level 0. Only P1 fails."
+              }
+            ],
+            "module": "crates.signal.proofs.property_1.theorem_1",
+            "declaration": "RLN.Signal.directions_refuted",
+            "line": 12,
+            "kernel": {
+              "RLN.Signal.directions_refuted": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Direction.lower": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Direction.upper": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Direction.facts": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.honest": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.signal.proofs.property_1.Witness.accepted": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.signal.proofs.property_1.Witness.publicInputs_eq": [
+                "propext"
+              ],
+              "crates.signal.proofs.property_1.Witness.acceptsPublic": [
+                "propext",
+                "Quot.sound"
+              ]
+            },
+            "witnesses": [
+              {
+                "input": "crates/signal/proofs/satisfiability/helper/global/Prover.toml",
+                "input_sha256": "a561e69284a1cefbb65dfb8dd5a56c879d55244f4b8fb4a0eb7a2fd3cf8af26c",
+                "module": "crates.signal.proofs.satisfiability.Witness",
+                "source_sha256": "266ec75fd94f971dc0638a64f2acc9b67b6fc12d7a6fa33fc3905337ca7a50ce",
+                "witness_sha256": "284325efc037f0d24681c766dd5c47152422e84e026dd040b0eeb4e2d3f58358"
+              },
+              {
+                "input": "crates/signal/proofs/property_1/helper/global/Prover.toml",
+                "input_sha256": "b3f2f21dd143c563675b2817b582623ac9f3070864506897311010a5cb17a8e5",
+                "module": "crates.signal.proofs.property_1.Witness",
+                "source_sha256": "53c631cd1d39384415ec3d1e02cdc056322ab9f8512e3e2e1643436cf4adde8b",
+                "witness_sha256": "d7c05ca08e392234c44a06fee258ec38192c43d8b80baeb108467b2e871edec9",
+                "binary_name": "case_1.bin"
+              }
+            ],
+            "finding": "Direction 2 takes the same branch as 0",
+            "review": "Require binary direction fields only if their original encoding matters. The computed root agrees with direction zero.",
+            "priority": 2,
+            "logical_assumptions": [],
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target P1.1"
           },
           "P2.1": {
             "file_id": 2,
@@ -490,7 +560,78 @@
             "claim": "For every upper-accepted ABI pair, the original message ID is below 2\u00b3\u00b2.",
             "theorem": "crates/signal/proofs/property_3/theorem_3.lean",
             "trust": "crates/signal/proofs/property_3/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "disproven",
+            "history": [
+              {
+                "step": 0,
+                "status": "pending",
+                "reason": "Initial assignment-level claim"
+              },
+              {
+                "step": 2,
+                "status": "disproven",
+                "reason": "Raising ID 3 by 2\u00b3\u00b2 keeps the root, x-coordinate and external nullifier fixed. Lean checked that both the share and nullifier change. P3 and P5 fail together."
+              }
+            ],
+            "module": "crates.signal.proofs.property_3.theorem_3",
+            "declaration": "RLN.Signal.idWidth_refuted",
+            "line": 12,
+            "kernel": {
+              "RLN.Signal.idWidth_refuted": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.idWidth_of_limitWidth_and_order": [],
+              "RLN.Signal.LargeId.lower": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.LargeId.upper": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.LargeId.facts": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.honest": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.signal.proofs.property_3.Witness.accepted": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.signal.proofs.property_3.Witness.publicInputs_eq": [
+                "propext"
+              ],
+              "crates.signal.proofs.property_3.Witness.acceptsPublic": [
+                "propext",
+                "Quot.sound"
+              ]
+            },
+            "witnesses": [
+              {
+                "input": "crates/signal/proofs/satisfiability/helper/global/Prover.toml",
+                "input_sha256": "a561e69284a1cefbb65dfb8dd5a56c879d55244f4b8fb4a0eb7a2fd3cf8af26c",
+                "module": "crates.signal.proofs.satisfiability.Witness",
+                "source_sha256": "266ec75fd94f971dc0638a64f2acc9b67b6fc12d7a6fa33fc3905337ca7a50ce",
+                "witness_sha256": "284325efc037f0d24681c766dd5c47152422e84e026dd040b0eeb4e2d3f58358"
+              },
+              {
+                "input": "crates/signal/proofs/property_3/helper/global/Prover.toml",
+                "input_sha256": "65a2954c6a9f74fcb03fdc2445fbe0bbf1943c222bcd49d15b52a3fe437a0da9",
+                "module": "crates.signal.proofs.property_3.Witness",
+                "source_sha256": "e1244ceb38edead76099c16b0500eace4992a85f696e862b30db569256714189",
+                "witness_sha256": "49cd4e3906c7b83cfadde68e3093a84219775c25a08a2be2a9b927eeba0a0abb",
+                "binary_name": "case_3.bin"
+              }
+            ],
+            "finding": "Message ID 2\u00b3\u00b2 + 3 passes with limit 4",
+            "review": "The full ID enters the share and nullifier. Its low 32 bits enter the comparison.",
+            "priority": 0,
+            "logical_assumptions": [],
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target P3.1"
           },
           "P4.1": {
             "file_id": 4,
@@ -498,7 +639,77 @@
             "claim": "For every upper-accepted ABI pair, the original user limit is below 2\u00b3\u00b2.",
             "theorem": "crates/signal/proofs/property_4/theorem_4.lean",
             "trust": "crates/signal/proofs/property_4/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "disproven",
+            "history": [
+              {
+                "step": 0,
+                "status": "pending",
+                "reason": "Initial assignment-level claim"
+              },
+              {
+                "step": 2,
+                "status": "disproven",
+                "reason": "Raising limit 4 by 2\u00b3\u00b2 changes the root and leaves the share and nullifier unchanged. Only P4 fails."
+              }
+            ],
+            "module": "crates.signal.proofs.property_4.theorem_4",
+            "declaration": "RLN.Signal.limitWidth_refuted",
+            "line": 12,
+            "kernel": {
+              "RLN.Signal.limitWidth_refuted": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.LargeLimit.lower": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.LargeLimit.upper": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.LargeLimit.facts": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.honest": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.signal.proofs.property_4.Witness.accepted": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.signal.proofs.property_4.Witness.publicInputs_eq": [
+                "propext"
+              ],
+              "crates.signal.proofs.property_4.Witness.acceptsPublic": [
+                "propext",
+                "Quot.sound"
+              ]
+            },
+            "witnesses": [
+              {
+                "input": "crates/signal/proofs/satisfiability/helper/global/Prover.toml",
+                "input_sha256": "a561e69284a1cefbb65dfb8dd5a56c879d55244f4b8fb4a0eb7a2fd3cf8af26c",
+                "module": "crates.signal.proofs.satisfiability.Witness",
+                "source_sha256": "266ec75fd94f971dc0638a64f2acc9b67b6fc12d7a6fa33fc3905337ca7a50ce",
+                "witness_sha256": "284325efc037f0d24681c766dd5c47152422e84e026dd040b0eeb4e2d3f58358"
+              },
+              {
+                "input": "crates/signal/proofs/property_4/helper/global/Prover.toml",
+                "input_sha256": "16cda38974252cf6a6ec2133c4dd9ef46cd5fad9ddf0df73493faa81f61c6564",
+                "module": "crates.signal.proofs.property_4.Witness",
+                "source_sha256": "fa9ec2b8c3fd1e4f65398fae83471b03b2bf97579085004c47cab59935606cf8",
+                "witness_sha256": "5cd11c0be0df2981f8932f24e126133198a4f0af7d6c09fd9ee86cf4df69c065",
+                "binary_name": "case_4.bin"
+              }
+            ],
+            "finding": "Limit 2\u00b3\u00b2 + 4 passes with ID 3",
+            "review": "The full limit enters the rate leaf. Check how a registry restricts limits before relying on a width guarantee.",
+            "priority": 1,
+            "logical_assumptions": [],
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target P4.1"
           },
           "P5.1": {
             "file_id": 5,
@@ -506,7 +717,77 @@
             "claim": "For every upper-accepted ABI pair, the full message ID is strictly below the full user limit.",
             "theorem": "crates/signal/proofs/property_5/theorem_5.lean",
             "trust": "crates/signal/proofs/property_5/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "disproven",
+            "history": [
+              {
+                "step": 0,
+                "status": "pending",
+                "reason": "Initial assignment-level claim"
+              },
+              {
+                "step": 2,
+                "status": "disproven",
+                "reason": "On ID 2\u00b3\u00b2 + 3 and limit 4, the original representatives have the opposite order from the low 32 bits. P3 and P5 fail together."
+              }
+            ],
+            "module": "crates.signal.proofs.property_5.theorem_5",
+            "declaration": "RLN.Signal.fullOrder_refuted",
+            "line": 12,
+            "kernel": {
+              "RLN.Signal.fullOrder_refuted": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.LargeId.lower": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.LargeId.upper": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.LargeId.facts": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.honest": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.signal.proofs.property_3.Witness.accepted": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.signal.proofs.property_3.Witness.publicInputs_eq": [
+                "propext"
+              ],
+              "crates.signal.proofs.property_3.Witness.acceptsPublic": [
+                "propext",
+                "Quot.sound"
+              ]
+            },
+            "witnesses": [
+              {
+                "input": "crates/signal/proofs/satisfiability/helper/global/Prover.toml",
+                "input_sha256": "a561e69284a1cefbb65dfb8dd5a56c879d55244f4b8fb4a0eb7a2fd3cf8af26c",
+                "module": "crates.signal.proofs.satisfiability.Witness",
+                "source_sha256": "266ec75fd94f971dc0638a64f2acc9b67b6fc12d7a6fa33fc3905337ca7a50ce",
+                "witness_sha256": "284325efc037f0d24681c766dd5c47152422e84e026dd040b0eeb4e2d3f58358"
+              },
+              {
+                "input": "crates/signal/proofs/property_3/helper/global/Prover.toml",
+                "input_sha256": "65a2954c6a9f74fcb03fdc2445fbe0bbf1943c222bcd49d15b52a3fe437a0da9",
+                "module": "crates.signal.proofs.property_3.Witness",
+                "source_sha256": "e1244ceb38edead76099c16b0500eace4992a85f696e862b30db569256714189",
+                "witness_sha256": "49cd4e3906c7b83cfadde68e3093a84219775c25a08a2be2a9b927eeba0a0abb",
+                "binary_name": "case_3.bin"
+              }
+            ],
+            "finding": "The full ID can exceed the limit",
+            "review": "An accepted pair has ID 2\u00b3\u00b2 + 3 and limit 4. The comparison uses 3 and 4.",
+            "priority": 0,
+            "logical_assumptions": [],
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target P5.1"
           },
           "P6.1": {
             "file_id": 6,
@@ -530,7 +811,77 @@
             "claim": "Every upper-accepted pair meets the entire ideal relation on the same public and private values.",
             "theorem": "crates/signal/proofs/property_8/theorem_8.lean",
             "trust": "crates/signal/proofs/property_8/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "disproven",
+            "history": [
+              {
+                "step": 0,
+                "status": "pending",
+                "reason": "Initial assignment-level claim"
+              },
+              {
+                "step": 2,
+                "status": "disproven",
+                "reason": "The single nonbinary direction suffices to falsify the conjunction. The ID and limit cases give independent evidence about counter enforcement."
+              }
+            ],
+            "module": "crates.signal.proofs.property_8.theorem_8",
+            "declaration": "RLN.Signal.signalIdeal_refuted",
+            "line": 12,
+            "kernel": {
+              "RLN.Signal.signalIdeal_refuted": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Direction.lower": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Direction.upper": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Direction.facts": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.honest": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.signal.proofs.property_1.Witness.accepted": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.signal.proofs.property_1.Witness.publicInputs_eq": [
+                "propext"
+              ],
+              "crates.signal.proofs.property_1.Witness.acceptsPublic": [
+                "propext",
+                "Quot.sound"
+              ]
+            },
+            "witnesses": [
+              {
+                "input": "crates/signal/proofs/satisfiability/helper/global/Prover.toml",
+                "input_sha256": "a561e69284a1cefbb65dfb8dd5a56c879d55244f4b8fb4a0eb7a2fd3cf8af26c",
+                "module": "crates.signal.proofs.satisfiability.Witness",
+                "source_sha256": "266ec75fd94f971dc0638a64f2acc9b67b6fc12d7a6fa33fc3905337ca7a50ce",
+                "witness_sha256": "284325efc037f0d24681c766dd5c47152422e84e026dd040b0eeb4e2d3f58358"
+              },
+              {
+                "input": "crates/signal/proofs/property_1/helper/global/Prover.toml",
+                "input_sha256": "b3f2f21dd143c563675b2817b582623ac9f3070864506897311010a5cb17a8e5",
+                "module": "crates.signal.proofs.property_1.Witness",
+                "source_sha256": "53c631cd1d39384415ec3d1e02cdc056322ab9f8512e3e2e1643436cf4adde8b",
+                "witness_sha256": "d7c05ca08e392234c44a06fee258ec38192c43d8b80baeb108467b2e871edec9",
+                "binary_name": "case_1.bin"
+              }
+            ],
+            "finding": "Accepted paths and counters can violate the ideal",
+            "review": "The conjunction fails even when only the direction encoding is wrong. Review P3 and P5 first for the counter consequence.",
+            "priority": 3,
+            "logical_assumptions": [],
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target P-shared.1"
           },
           "Q1.1": {
             "file_id": 9,
@@ -604,7 +955,77 @@
             "claim": "For every upper-accepted ABI pair, the original public recipient is a canonical 160-bit address under decision D2.",
             "theorem": "crates/withdraw/proofs/property_1/theorem_1.lean",
             "trust": "crates/withdraw/proofs/property_1/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "disproven",
+            "history": [
+              {
+                "step": 0,
+                "status": "pending",
+                "reason": "Initial assignment-level claim"
+              },
+              {
+                "step": 2,
+                "status": "disproven",
+                "reason": "The recipient 2\u00b9\u2076\u2070 + 1234 gives the same secret and commitment as the honest instance with recipient 1234. Only the canonical encoding fails."
+              }
+            ],
+            "module": "crates.withdraw.proofs.property_1.theorem_1",
+            "declaration": "RLN.Withdraw.addressBound_refuted",
+            "line": 12,
+            "kernel": {
+              "RLN.Withdraw.addressBound_refuted": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.LargeAddress.lower": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.LargeAddress.upper": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.LargeAddress.facts": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.honest": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.withdraw.proofs.property_1.Witness.accepted": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.withdraw.proofs.property_1.Witness.publicInputs_eq": [
+                "propext"
+              ],
+              "crates.withdraw.proofs.property_1.Witness.acceptsPublic": [
+                "propext",
+                "Quot.sound"
+              ]
+            },
+            "witnesses": [
+              {
+                "input": "crates/withdraw/proofs/satisfiability/helper/global/Prover.toml",
+                "input_sha256": "5e0fc43ddaa3736dcc32801f32a5853584f8a454f80863bdb09e2c0ec570c156",
+                "module": "crates.withdraw.proofs.satisfiability.Witness",
+                "source_sha256": "5a28c1302b8dac981966b654f750151df29b07dd4ab2889fa86faf98a481369b",
+                "witness_sha256": "aaa4f23d87499755a8aa21b6f940c52e02f0ada794b3aa4d75836deaea0de551"
+              },
+              {
+                "input": "crates/withdraw/proofs/property_1/helper/global/Prover.toml",
+                "input_sha256": "82969613080212adeb41f15f1c9ed2b34c8b799a0a9c72ad8f2ae96022715cab",
+                "module": "crates.withdraw.proofs.property_1.Witness",
+                "source_sha256": "f3bac7c7c542f13fa7bb370c579647256b39cf6c4972369c99317d0647dd0175",
+                "witness_sha256": "ec37aae85efa4c4ade28733bedd7132dfe752427df9d114b1b883a9107d01aaf",
+                "binary_name": "case_1.bin"
+              }
+            ],
+            "finding": "A public recipient above 160 bits passes",
+            "review": "D2 adds a canonical address bound to the reference field. Check the recipient conversion in the application.",
+            "priority": 0,
+            "logical_assumptions": [],
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry withdraw --target P1.1"
           },
           "P2.1": {
             "file_id": 2,
@@ -628,7 +1049,77 @@
             "claim": "Every upper-accepted pair meets the entire ideal relation on the same public and private values.",
             "theorem": "crates/withdraw/proofs/property_4/theorem_4.lean",
             "trust": "crates/withdraw/proofs/property_4/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "disproven",
+            "history": [
+              {
+                "step": 0,
+                "status": "pending",
+                "reason": "Initial assignment-level claim"
+              },
+              {
+                "step": 2,
+                "status": "disproven",
+                "reason": "The commitment equation holds for the example but the recipient exceeds 160 bits. The conjunction therefore fails."
+              }
+            ],
+            "module": "crates.withdraw.proofs.property_4.theorem_4",
+            "declaration": "RLN.Withdraw.withdrawIdeal_refuted",
+            "line": 12,
+            "kernel": {
+              "RLN.Withdraw.withdrawIdeal_refuted": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.LargeAddress.lower": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.LargeAddress.upper": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.LargeAddress.facts": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.honest": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.withdraw.proofs.property_1.Witness.accepted": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.withdraw.proofs.property_1.Witness.publicInputs_eq": [
+                "propext"
+              ],
+              "crates.withdraw.proofs.property_1.Witness.acceptsPublic": [
+                "propext",
+                "Quot.sound"
+              ]
+            },
+            "witnesses": [
+              {
+                "input": "crates/withdraw/proofs/satisfiability/helper/global/Prover.toml",
+                "input_sha256": "5e0fc43ddaa3736dcc32801f32a5853584f8a454f80863bdb09e2c0ec570c156",
+                "module": "crates.withdraw.proofs.satisfiability.Witness",
+                "source_sha256": "5a28c1302b8dac981966b654f750151df29b07dd4ab2889fa86faf98a481369b",
+                "witness_sha256": "aaa4f23d87499755a8aa21b6f940c52e02f0ada794b3aa4d75836deaea0de551"
+              },
+              {
+                "input": "crates/withdraw/proofs/property_1/helper/global/Prover.toml",
+                "input_sha256": "82969613080212adeb41f15f1c9ed2b34c8b799a0a9c72ad8f2ae96022715cab",
+                "module": "crates.withdraw.proofs.property_1.Witness",
+                "source_sha256": "f3bac7c7c542f13fa7bb370c579647256b39cf6c4972369c99317d0647dd0175",
+                "witness_sha256": "ec37aae85efa4c4ade28733bedd7132dfe752427df9d114b1b883a9107d01aaf",
+                "binary_name": "case_1.bin"
+              }
+            ],
+            "finding": "The strict ideal fails on the recipient bound",
+            "review": "The strict conjunction includes D2. The supplied reference describes a recipient field without a bit constraint.",
+            "priority": 1,
+            "logical_assumptions": [],
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry withdraw --target P-shared.2"
           },
           "Q1.1": {
             "file_id": 5,
@@ -672,11 +1163,11 @@
       "property_counts": {
         "signal": {
           "soundness": {
-            "pending": 8,
+            "pending": 3,
             "partially verified": 0,
             "verified (logical assumptions)": 0,
             "verified": 0,
-            "disproven": 0
+            "disproven": 5
           },
           "completeness": {
             "pending": 8,
@@ -688,11 +1179,11 @@
         },
         "withdraw": {
           "soundness": {
-            "pending": 4,
+            "pending": 2,
             "partially verified": 0,
             "verified (logical assumptions)": 0,
             "verified": 0,
-            "disproven": 0
+            "disproven": 2
           },
           "completeness": {
             "pending": 3,
