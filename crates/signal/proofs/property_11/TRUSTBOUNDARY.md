@@ -6,7 +6,9 @@
 
 For every specification-valid ABI pair, construct a lower-accepted extension. Realize the first cast with zero high part and the original message ID as residue.
 
-$`S(x,w)\Rightarrow\exists t,\ \mathrm{Run}^{\mathrm{lower}}(x,w,t)\land Q_3(x,w,t)`$\n\n$`t_{4429}=0,\ t_{4430}=m`$
+$`S(x,w)\Rightarrow\exists t,\ \mathrm{Run}^{\mathrm{lower}}(x,w,t)\land Q_3(x,w,t)`$
+
+$`t_{4429}=0,\ t_{4430}=m`$
 
 ## Checked declaration
 

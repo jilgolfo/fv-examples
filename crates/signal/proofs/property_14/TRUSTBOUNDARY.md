@@ -6,7 +6,9 @@
 
 For every specification-valid ABI pair, construct a lower-accepted extension. Build the coefficient from the full secret, external nullifier and ID, then realize the specified share.
 
-$`S(x,w)\Rightarrow\exists t,\ \mathrm{Run}^{\mathrm{lower}}(x,w,t)\land Q_6(x,w,t)`$\n\n$`t_{4704}=H_3(s,e,m),\ t_{37}=y`$
+$`S(x,w)\Rightarrow\exists t,\ \mathrm{Run}^{\mathrm{lower}}(x,w,t)\land Q_6(x,w,t)`$
+
+$`t_{4704}=H_3(s,e,m),\ t_{37}=y`$
 
 ## Checked declaration
 

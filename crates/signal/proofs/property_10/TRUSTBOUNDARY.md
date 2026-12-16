@@ -6,7 +6,9 @@
 
 For every specification-valid ABI pair, construct a lower-accepted extension. Realize the identity and rate hashes and the entire ordered path, returning the specified root.
 
-$`S(x,w)\Rightarrow\exists t,\ \mathrm{Run}^{\mathrm{lower}}(x,w,t)\land Q_2(x,w,t)`$\n\n$`t_{38}=r=r_{16}\text{ with the rate leaf and all path hashes.}`$
+$`S(x,w)\Rightarrow\exists t,\ \mathrm{Run}^{\mathrm{lower}}(x,w,t)\land Q_2(x,w,t)`$
+
+$`t_{38}=r=r_{16}\text{ with the rate leaf and all path hashes.}`$
 
 ## Checked declaration
 

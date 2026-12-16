@@ -6,7 +6,9 @@
 
 For every specification-valid ABI pair, construct a lower-accepted extension. Realize the second cast with zero high part and the original limit as residue.
 
-$`S(x,w)\Rightarrow\exists t,\ \mathrm{Run}^{\mathrm{lower}}(x,w,t)\land Q_4(x,w,t)`$\n\n$`t_{4435}=0,\ t_{4436}=L`$
+$`S(x,w)\Rightarrow\exists t,\ \mathrm{Run}^{\mathrm{lower}}(x,w,t)\land Q_4(x,w,t)`$
+
+$`t_{4435}=0,\ t_{4436}=L`$
 
 ## Checked declaration
 

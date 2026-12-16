@@ -6,7 +6,9 @@
 
 For every specification-valid ABI pair, construct a lower-accepted extension. Realize all sixteen equality tests and both reads at each level, with opposite selections.
 
-$`S(x,w)\Rightarrow\exists t,\ \mathrm{Run}^{\mathrm{lower}}(x,w,t)\land Q_1(x,w,t)`$\n\n$`\text{Realize both reads at every binary direction.}`$
+$`S(x,w)\Rightarrow\exists t,\ \mathrm{Run}^{\mathrm{lower}}(x,w,t)\land Q_1(x,w,t)`$
+
+$`\text{Realize both reads at every binary direction.}`$
 
 ## Checked declaration
 

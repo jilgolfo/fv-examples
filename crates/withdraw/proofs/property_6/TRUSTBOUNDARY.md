@@ -6,7 +6,9 @@
 
 For every specification-valid ABI pair, construct a lower-accepted extension. Execute the unary hash on the secret and return the specified commitment for any permitted address.
 
-$`S(x,w)\Rightarrow\exists t,\ \mathrm{Run}^{\mathrm{lower}}(x,w,t)\land Q_2(x,w,t)`$\n\n$`t_0=s,\ t_2=c=H_1(s)`$
+$`S(x,w)\Rightarrow\exists t,\ \mathrm{Run}^{\mathrm{lower}}(x,w,t)\land Q_2(x,w,t)`$
+
+$`t_0=s,\ t_2=c=H_1(s)`$
 
 ## Checked declaration
 

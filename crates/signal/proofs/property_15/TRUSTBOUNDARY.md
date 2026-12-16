@@ -6,7 +6,9 @@
 
 For every specification-valid ABI pair, construct a lower-accepted extension. Reuse the coefficient in the unary hash and realize the specified internal nullifier.
 
-$`S(x,w)\Rightarrow\exists t,\ \mathrm{Run}^{\mathrm{lower}}(x,w,t)\land Q_7(x,w,t)`$\n\n$`t_{4704}=H_3(s,e,m),\ t_{39}=n`$
+$`S(x,w)\Rightarrow\exists t,\ \mathrm{Run}^{\mathrm{lower}}(x,w,t)\land Q_7(x,w,t)`$
+
+$`t_{4704}=H_3(s,e,m),\ t_{39}=n`$
 
 ## Checked declaration
 

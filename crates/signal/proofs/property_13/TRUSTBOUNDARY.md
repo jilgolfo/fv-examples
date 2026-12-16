@@ -6,7 +6,9 @@
 
 For every specification-valid ABI pair, construct a lower-accepted extension. Realize the exact comparison residual with a zero high part.
 
-$`S(x,w)\Rightarrow\exists t,\ \mathrm{Run}^{\mathrm{lower}}(x,w,t)\land Q_5(x,w,t)`$\n\n$`t_{4441}=0,\ [t_{4442}]=B+[m]-[L]`$
+$`S(x,w)\Rightarrow\exists t,\ \mathrm{Run}^{\mathrm{lower}}(x,w,t)\land Q_5(x,w,t)`$
+
+$`t_{4441}=0,\ [t_{4442}]=B+[m]-[L]`$
 
 ## Checked declaration
 
