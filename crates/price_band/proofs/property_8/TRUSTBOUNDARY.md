@@ -4,32 +4,32 @@
 
 ## Claim
 
-Pass rate check for every typed x and w, $`S(x,w)\Rightarrow b\le B`$.
+Pass rate check for all typed public x and private w, $`S(x,w)\Rightarrow b\le B`$. `reference` (r) and `band_bps` (b) and `tick` (h) and `price` (a) and `width` (m) and `rest` (d) and `steps` (s).
 
 ## Checked declaration
 
-No checked theorem yet.
+[`Price.rateCheck`](theorem_8.lean#L10) proves the implication. This is an integer implication. No extra premises apply.
 
 ## Case analysis
 
-| Part of the claim | State | Lean result | Circuit code | Enforced outside the circuit |
-| --- | --- | --- | --- | --- |
-| Pass rate check | proof open | none | [main](../../src/main.nr#L13) | none found |
-
-Pass rate check awaits a proof. Check the implication against the generated entry.
+The [entry](../../transpile_lampe/price_band-0.0.0/Extracted/Main.lean#L10-L18) uses the values in [ABI order](../satisfiability/Witness.lean#L10-L12). The [ideal predicate](../property_1/Model.lean#L7) supplies the operands and guards. The local condition is sufficient for this part of the trace. The final row combines all parts.
 
 ## Circuit trust boundary
+
+No external check is assumed. The verifier must bind the public inputs to the intended instance for deployment. No verifier was supplied for this agent review.
 
 <details>
 <summary>Compiler assumptions</summary>
 
-Kernel dependencies await a checked theorem.
+No compiler-generated axioms were found. [Noir compilation](https://github.com/noir-lang/noir/tree/74d6be658e1ad252f87943292ba09bdd4da80bd4) and [Lampe extraction](https://github.com/PlanetMacro/lampe/tree/f95ffc03fa5d01b148a14c1e3fa0e7897f8db9e4/src) · [unresolved]
+
+Transferring [Price.rateCheck](theorem_8.lean#L10) to the original circuit assumes that elaboration, unsigned checks, ABI visibility and lowering preserve the [generated entry](../../transpile_lampe/price_band-0.0.0/Extracted/Main.lean#L10-L18). The agent review compared the call arguments and operations. No theorem connects the checked definitions to ACIR or a proof backend.
 
 </details>
 
 <details>
 <summary>Lean standard assumptions</summary>
 
-Kernel dependencies await a checked theorem.
+No entries were found.
 
 </details>
