@@ -159,7 +159,183 @@
           ]
         }
       },
-      "field": "BN254 scalar"
+      "field": "BN254 scalar",
+      "properties": {
+        "bid_range": {
+          "P1.1": {
+            "file_id": 1,
+            "direction": "soundness",
+            "claim": "R(x,w)\\Rightarrow f\\lt a",
+            "theorem": "crates/bid_range/proofs/property_1/theorem_1.lean",
+            "trust": "crates/bid_range/proofs/property_1/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "P1.2": {
+            "file_id": 2,
+            "direction": "soundness",
+            "claim": "R(x,w)\\Rightarrow a\\lt c",
+            "theorem": "crates/bid_range/proofs/property_2/theorem_2.lean",
+            "trust": "crates/bid_range/proofs/property_2/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "P-shared.1": {
+            "file_id": 3,
+            "direction": "soundness",
+            "claim": "R(x,w)\\Rightarrow S(x,w)",
+            "theorem": "crates/bid_range/proofs/property_3/theorem_3.lean",
+            "trust": "crates/bid_range/proofs/property_3/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q1.1": {
+            "file_id": 4,
+            "direction": "completeness",
+            "claim": "S(x,w)\\Rightarrow f\\le a\\land a\\lt c",
+            "theorem": "crates/bid_range/proofs/property_4/theorem_4.lean",
+            "trust": "crates/bid_range/proofs/property_4/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q-shared.1": {
+            "file_id": 5,
+            "direction": "completeness",
+            "claim": "S(x,w)\\Rightarrow R(x,w)",
+            "theorem": "crates/bid_range/proofs/property_5/theorem_5.lean",
+            "trust": "crates/bid_range/proofs/property_5/TRUSTBOUNDARY.md",
+            "status": "pending"
+          }
+        },
+        "price_band": {
+          "P1.1": {
+            "file_id": 1,
+            "direction": "soundness",
+            "claim": "R(x,w)\\Rightarrow b\\le B",
+            "theorem": "crates/price_band/proofs/property_1/theorem_1.lean",
+            "trust": "crates/price_band/proofs/property_1/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "P2.1": {
+            "file_id": 2,
+            "direction": "soundness",
+            "claim": "R(x,w)\\Rightarrow d\\lt B\\land rb=mB+d",
+            "theorem": "crates/price_band/proofs/property_2/theorem_2.lean",
+            "trust": "crates/price_band/proofs/property_2/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "P2.2": {
+            "file_id": 3,
+            "direction": "soundness",
+            "claim": "R(x,w)\\Rightarrow r\\lt a+m",
+            "theorem": "crates/price_band/proofs/property_3/theorem_3.lean",
+            "trust": "crates/price_band/proofs/property_3/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "P2.3": {
+            "file_id": 4,
+            "direction": "soundness",
+            "claim": "R(x,w)\\Rightarrow a\\lt r+m",
+            "theorem": "crates/price_band/proofs/property_4/theorem_4.lean",
+            "trust": "crates/price_band/proofs/property_4/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "P3.1": {
+            "file_id": 5,
+            "direction": "soundness",
+            "claim": "R(x,w)\\Rightarrow 0\\lt h",
+            "theorem": "crates/price_band/proofs/property_5/theorem_5.lean",
+            "trust": "crates/price_band/proofs/property_5/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "P3.2": {
+            "file_id": 6,
+            "direction": "soundness",
+            "claim": "R(x,w)\\Rightarrow a=sh",
+            "theorem": "crates/price_band/proofs/property_6/theorem_6.lean",
+            "trust": "crates/price_band/proofs/property_6/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "P-shared.1": {
+            "file_id": 7,
+            "direction": "soundness",
+            "claim": "R(x,w)\\Rightarrow S(x,w)",
+            "theorem": "crates/price_band/proofs/property_7/theorem_7.lean",
+            "trust": "crates/price_band/proofs/property_7/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q1.1": {
+            "file_id": 8,
+            "direction": "completeness",
+            "claim": "S(x,w)\\Rightarrow b\\le B",
+            "theorem": "crates/price_band/proofs/property_8/theorem_8.lean",
+            "trust": "crates/price_band/proofs/property_8/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q2.1": {
+            "file_id": 9,
+            "direction": "completeness",
+            "claim": "S(x,w)\\Rightarrow d\\lt B\\land rb=mB+d",
+            "theorem": "crates/price_band/proofs/property_9/theorem_9.lean",
+            "trust": "crates/price_band/proofs/property_9/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q2.2": {
+            "file_id": 10,
+            "direction": "completeness",
+            "claim": "S(x,w)\\Rightarrow m\\le r\\land r\\le a+m\\land a\\lt r+m",
+            "theorem": "crates/price_band/proofs/property_10/theorem_10.lean",
+            "trust": "crates/price_band/proofs/property_10/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q3.1": {
+            "file_id": 11,
+            "direction": "completeness",
+            "claim": "S(x,w)\\Rightarrow a=sh",
+            "theorem": "crates/price_band/proofs/property_11/theorem_11.lean",
+            "trust": "crates/price_band/proofs/property_11/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q-shared.1": {
+            "file_id": 12,
+            "direction": "completeness",
+            "claim": "S(x,w)\\Rightarrow R(x,w)",
+            "theorem": "crates/price_band/proofs/property_12/theorem_12.lean",
+            "trust": "crates/price_band/proofs/property_12/TRUSTBOUNDARY.md",
+            "status": "pending"
+          }
+        }
+      },
+      "property_counts": {
+        "bid_range": {
+          "soundness": {
+            "pending": 3,
+            "partially verified": 0,
+            "verified (logical assumptions)": 0,
+            "verified": 0,
+            "disproven": 0
+          },
+          "completeness": {
+            "pending": 2,
+            "partially verified": 0,
+            "verified (logical assumptions)": 0,
+            "verified": 0,
+            "disproven": 0
+          }
+        },
+        "price_band": {
+          "soundness": {
+            "pending": 7,
+            "partially verified": 0,
+            "verified (logical assumptions)": 0,
+            "verified": 0,
+            "disproven": 0
+          },
+          "completeness": {
+            "pending": 5,
+            "partially verified": 0,
+            "verified (logical assumptions)": 0,
+            "verified": 0,
+            "disproven": 0
+          }
+        }
+      }
     }
   }
 }
