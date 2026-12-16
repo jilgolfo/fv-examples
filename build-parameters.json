@@ -966,6 +966,11 @@
                 "step": 2,
                 "status": "disproven",
                 "reason": "The recipient 2\u00b9\u2076\u2070 + 1234 gives the same secret and commitment as the honest instance with recipient 1234. Only the canonical encoding fails."
+              },
+              {
+                "step": 3,
+                "status": "disproven",
+                "reason": "The exact public field is preserved. No additional address bound follows, since every replacement field works."
               }
             ],
             "module": "crates.withdraw.proofs.property_1.theorem_1",
@@ -1002,6 +1007,9 @@
               "crates.withdraw.proofs.property_1.Witness.acceptsPublic": [
                 "propext",
                 "Quot.sound"
+              ],
+              "RLN.Withdraw.recipient_public": [
+                "propext"
               ]
             },
             "witnesses": [
@@ -1025,7 +1033,9 @@
             "review": "D2 adds a canonical address bound to the reference field. Check the recipient conversion in the application.",
             "priority": 0,
             "logical_assumptions": [],
-            "replay": "python3 shared_proof_support/helper/global/replay.py --entry withdraw --target P1.1"
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry withdraw --target P1.1",
+            "qualification": "<br>The full field is public. Every replacement field admits a new assignment.",
+            "supplement": "RLN.Withdraw.recipient_public"
           },
           "P2.1": {
             "file_id": 2,
@@ -1033,7 +1043,52 @@
             "claim": "For every upper-accepted ABI pair, the returned identity commitment is the unary Poseidon hash of the supplied secret, independent of the address.",
             "theorem": "crates/withdraw/proofs/property_2/theorem_2.lean",
             "trust": "crates/withdraw/proofs/property_2/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified",
+            "history": [
+              {
+                "step": 0,
+                "status": "pending",
+                "reason": "Initial assignment-level claim"
+              },
+              {
+                "step": 3,
+                "status": "verified",
+                "reason": "The full certified program is the checked unary block on the secret at wire zero."
+              }
+            ],
+            "module": "crates.withdraw.proofs.property_2.theorem_2",
+            "declaration": "RLN.Withdraw.commitment",
+            "line": 12,
+            "kernel": {
+              "RLN.Withdraw.commitment": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.accepted_iff": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.commit_ops": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.commit_output": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Poseidon.commitBlock_ok": [
+                "propext"
+              ],
+              "RLN.Poseidon.unary_ordered": [
+                "propext"
+              ]
+            },
+            "logical_assumptions": [],
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry withdraw --target P2.1"
           },
           "P-shared.1": {
             "file_id": 3,
@@ -1041,7 +1096,56 @@
             "claim": "For every upper-accepted pair, any replacement field address admits a lower-accepted assignment with the same secret and commitment. This is a new public instance.",
             "theorem": "crates/withdraw/proofs/property_3/theorem_3.lean",
             "trust": "crates/withdraw/proofs/property_3/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified",
+            "history": [
+              {
+                "step": 0,
+                "status": "pending",
+                "reason": "Initial assignment-level claim"
+              },
+              {
+                "step": 3,
+                "status": "verified",
+                "reason": "Construct a fresh joint extension using the same secret and commitment for every replacement field."
+              }
+            ],
+            "module": "crates.withdraw.proofs.property_3.theorem_3",
+            "declaration": "RLN.Withdraw.replace_address",
+            "line": 13,
+            "kernel": {
+              "RLN.Withdraw.replace_address": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.commit_located": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.construct": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.execute": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.field_complete": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.realize": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "logical_assumptions": [],
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry withdraw --target P-shared.1"
           },
           "P-shared.2": {
             "file_id": 4,
@@ -1179,10 +1283,10 @@
         },
         "withdraw": {
           "soundness": {
-            "pending": 2,
+            "pending": 0,
             "partially verified": 0,
             "verified (logical assumptions)": 0,
-            "verified": 0,
+            "verified": 2,
             "disproven": 2
           },
           "completeness": {
