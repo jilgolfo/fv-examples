@@ -56,7 +56,8 @@ The initial review used the following source revisions.
 
 The verification used the following revisions.
 
-- Tested formalization — `7f619492334e6e34a252e8989d3be58bef5d6b4b` ([verification record](build-parameters.json))
+- Clean replay — `7f619492334e6e34a252e8989d3be58bef5d6b4b` ([verification record](build-parameters.json))
+- Final inputs after the Q2.1 header check — `da9aca0fb7a6257f90497740f3d2ef2c870f4b4c` ([guarded claim](crates/secret_commitment/proofs/property_5/TRUSTBOUNDARY.md#case-analysis))
 
 The review used the following repository clone.
 
