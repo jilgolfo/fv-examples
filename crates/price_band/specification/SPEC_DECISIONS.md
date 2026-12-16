@@ -37,7 +37,7 @@ An agent wrote this record. No person confirmed a decision unless its row says s
 | <a name="d1"></a>D1 | How does “within” treat endpoint equality and fractions? [Owner](../../../docs/specification.md#L33) | (a) Strict whole units, (b) inclusive whole units or exact inclusive, (c) exact strict, (d) whole units including only the lower edge as implemented, (e) whole units including only the upper edge | (a) Use the open interval after rounding the radius down. This is the smallest of these sets and keeps the band symmetric in executable price units. | Claiming a boundary price, including one at the last whole unit of a fractional radius. | Both edges lose coverage. A radius below one unit admits no price. | decided by the agent, human review pending |
 | <a name="d2"></a>D2 | Which helper assignments represent a price? [Owner](../../../docs/specification.md#L28) | (a) Canonical quotient, remainder and tick count as implemented for positive ticks, (b) arbitrary helpers for a valid price | (a) Require the unique Euclidean decomposition and exact tick count. The helpers are private inputs. Only the canonical representation rules out unrelated assignments. | Substituting unrelated helper values for an otherwise valid price. | Only the canonical encoding requires acceptance. | decided by the agent, human review pending |
 
-The [honest sample](../proofs/property_1/Model.lean#L23) meets all ideal clauses by Lean evaluation. No correction was needed.
+The [honest sample](../proofs/property_1/Model.lean#L25) meets all ideal clauses by Lean evaluation. No correction was needed.
 
 **Readings compared**
 
