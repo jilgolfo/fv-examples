@@ -156,7 +156,8 @@
             },
             "certificate_check": "passed",
             "abi_check": "passed",
-            "first_json_sha256": "daa659a24549d0100c9ef20ec34e8ef0b99a95478746ed4cb857ae917e7be28b"
+            "first_json_sha256": "daa659a24549d0100c9ef20ec34e8ef0b99a95478746ed4cb857ae917e7be28b",
+            "trust": "crates/signal/transpile_acir_lean/TRUSTBOUNDARY.md"
           },
           "satisfiability": {
             "status": "verified",
@@ -254,7 +255,8 @@
               ]
             },
             "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target satisfiability"
-          }
+          },
+          "trust_index": "crates/signal/TRUSTBOUNDARY_INDEX.md"
         },
         "withdraw": {
           "package": "crates/withdraw",
@@ -350,7 +352,8 @@
             },
             "certificate_check": "passed",
             "abi_check": "passed",
-            "first_json_sha256": "a3107a99b156668ae9dbe9a9f392625f46f8e970bea879d44f5230c19a55ac2c"
+            "first_json_sha256": "a3107a99b156668ae9dbe9a9f392625f46f8e970bea879d44f5230c19a55ac2c",
+            "trust": "crates/withdraw/transpile_acir_lean/TRUSTBOUNDARY.md"
           },
           "satisfiability": {
             "status": "verified",
@@ -405,7 +408,8 @@
               ]
             },
             "replay": "python3 shared_proof_support/helper/global/replay.py --entry withdraw --target satisfiability"
-          }
+          },
+          "trust_index": "crates/withdraw/TRUSTBOUNDARY_INDEX.md"
         }
       },
       "toolchain": {
@@ -469,7 +473,14 @@
       "validation": {
         "trusted_files_checked": 55,
         "trusted_oleans_rebuilt_and_matched": 45,
-        "sandbox_observed": "bwrap unavailable, auto fallback in the workspace sandbox"
+        "sandbox_observed": "bwrap unavailable, auto fallback in the workspace sandbox",
+        "incremental_property_replay": {
+          "target": "all",
+          "declarations": 176,
+          "rebuilt_modules": 0,
+          "reused_modules": 98,
+          "result": "passed"
+        }
       },
       "properties": {
         "signal": {
@@ -2583,6 +2594,34 @@
         },
         "direct": "shared_proof_support/poseidon/Direct.lean",
         "agreement": "shared_proof_support/poseidon/Agreement.lean"
+      },
+      "trust_review": {
+        "scope": "Compiled compatibility builds and their exact assignment-level relations",
+        "reports": 27,
+        "kernel_dependencies_checked": 176,
+        "accepted_standard_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "additional_logical_assumptions": [],
+        "foundational_assumptions": [
+          "A-KERNEL"
+        ],
+        "external_correspondence": [
+          "A-BYTES",
+          "A-ENCODING",
+          "A-ABI",
+          "A-BACKEND",
+          "Noir compilation and patch equivalence",
+          "deployment identity"
+        ],
+        "field": "The required inverse property for nonzero BN254 scalars follows from RLN.Signal.Pratt.field_units and RLN.Signal.inverse_exists",
+        "external_checks": "See section 12 of each specification and the applicable trust report. No application, payout code or deployed verifier was in scope.",
+        "human_decisions_pending": {
+          "signal": 4,
+          "withdraw": 3
+        }
       }
     }
   }
