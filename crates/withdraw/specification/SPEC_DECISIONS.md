@@ -35,6 +35,8 @@ An agent wrote this record. No person confirmed a decision unless its row says s
 
 **Scope of the case.** The [witness](../proofs/property_1/Counterexample.lean#L21-L30) changes only the public address. Its commitment still satisfies P2. The discrepancy concerns the strict D2 decision. The [withdrawal description](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/60f94e5e068073fac8c7e9b803680f34f737012a/src/formal_spec.md#L99-L110) supplies no explicit 160-bit circuit bound. The two addresses define two distinct public instances.
 
+**Completeness.** The [joint construction](../proofs/property_7/theorem_7.lean#L12-L18) succeeds on every ideal pair. The [wider construction](../proofs/property_7/Extension.lean#L39-L47) also works for every recipient field. No completeness exclusions remain.
+
 ## 4. Corrections of this specification
 
 None.

@@ -1342,7 +1342,51 @@
             "claim": "Every specification-valid pair has one compatible lower-side execution meeting every local obligation and returning the specified outputs.",
             "theorem": "crates/withdraw/proofs/property_7/theorem_7.lean",
             "trust": "crates/withdraw/proofs/property_7/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified",
+            "history": [
+              {
+                "step": 0,
+                "status": "pending",
+                "reason": "Initial assignment-level claim"
+              },
+              {
+                "step": 5,
+                "status": "verified",
+                "reason": "All valid pairs admit the same joint lower extension, even without the D2 restriction."
+              }
+            ],
+            "module": "crates.withdraw.proofs.property_7.theorem_7",
+            "declaration": "RLN.Withdraw.withdrawal_complete",
+            "line": 16,
+            "kernel": {
+              "RLN.Withdraw.withdrawal_complete": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.withdrawal_joint": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.construct": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.execute": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.field_complete": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "logical_assumptions": [],
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry withdraw --target Q-shared.1"
           }
         }
       },
@@ -1385,10 +1429,10 @@
             "disproven": 2
           },
           "completeness": {
-            "pending": 1,
+            "pending": 0,
             "partially verified": 0,
             "verified (logical assumptions)": 0,
-            "verified": 2,
+            "verified": 3,
             "disproven": 0
           }
         }
