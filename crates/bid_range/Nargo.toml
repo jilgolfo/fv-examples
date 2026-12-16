@@ -1,0 +1,6 @@
+[package]
+name = "bid_range"
+type = "bin"
+authors = [""]
+
+[dependencies]

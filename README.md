@@ -1,13 +1,18 @@
 # Order band
 
-One Noir circuit of an exchange. A sealed limit order shows that its hidden price is admissible: inside the price band around the reference price, and on the tick grid.
+Two Noir circuits of an exchange with sealed bids and sealed orders.
 
-The requirements are in [docs/specification.md](docs/specification.md). The circuit is `crates/price_band`.
+| Circuit | Purpose |
+| --- | --- |
+| `bid_range` | A sealed bid lies between the floor price and the cap of the auction |
+| `price_band` | A sealed limit order has a price inside the price band and on the tick grid |
+
+The requirements are in [docs/specification.md](docs/specification.md). Each crate under `crates/` is one circuit.
 
 ## Build
 
 ```sh
-nargo execute --package price_band
+nargo execute --workspace
 ```
 
-`crates/price_band/Prover.toml` has sample inputs.
+Each crate has a `Prover.toml` with sample inputs.
