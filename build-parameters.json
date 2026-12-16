@@ -1183,11 +1183,16 @@
                 "step": 2,
                 "status": "disproven",
                 "reason": "The single nonbinary direction suffices to falsify the conjunction. The ID and limit cases give independent evidence about counter enforcement."
+              },
+              {
+                "step": 8,
+                "status": "disproven",
+                "reason": "Acceptance implies the residue comparison, normalized path, and all exact hash and share outputs on the same pair. The ideal then holds precisely with the original direction and two width restrictions."
               }
             ],
             "module": "crates.signal.proofs.property_8.theorem_8",
             "declaration": "RLN.Signal.signalIdeal_refuted",
-            "line": 12,
+            "line": 17,
             "kernel": {
               "RLN.Signal.signalIdeal_refuted": [
                 "propext",
@@ -1219,6 +1224,61 @@
               "crates.signal.proofs.property_1.Witness.acceptsPublic": [
                 "propext",
                 "Quot.sound"
+              ],
+              "RLN.Signal.signal_sound": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.ideal_iff_on_accepted": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.root_sound": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.share_sound": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.nullifier_sound": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.binary_path": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.residue_order": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.id_residue": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.limit_residue": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.accepted_iff": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.opcode_binding": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
               ]
             },
             "witnesses": [
@@ -1242,7 +1302,9 @@
             "review": "The conjunction fails even when only the direction encoding is wrong. Review P3 and P5 first for the counter consequence.",
             "priority": 3,
             "logical_assumptions": [],
-            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target P-shared.1"
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target P-shared.1",
+            "qualification": "<br>The normalized path, residue bounds and all three output equations hold together.",
+            "supplement": "RLN.Signal.signal_sound"
           },
           "Q1.1": {
             "file_id": 9,
