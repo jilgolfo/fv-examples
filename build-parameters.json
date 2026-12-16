@@ -482,6 +482,11 @@
             "Price.lowerBound": "crates/price_band/proofs/property_3/theorem_3.lean#L22",
             "Price.upperStrict": "crates/price_band/proofs/property_4/theorem_4.lean#L10",
             "Price.halfOpen": "crates/price_band/proofs/property_3/Readings.lean#L25"
+          },
+          "D2": {
+            "Price.encoding": "crates/price_band/proofs/property_2/Readings.lean#L14",
+            "Price.completeness": "crates/price_band/proofs/property_12/theorem_12.lean#L14",
+            "Price.unrelatedRejected": "crates/price_band/proofs/property_2/Readings.lean#L7"
           }
         }
       }

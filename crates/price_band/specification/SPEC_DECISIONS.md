@@ -50,6 +50,8 @@ These results concern the clauses affected by each decision. Values appear in AB
 | D1 (c) | Open exact | Fails at (10000,100,5,9900,100,0,1980) | Fails at (10001,100,1,10101,100,100,10101) | [`exactLower`](../proofs/property_3/Readings.lean#L40) · [`fractionalRejected`](../proofs/property_3/Readings.lean#L44) |
 | D1 (d) | Lower only, as implemented | Holds | Holds | [`lowerBound`](../proofs/property_3/theorem_3.lean#L22) · [`upperStrict`](../proofs/property_4/theorem_4.lean#L10) · [`halfOpen`](../proofs/property_3/Readings.lean#L25) |
 | D1 (e) | Upper only | Fails at (10000,100,5,9900,100,0,1980) | Fails at (10000,100,5,10100,100,0,2020) | [`edgeCase`](../proofs/property_3/theorem_3.lean#L6) · [`upperRejected`](../proofs/property_3/Readings.lean#L31) |
+| D2 (a) | Canonical, adopted and implemented for positive ticks | Holds | Holds | [`encoding`](../proofs/property_2/Readings.lean#L14) · [`completeness`](../proofs/property_12/theorem_12.lean#L14) |
+| D2 (b) | Arbitrary helper values for an admissible price | Holds for the helper clause, which imposes no restrictions | Fails at (10000,100,5,10050,99,0,2010) | [`unrelatedRejected`](../proofs/property_2/Readings.lean#L7) · [`encoding`](../proofs/property_2/Readings.lean#L14) |
 
 ## 3. Left out of the ideal specification
 
