@@ -14,15 +14,110 @@
           "package": "crates/bid_range",
           "entry": "src/main.nr::main",
           "dependencies": {},
-          "parameters": {}
+          "parameters": {
+            "generics": [],
+            "features": [],
+            "test_mode": false,
+            "package_version": "0.0.0"
+          },
+          "patches": [],
+          "extraction": "crates/bid_range/transpile_lampe/bid_range-0.0.0/Extracted/Main.lean",
+          "translation_replay": "bash helper/global/replay.sh bid_range",
+          "translation": "compiled from unpatched sources, Lake build passed",
+          "proofs": "pending",
+          "sha256": {
+            "Nargo.toml": "677ec2a537c3e5ef0c94ec0329c65c5e10749106566f5d0728108b5de18affe2",
+            "crates/bid_range/Nargo.toml": "ff564dd78b136e1e227d7b3dcb2c5c5d3dd1c0c4d5d3b9a744a0a977bc6c471d",
+            "crates/bid_range/Prover.toml": "79dcfc576c9f2c2e2d3d144e8902dcc8118629ef87f940589a7a61db9c6afd50",
+            "crates/bid_range/src/main.nr": "9cc5056af490c94ac97d4db59b241511fafb6cf18852645c7129db9267a5b051",
+            "crates/bid_range/transpile_lampe/bid_range-0.0.0.lean": "58a557b9d0d69dd1d2eb253c65220fb873e35cd5d42ec22709ee81a46db4b57c",
+            "crates/bid_range/transpile_lampe/lake-manifest.json": "37bd8ad70db51f3fcf62ccfa5db83b62d7f1373d2757151ff70d819ff209db04",
+            "crates/bid_range/transpile_lampe/lakefile.toml": "be19eaa91e196fba2c93cf7f1442dfb1bbfeb41960db14a690a8ea5031ebb81d",
+            "crates/bid_range/transpile_lampe/bid_range-0.0.0/Extracted/GeneratedTypes.lean": "b740b8b49ced8ddd8b1832c68d7e1540a2af7ca497fa414adc8bafb383f2ddbe",
+            "crates/bid_range/transpile_lampe/bid_range-0.0.0/Extracted/Main.lean": "fe3c8e3d38a0b09108b0e31ca8fcc1ab3b95b2ff2e359d2fe1523194c42392e6",
+            "crates/bid_range/transpile_lampe/bid_range-0.0.0/Extracted.lean": "f078a80a75590cbe81e8be51145467d1a5526e52b85312d16666e2ded02884a8"
+          }
         },
         "price_band": {
           "package": "crates/price_band",
           "entry": "src/main.nr::main",
           "dependencies": {},
-          "parameters": {}
+          "parameters": {
+            "generics": [],
+            "features": [],
+            "test_mode": false,
+            "package_version": "0.0.0"
+          },
+          "patches": [],
+          "extraction": "crates/price_band/transpile_lampe/price_band-0.0.0/Extracted/Main.lean",
+          "translation_replay": "bash helper/global/replay.sh price_band",
+          "translation": "compiled from unpatched sources, Lake build passed",
+          "proofs": "pending",
+          "sha256": {
+            "Nargo.toml": "677ec2a537c3e5ef0c94ec0329c65c5e10749106566f5d0728108b5de18affe2",
+            "crates/price_band/Nargo.toml": "47d1d90d2605d0db760d37745729ff9fc7fe770c99eebca23862b402fa018082",
+            "crates/price_band/Prover.toml": "c303b813609b87d08b3880eba81d94ea6fe56f5ea1379f77c2433afcedca1dff",
+            "crates/price_band/src/main.nr": "e8a6d25ab4501be00c268069a1777bc04a4a1f79275856874bff1dd3932362bd",
+            "crates/price_band/transpile_lampe/lake-manifest.json": "877aedcf0383f27cf0d83dea5e882580a34e11ad5b6272c21d70768f88f6cdc4",
+            "crates/price_band/transpile_lampe/lakefile.toml": "a81e4f4ea93f22c6ff384da4bcae3f2c9e65fe793dffe30787ec93091c2c67f1",
+            "crates/price_band/transpile_lampe/price_band-0.0.0.lean": "ba0293800f254fd0f62b85a981edfb273bf0c5dc7ad99749b73460cd07a90e10",
+            "crates/price_band/transpile_lampe/price_band-0.0.0/Extracted/GeneratedTypes.lean": "b740b8b49ced8ddd8b1832c68d7e1540a2af7ca497fa414adc8bafb383f2ddbe",
+            "crates/price_band/transpile_lampe/price_band-0.0.0/Extracted/Main.lean": "fb5bd910d0324bb44ba840737e9dbd818bf6765f91a584e00dd1c718aa500d2b",
+            "crates/price_band/transpile_lampe/price_band-0.0.0/Extracted.lean": "f594b861fefe3e7399bdff78782e60f4105892e170961996b999bce27d40cf8e"
+          }
         }
-      }
+      },
+      "toolchain": {
+        "lampe": "https://github.com/PlanetMacro/lampe.git",
+        "revision": "f95ffc03fa5d01b148a14c1e3fa0e7897f8db9e4",
+        "rust": "1.90.0",
+        "lean": "leanprover/lean4:v4.29.1",
+        "lake": "5.0.0-src+f72c35b",
+        "noir": "https://github.com/noir-lang/noir",
+        "frontend": "74d6be658e1ad252f87943292ba09bdd4da80bd4",
+        "cargo_lock_sha256": "bae20fbd8984cbad3b9e1a0b4b1d51361457302f85225b081cc428efed1ccafb",
+        "runtime": "Lampe",
+        "stdlib": "stdlib/lampe at same revision",
+        "lake_dependencies": {
+          "mathlib": [
+            "https://github.com/leanprover-community/mathlib4",
+            "5e932f97dd25535344f80f9dd8da3aab83df0fe6"
+          ],
+          "batteries": [
+            "https://github.com/leanprover-community/batteries",
+            "756e3321fd3b02a85ffda19fef789916223e578c"
+          ],
+          "plausible": [
+            "https://github.com/leanprover-community/plausible",
+            "83e90935a17ca19ebe4b7893c7f7066e266f50d3"
+          ],
+          "LeanSearchClient": [
+            "https://github.com/leanprover-community/LeanSearchClient",
+            "c5d5b8fe6e5158def25cd28eb94e4141ad97c843"
+          ],
+          "importGraph": [
+            "https://github.com/leanprover-community/import-graph",
+            "48d5698bc464786347c1b0d859b18f938420f060"
+          ],
+          "proofwidgets": [
+            "https://github.com/leanprover-community/ProofWidgets4",
+            "4dd0959c44d1af0462bd604d0f87c5781307d709"
+          ],
+          "aesop": [
+            "https://github.com/leanprover-community/aesop",
+            "7152850e7b216a0d409701617721b6e469d34bf6"
+          ],
+          "Qq": [
+            "https://github.com/leanprover-community/quote4",
+            "707efb56d0696634e9e965523a1bbe9ac6ce141d"
+          ],
+          "Cli": [
+            "https://github.com/leanprover/lean4-cli",
+            "7802da01beb530bf051ab657443f9cd9bc3e1a29"
+          ]
+        }
+      },
+      "field": "BN254 scalar"
     }
   }
 }
