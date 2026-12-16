@@ -1,0 +1,6 @@
+[package]
+name = "allow_list"
+type = "bin"
+authors = [""]
+
+[dependencies]

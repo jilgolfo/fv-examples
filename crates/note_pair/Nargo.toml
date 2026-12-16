@@ -1,0 +1,6 @@
+[package]
+name = "note_pair"
+type = "bin"
+authors = [""]
+
+[dependencies]

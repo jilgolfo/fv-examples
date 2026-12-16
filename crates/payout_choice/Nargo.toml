@@ -1,0 +1,6 @@
+[package]
+name = "payout_choice"
+type = "bin"
+authors = [""]
+
+[dependencies]

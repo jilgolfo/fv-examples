@@ -1,0 +1,36 @@
+# Trust boundary for payout_choice extraction
+
+[Proposition index](../specification/PROPOSITIONS.md#proposition-index) · [Circuit specification](../specification/SPECIFICATION.md#10-circuit-statement)
+
+## Claim
+
+Interpolate in the field with the supplied field selector and check chosen. This inventory checks the interface and generated definitions.
+
+## Case analysis
+
+The [replay](../../../helper/global/replay.py) regenerated the unpatched package and compiled the same Lean definitions. Argument order, types and return agree. No equivalence theorem was supplied.
+
+### Checked evidence
+
+Compare [payout_choice main](../src/main.nr#L2-L4) with [main](payout_choice-0.0.0/Extracted/Main.lean#L10) and its [environment](payout_choice-0.0.0/Extracted.lean#L9).
+
+## Circuit trust boundary
+
+The verifier must bind public ABI values in the source order. No verifier was supplied.
+
+<details>
+<summary>Compiler assumptions</summary>
+
+- [unresolved] [Lampe extraction](https://github.com/PlanetMacro/lampe/blob/f95ffc03fa5d01b148a14c1e3fa0e7897f8db9e4/src/lean/generator.rs#L1087) and the Noir backend must preserve the [entry](../src/main.nr#L2). Compilation alone leaves this transfer open.
+- [unresolved] The [environment](payout_choice-0.0.0/Extracted.lean#L9) imports the [native checks](../../shared_proof_support/NATIVE.md#environment).
+
+</details>
+
+<details>
+<summary>Lean standard assumptions</summary>
+
+[resolved] The agent review accepts Lean's propositional extensionality, quotient soundness and classical choice in the imported types and builtin semantics. [Environment](payout_choice-0.0.0/Extracted.lean#L9) uses all three. The declaration inventories from `Lean.collectAxioms` follow.
+
+«payout_choice-0.0.0::main» uses Classical.choice, Quot.sound, propext.
+
+</details>
