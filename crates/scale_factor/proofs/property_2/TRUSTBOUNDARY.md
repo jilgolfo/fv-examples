@@ -16,7 +16,7 @@ The return lacks a nonzero check. A square root of minus one gives scale zero. C
 
 | Part of the claim | State | Lean result | Circuit code | Enforced outside the circuit |
 | --- | --- | --- | --- | --- |
-| The return lacks a nonzero check. A square root of minus one gives scale zero. | not in the circuit | [claim2](theorem_2.lean#L11) refutes this part | [scale_factor main](../../src/main.nr#L2-L4) | none found |
+| Exclude zero as a return value | not in the circuit | [claim2](theorem_2.lean#L11) refutes this part | [scale_factor main](../../src/main.nr#L2-L4) | none found |
 
 The exact [execution equivalence](../satisfiability/Execution.lean#L12) connects the entry guards and the assigned return to the generated call. The proof uses the single-entry scope at local revision `035ae05`.
 

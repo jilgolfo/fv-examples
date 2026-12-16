@@ -1,5 +1,7 @@
 # Trust boundary for mid_price extraction
 
+[Proposition index](../specification/PROPOSITIONS.md#proposition-index) · [Circuit specification](../specification/SPECIFICATION.md#10-circuit-statement)
+
 ## Claim
 
 Compare a checked u64 sum with twice mid plus the Boolean parity bit, also in u64. This inventory checks the interface and generated definitions.

@@ -1,5 +1,7 @@
 # Trust boundary for allow_list extraction
 
+[Proposition index](../specification/PROPOSITIONS.md#proposition-index) · [Circuit specification](../specification/SPECIFICATION.md#10-circuit-statement)
+
 ## Claim
 
 Use a fresh u32 position, check array bounds and compare the selected field with item. This inventory checks the interface and generated definitions.

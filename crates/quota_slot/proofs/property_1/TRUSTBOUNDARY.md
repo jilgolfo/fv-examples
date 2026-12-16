@@ -16,7 +16,7 @@ The upper bound includes the limit. Slot 3 succeeds for limit 3. Compare the [re
 
 | Part of the claim | State | Lean result | Circuit code | Enforced outside the circuit |
 | --- | --- | --- | --- | --- |
-| The upper bound includes the limit. Slot 3 succeeds for limit 3. | not in the circuit | [claim1](theorem_1.lean#L11) refutes this part | [quota_slot main](../../src/main.nr#L2-L5) | none found |
+| Exclude the upper endpoint | not in the circuit | [claim1](theorem_1.lean#L11) refutes this part | [quota_slot main](../../src/main.nr#L2-L5) | none found |
 
 The exact [execution equivalence](../satisfiability/Execution.lean#L12) connects the entry guards and the assigned return to the generated call. The proof uses the single-entry scope at local revision `035ae05`.
 

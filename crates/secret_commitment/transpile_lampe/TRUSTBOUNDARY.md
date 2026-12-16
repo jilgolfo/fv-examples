@@ -1,5 +1,7 @@
 # Trust boundary for secret_commitment extraction
 
+[Proposition index](../specification/PROPOSITIONS.md#proposition-index) · [Circuit specification](../specification/SPECIFICATION.md#10-circuit-statement)
+
 ## Claim
 
 Call the standard BLAKE3 wrapper at length 32 and return its 32 bytes. This inventory checks the interface and generated definitions.

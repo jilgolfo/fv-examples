@@ -1,12 +1,14 @@
 # Trust boundary for scale_factor satisfiability
 
+[Proposition index](../../specification/PROPOSITIONS.md#proposition-index) · [Circuit specification](../../specification/SPECIFICATION.md#10-circuit-statement)
+
 ## Claim
 
 Some public and private values permit a successful BN254 execution of [scale_factor main](../../src/main.nr#L2-L4). Return the field square plus one.
 
 ## Checked declaration
 
-[satisfiable](theorem.lean#L11) has no premises. [run](Execution.lean#L12) characterizes success from the empty state using the actual declaration. The arguments come from [Prover.toml](../../Prover.toml).
+[satisfiable](theorem.lean#L12) has no premises. [run](Execution.lean#L12) characterizes success from the empty state using the actual declaration. The arguments come from [Prover.toml](../../Prover.toml).
 
 ## Case analysis
 
@@ -20,7 +22,7 @@ An external verifier must bind the public ABI. No verifier source was supplied. 
 <summary>Compiler assumptions</summary>
 
 - [unresolved] The [extraction report](../../transpile_lampe/TRUSTBOUNDARY.md) identifies the translation and backend correspondence needed for Noir.
-- [unresolved] [run](Execution.lean#L12) and [satisfiable](theorem.lean#L11) use the generated environment via [R](../satisfiability/Execution.lean#L9) and the [BN254 specialization](../../../shared_proof_support/satisfiability/Core.lean#L5). The kernel inventory includes every [environment](../../../shared_proof_support/NATIVE.md#environment) and [BN254](../../../shared_proof_support/NATIVE.md#bn254) native decision listed there. These rely on Lean's compiler and runtime.
+- [unresolved] [run](Execution.lean#L12) and [satisfiable](theorem.lean#L12) use the generated environment via [R](../satisfiability/Execution.lean#L9) and the [BN254 specialization](../../../shared_proof_support/satisfiability/Core.lean#L5). The kernel inventory includes every [environment](../../../shared_proof_support/NATIVE.md#environment) and [BN254](../../../shared_proof_support/NATIVE.md#bn254) native decision listed there. These rely on Lean's compiler and runtime.
 
 </details>
 

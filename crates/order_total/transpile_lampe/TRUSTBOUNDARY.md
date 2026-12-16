@@ -1,5 +1,7 @@
 # Trust boundary for order_total extraction
 
+[Proposition index](../specification/PROPOSITIONS.md#proposition-index) · [Circuit specification](../specification/SPECIFICATION.md#10-circuit-statement)
+
 ## Claim
 
 Widen both u32 factors to u64 and compare their checked product with total. This inventory checks the interface and generated definitions.

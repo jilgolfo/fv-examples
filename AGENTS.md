@@ -14,6 +14,10 @@ Check availability and compare the installed versions with those pins before rep
 
 ## Replay
 
-Run `python3 helper/global/replay.py order_total` for one package or omit the package for all. The script fetches pinned dependencies, compares extraction, compiles Lean and prints kernel dependency counts. Success requires exit zero. Use a fresh clone for a clean build. Internet access is required for initial provisioning. A documented open claim remains open after successful replay.
+Run `python3 helper/global/replay.py payout_choice` for one package or omit the package for all. The script fetches pinned dependencies, compares extraction, compiles Lean and prints kernel dependency counts. The scoped command checks 16 modules and matches 45 declarations. The full command checks 111 modules and matches 138 declarations. Success requires exit zero and a match with the [kernel inventory](helper/global/kernel.json). Use a fresh clone for a clean build. Internet access is required for initial provisioning. A documented open claim remains open after successful replay.
 
 Use the scoped command for the proof under review. Reserve the clean full replay for final verification. Tracked sources and pinned dependencies must suffice in a new checkout. The replay may create ignored local directories under `.agent/` and `helper/local/`.
+
+Use the default local dependency directory or set `LEDGER_LAMPE` to an existing clean checkout at the pinned revision with its matching third-party builds. The script runs Cargo with the locked Noir frontend and Lake with the standard library from that same checkout. Elan and Rustup must resolve the pinned toolchains. Run from a path with no component named `src` so Lampe derives the same module names. Python optimization must be off for the consistency checks.
+
+The [proposition lists](README.md#circuits) and [build record](build-parameters.json) map each claim to its proof file and trust report. Each property file declares `Ledger.<package>.claim<number>`. A refutation checks a counterexample. A partial result checks only the scope described in its report. The native decision names include compiler-generated suffixes, so use the pinned versions.

@@ -16,7 +16,7 @@ The lower bound excludes slot zero even for limit 3. Compare the [requirement](.
 
 | Part of the claim | State | Lean result | Circuit code | Enforced outside the circuit |
 | --- | --- | --- | --- | --- |
-| The lower bound excludes slot zero even for limit 3. | not in the circuit | [claim2](theorem_2.lean#L11) refutes this part | [quota_slot main](../../src/main.nr#L2-L5) | none found |
+| Admit slot zero for a positive limit | not in the circuit | [claim2](theorem_2.lean#L11) refutes this part | [quota_slot main](../../src/main.nr#L2-L5) | none found |
 
 The exact [execution equivalence](../satisfiability/Execution.lean#L12) connects the entry guards and the assigned return to the generated call. The proof uses the single-entry scope at local revision `035ae05`.
 

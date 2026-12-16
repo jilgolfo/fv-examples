@@ -17,7 +17,7 @@ Strict order rejects distinct notes 5 and 3 with total 8. Compare the [requireme
 | Part of the claim | State | Lean result | Circuit code | Enforced outside the circuit |
 | --- | --- | --- | --- | --- |
 | Merged total | proved | [claim5](../property_5/theorem_5.lean#L11) | [note_pair main](../../src/main.nr#L2-L5) | not needed |
-| Strict order rejects distinct notes 5 and 3 with total 8. | not in the circuit | [claim6](theorem_6.lean#L11) refutes this part | [note_pair main](../../src/main.nr#L2-L5) | none found |
+| Admit valid descending pairs | not in the circuit | [claim6](theorem_6.lean#L11) refutes this part | [note_pair main](../../src/main.nr#L2-L5) | none found |
 
 The exact [execution equivalence](../satisfiability/Execution.lean#L12) connects the entry guards and the assigned return to the generated call. The proof uses the single-entry scope at local revision `035ae05`.
 

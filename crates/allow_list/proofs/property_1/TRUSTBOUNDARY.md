@@ -12,7 +12,7 @@ For all v001 ABI assignments, membership requires $`R(x,w)\Rightarrow (\exists i
 
 ## Case analysis
 
-Compare the [requirement](../../specification/SPECIFICATION.md#p-1) with [allow_list main](../../src/main.nr#L2-L16) and the [unpatched translation](../../transpile_lampe/allow_list-0.0.0/Extracted/Main.lean#L10). The index is an internal choice. The assertion checks its bounds and equality with the private item. [fourth](../property_1/Facts.lean#L15) shows that 44 in [11,22,33,44] can be witnessed by index 3. A separate three-iteration model of the source helper selects 0 in that case. The generator can fail even though the constraints admit a witness.
+Compare the [requirement](../../specification/SPECIFICATION.md#p-1) with [allow_list main](../../src/main.nr#L2-L16) and the [unpatched translation](../../transpile_lampe/allow_list-0.0.0/Extracted/Main.lean#L10). The index is an internal choice. The assertion checks its bounds and equality with the private item. [fourth](../property_1/Facts.lean#L15) shows that 44 in [11,22,33,44] can be witnessed by index 3. A separate three-iteration model of the [source helper](../../src/main.nr#L8-L16) selects 0 in that case. The generator can fail even though the constraints admit a witness.
 
 The exact [execution equivalence](../satisfiability/Execution.lean#L12) connects the entry guards and the assigned return to the generated call. The proof uses the single-entry scope at local revision `035ae05`.
 

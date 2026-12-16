@@ -18,7 +18,7 @@ Two test inputs have distinct digests. Injectivity over all 32-byte inputs remai
 
 | Part of the claim | State | Lean result | Circuit code | Enforced outside the circuit |
 | --- | --- | --- | --- | --- |
-| Both digest bindings | proved | [claim3](theorem_3.lean#L11) | [secret_commitment main](../../src/main.nr#L2-L4) | not needed |
+| Both digest bindings for every accepted pair | proved | [claim3](theorem_3.lean#L11) | [secret_commitment main](../../src/main.nr#L2-L4) | not needed |
 | Universal unique opening | proof open | none | [secret_commitment main](../../src/main.nr#L2-L4) | none found |
 
 The exact [execution equivalence](../satisfiability/Execution.lean#L12) connects the entry guards and the assigned return to the generated call. The proof uses the single-entry scope at local revision `035ae05`.

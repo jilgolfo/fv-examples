@@ -16,7 +16,7 @@ The selector lacks a bit check. Selector 2 pays 13 from offers 5 and 9. Compare 
 
 | Part of the claim | State | Lean result | Circuit code | Enforced outside the circuit |
 | --- | --- | --- | --- | --- |
-| The selector lacks a bit check. Selector 2 pays 13 from offers 5 and 9. | not in the circuit | [claim1](theorem_1.lean#L11) refutes this part | [payout_choice main](../../src/main.nr#L2-L4) | none found |
+| Restrict the private selector to zero and one | not in the circuit | [claim1](theorem_1.lean#L11) refutes this part | [payout_choice main](../../src/main.nr#L2-L4) | none found |
 
 The exact [execution equivalence](../satisfiability/Execution.lean#L12) connects the entry guards and the assigned return to the generated call. The proof uses the single-entry scope at local revision `035ae05`.
 

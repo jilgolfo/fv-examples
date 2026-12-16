@@ -1,5 +1,7 @@
 # Trust boundary for payout_choice extraction
 
+[Proposition index](../specification/PROPOSITIONS.md#proposition-index) · [Circuit specification](../specification/SPECIFICATION.md#10-circuit-statement)
+
 ## Claim
 
 Interpolate in the field with the supplied field selector and check chosen. This inventory checks the interface and generated definitions.

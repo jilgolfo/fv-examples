@@ -1,5 +1,7 @@
 # Trust boundary for quota_slot extraction
 
+[Proposition index](../specification/PROPOSITIONS.md#proposition-index) · [Circuit specification](../specification/SPECIFICATION.md#10-circuit-statement)
+
 ## Claim
 
 Require a nonzero slot at most limit. This inventory checks the interface and generated definitions.

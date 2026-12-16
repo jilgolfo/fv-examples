@@ -1,5 +1,7 @@
 # Trust boundary for pool_fee extraction
 
+[Proposition index](../specification/PROPOSITIONS.md#proposition-index) · [Circuit specification](../specification/SPECIFICATION.md#10-circuit-statement)
+
 ## Claim
 
 Check the rate cap and remainder range, then compare products and the sum in the field. This inventory checks the interface and generated definitions.

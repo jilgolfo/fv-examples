@@ -17,7 +17,7 @@ The u64 addition rejects a valid midpoint when bid and ask are both 2⁶³. Comp
 | Part of the claim | State | Lean result | Circuit code | Enforced outside the circuit |
 | --- | --- | --- | --- | --- |
 | Parity | proved | [claim5](../property_5/theorem_5.lean#L11) | [mid_price main](../../src/main.nr#L2-L4) | not needed |
-| The u64 addition rejects a valid midpoint when bid and ask are both 2⁶³. | not in the circuit | [claim6](theorem_6.lean#L11) refutes this part | [mid_price main](../../src/main.nr#L2-L4) | none found |
+| Admit all valid sums, even at 2⁶⁴ | not in the circuit | [claim6](theorem_6.lean#L11) refutes this part | [mid_price main](../../src/main.nr#L2-L4) | none found |
 
 The exact [execution equivalence](../satisfiability/Execution.lean#L12) connects the entry guards and the assigned return to the generated call. The proof uses the single-entry scope at local revision `035ae05`.
 

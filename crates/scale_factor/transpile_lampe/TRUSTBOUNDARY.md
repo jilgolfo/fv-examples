@@ -1,5 +1,7 @@
 # Trust boundary for scale_factor extraction
 
+[Proposition index](../specification/PROPOSITIONS.md#proposition-index) · [Circuit specification](../specification/SPECIFICATION.md#10-circuit-statement)
+
 ## Claim
 
 Return the field square plus one. This inventory checks the interface and generated definitions.
