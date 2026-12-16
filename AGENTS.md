@@ -43,4 +43,12 @@ python3 shared_proof_support/helper/global/replay.py --target satisfiability
 
 Each proof uses its own `helper/global/Prover.toml`. Replay checks the executed bytecode, witness bytes, generated witness module and Lean declarations. With both entries selected, expect 40 checked declarations including the translations.
 
-Use the scoped command for the proof under review. Reserve a clean full replay for final verification.
+To check one property use its displayed ID or numeric folder name. The first two commands below select the same refutation. A refutation passes when Lean verifies the negation and the accepted assignment.
+
+```sh
+python3 shared_proof_support/helper/global/replay.py --entry signal --target P3.1
+python3 shared_proof_support/helper/global/replay.py --entry signal --target property_3
+python3 shared_proof_support/helper/global/replay.py --entry withdraw --target P1.1
+```
+
+The replay checks the three [Lean parameter tables](shared_proof_support/poseidon/Parameters.lean) against the staged Poseidon constants, including their grouping into partial rounds. Use `--target all` for both translations, both satisfiability proofs and every property. This requires a checked result for every row. Use the scoped command for the proof under review. Reserve `--target all --clean` for final verification.

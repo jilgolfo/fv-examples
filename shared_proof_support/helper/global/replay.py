@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Regenerate the Noir artifacts and check their Lean certificates and proofs."""
 import argparse
+import ast
 import gzip
 import hashlib
 import json
@@ -44,6 +45,26 @@ def setup():
 
 def source(mod):
     return Path(*mod.split(".")).with_suffix(".lean")
+
+
+def compare_poseidon():
+    """Compare every coefficient and row boundary with the pinned Noir tables."""
+    src = stage.STAGE / PINS["dependencies"]["poseidon"]["staged_path"]
+    text = (src / "src/poseidon/bn254/consts.nr").read_text()
+    require(re.search(r"fn alpha\(\) -> Field \{\s*5\s*\}", text), "Unexpected S-box power")
+    tables = source("shared_proof_support.poseidon.Parameters").read_text()
+    for width, partial in [(2, 56), (3, 57), (4, 56)]:
+        body = text.split(f"pub fn x5_{width}_config()")[1].split("config(")[1].split("\n}")[0]
+        t, f, r, a, constants, dense, pre, sparse = ast.literal_eval(
+            "(" + body.replace("alpha()", "5"))
+        row = 2 * t - 1
+        require((t, f, r, a) == (width, 8, partial, 5) and len(constants) == t*f + r
+                and len(sparse) == row*r, "Unexpected Poseidon shape")
+        grouped = [sparse[i:i+row] for i in range(0, len(sparse), row)]
+        lean = tables.split(f"def width{width} : Params where\n")[1].split("\n\n")[0]
+        got = [ast.literal_eval(x) for x in re.split(
+            r"^  (?:width|constants|dense|pre|sparse) := ", lean, flags=re.M)[1:]]
+        require(got == [width, constants, dense, pre, grouped], "Poseidon parameters changed")
 
 
 class Check:
@@ -137,7 +158,9 @@ class Check:
         check(source(module), rec["source_sha256"])
         data = inner.parent / module
         data.mkdir(exist_ok=True)
-        assignment = data / "witness.bin"
+        filename = rec.get("binary_name", "witness.bin")
+        require(re.fullmatch(r"(?:witness|case_[0-9]+)\.bin", filename), "Invalid witness name")
+        assignment = data / filename
         generated = data / "Witness.lean"
         stamp = self.receipts / (module + "-candidate.json")
         key = digest([self.toolkey, a["inner_sha256"], rec])
@@ -164,6 +187,16 @@ class Check:
             self.witness(name, inner, rec)
         self.build(proof["module"])
         self.inventory(proof["module"], proof["kernel"])
+
+    def property(self, name, inner, row, rec):
+        require(rec.get("module") and rec["status"] != "pending",
+                f"No checked result for {name} {row}")
+        folder = Path(PINS["entries"][name]["package"]) / "proofs" / ("property_" + str(rec["file_id"]))
+        require(source(rec["module"]) == Path(rec["theorem"]) == folder / f"theorem_{rec['file_id']}.lean"
+                and Path(rec["trust"]) == folder / "TRUSTBOUNDARY.md" and Path(rec["trust"]).is_file()
+                and rec["declaration"] in rec["kernel"], f"Wrong proof target for {name} {row}")
+        print(f"Checking {name} {row} ({rec['status']})", flush=True)
+        self.proof(name, inner, rec)
 
     def inventory(self, mod, expected):
         for decl in expected:
@@ -198,14 +231,27 @@ run_cmd do
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--entry", choices=list(PINS["entries"]))
-    parser.add_argument("--target", default="translation", choices=["translation", "satisfiability"])
+    parser.add_argument("--target", default="all",
+                        help="all, translation, satisfiability, a row ID or property_<number>")
     parser.add_argument("--clean", action="store_true", help="use a new empty module and receipt directory")
     args = parser.parse_args()
+    single = args.target not in ("translation", "satisfiability", "all")
+    if single and not args.entry:
+        parser.error("Choose --entry for a single property")
     check_run = Check(setup(), args.clean)
+    if args.target == "all" or single:
+        compare_poseidon()
     for name in [args.entry] if args.entry else PINS["entries"]:
+        rows = PINS["properties"][name]
+        selected = [(key, r) for key, r in rows.items()
+                    if args.target in ("all", key, "property_" + str(r["file_id"]))]
+        if single and len(selected) != 1:
+            parser.error(f"No unique {args.target} in {name}")
         inner = check_run.translate(name)
-        if args.target == "satisfiability":
+        if args.target in ("all", "satisfiability"):
             check_run.proof(name, inner, PINS["entries"][name]["satisfiability"])
+        for key, rec in selected:
+            check_run.property(name, inner, key, rec)
     check_run.finish()
 
 
