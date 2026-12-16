@@ -201,7 +201,16 @@
             "claim": "R(x,w)\\Rightarrow S(x,w)",
             "theorem": "crates/bid_range/proofs/property_3/theorem_3.lean",
             "trust": "crates/bid_range/proofs/property_3/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "disproven",
+            "declaration": "Bid.soundness",
+            "line": 12,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "replay": "bash helper/global/check.sh bid_range 3",
+            "finding": "The bid may equal the floor."
           },
           "Q1.1": {
             "file_id": 4,
@@ -325,7 +334,16 @@
             "claim": "R(x,w)\\Rightarrow S(x,w)",
             "theorem": "crates/price_band/proofs/property_7/theorem_7.lean",
             "trust": "crates/price_band/proofs/property_7/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "disproven",
+            "declaration": "Price.soundness",
+            "line": 16,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "replay": "bash helper/global/check.sh price_band 7",
+            "finding": "The price may equal the lower band edge. A zero tick passes when the price is zero and the band reaches zero."
           },
           "Q1.1": {
             "file_id": 8,
@@ -372,11 +390,11 @@
       "property_counts": {
         "bid_range": {
           "soundness": {
-            "pending": 1,
+            "pending": 0,
             "partially verified": 0,
             "verified (logical assumptions)": 0,
             "verified": 1,
-            "disproven": 1
+            "disproven": 2
           },
           "completeness": {
             "pending": 2,
@@ -388,11 +406,11 @@
         },
         "price_band": {
           "soundness": {
-            "pending": 1,
+            "pending": 0,
             "partially verified": 0,
             "verified (logical assumptions)": 0,
             "verified": 4,
-            "disproven": 2
+            "disproven": 3
           },
           "completeness": {
             "pending": 5,

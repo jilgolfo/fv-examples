@@ -36,6 +36,7 @@ None.
 | ID | Row | Ideal clause | Clause that the circuit meets | What an attacker is free to do | Cause | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
 | W1 | [P1.1](PROPOSITIONS.md#soundness-propositions) | $`f\lt a`$ · [Bid interval (P_1)](SPECIFICATION.md#p-1) | $`f\le a`$ · [`Bid.floorBound`](../proofs/property_1/theorem_1.lean#L21) | The bid may equal the floor. | refuted | [`Bid.floorStrict`](../proofs/property_1/theorem_1.lean#L15) · [`Bid.floorCase`](../proofs/property_1/theorem_1.lean#L6) `(100, 200, 100)` |
+| W-all | [P-shared.1](PROPOSITIONS.md#soundness-propositions) | $`R\Rightarrow S`$ | $`R\Rightarrow S^{*}`$, all unchanged clauses with the replacements above | The bid may equal the floor. | refuted | [`Bid.soundness`](../proofs/property_3/theorem_3.lean#L12) · [`Bid.retained`](../proofs/property_3/theorem_3.lean#L16) |
 
 ## 4. Corrections of this specification
 
