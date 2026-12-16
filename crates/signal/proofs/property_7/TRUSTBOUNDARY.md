@@ -10,30 +10,46 @@ $`R^{\mathrm{upper}}(x,w)\Rightarrow n=H_1(H_3(s,e,m))`$
 
 ## Checked declaration
 
-Pending. No checked theorem is available for this claim.
+**Verified.** [`RLN.Signal.nullifier_sound`](../property_7/theorem_7.lean#L12) takes arbitrary public and private vectors `v` and `w`. Its only hypothesis `h` is upper acceptance of the same pair. No direction, width or order assumption narrows the input domain.
 
 ## Case analysis
 
-| Part of the claim | State | Lean result | Circuit code | Enforced outside the circuit |
-| --- | --- | --- | --- | --- |
-| The internal nullifier hashes that same three-input slope. | proof open | none | [main](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/main.nr#L15-L42) · [Poseidon](https://github.com/noir-lang/poseidon/blob/e105cdd5c79c222860d53c5dfdb8fa8012b291c0/src/poseidon/bn254.nr#L13-L40) | not needed |
+[The coefficient](../property_6/Share.lean#L13) at wire 4704 uses wires 0, 36 and 2. [The final hash](../property_6/Share.lean#L22) fixes wire 39 to its unary hash. The same coefficient enters the [share](../property_6/Share.lean#L17). This is an equation on the full ID, with no collision resistance or uniqueness hypothesis.
 
-The next step is to check the stated implication against the [certified entry](../../transpile_acir_lean/ABI.lean) and the [reference](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/60f94e5e068073fac8c7e9b803680f34f737012a/src/formal_spec.md).
+[Opcode equality and execution equivalence](../property_8/Binding.lean#L55-L61) tie the proof to the [actual ABI relation](../../transpile_acir_lean/ABI.lean#L33-L50). The [source operation](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/main.nr#L15-L42) uses the [Poseidon convention](../../specification/SPECIFICATION.md#32-poseidon) from decision D1.
 
 ## Circuit trust boundary
 
-The goal concerns the circuit alone. The [integration requirements](../../specification/SPECIFICATION.md#12-external-verification-requirements) apply only to downstream use.
+The theorem has no additional mathematical premise.
+
+- **[Protocol use](../../specification/SPECIFICATION.md#12-external-verification-requirements)** · [unresolved]
+
+  The application must authenticate the root, bind the message and context to the public pair and apply its nullifier policy. No caller or verifier evidence is in scope. These checks cannot substitute for binding the original private counter values to their domains.
 
 <details>
 <summary>Compiler assumptions</summary>
 
-See [extraction assumptions](../../transpile_acir_lean/TRUSTBOUNDARY.md). Additional dependencies await a checked theorem.
+- `A-BYTES`, `A-ENCODING`, `A-ABI` and `A-BACKEND` · [unresolved]
+
+  [`nullifier_sound`](../property_7/theorem_7.lean#L12) uses the [certified program](../../transpile_acir_lean/TRUSTBOUNDARY.md#circuit-trust-boundary) and the [formal sides](https://github.com/jilgolfo/acir-lean/blob/9d9d4c69bcb58d050d2348526a6c6f3774320397/tool/Acir/Semantics.lean#L14-L33). Source equivalence, the compatibility changes and backend correspondence matter when transferring this result. No compiler-generated axioms were found.
 
 </details>
 
 <details>
 <summary>Lean standard assumptions</summary>
 
-Kernel dependencies await a checked theorem.
+[Replay](../../../../AGENTS.md#replay) compares `Lean.collectAxioms` with the [recorded inventory](../../../../build-parameters.json). This agent review accepts the standard axioms used by the theorem. The following dependency paths show one route per axiom.
+
+- [`propext`](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Core.lean#L1612) · [resolved]
+
+  [`nullifier_sound`](../property_7/theorem_7.lean#L12) → `accepted_iff` → `propext`
+
+- [`Quot.sound`](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Prelude.lean#L543-L592) · [resolved]
+
+  [`nullifier_sound`](../property_7/theorem_7.lean#L12) → `accepted_iff` → `code_run` → `levels_run` → `forall_congr` → `funext` → `Quot.sound`
+
+- [`Classical.choice`](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Prelude.lean#L865) · [resolved]
+
+  [`nullifier_sound`](../property_7/theorem_7.lean#L12) → `accepted_iff` → `code_run` → … → `combine_end._proof_1_1` → `Lean.Grind.of_eq_eq_true` → `Classical.propDecidable` → `Classical.choice`
 
 </details>
