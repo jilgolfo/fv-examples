@@ -4,11 +4,11 @@
 
 ## Claim
 
-For all v001 ABI assignments, unique opening requires $`S_2\Rightarrow (H(a)\ne H(a^{\prime}))`$. See the [requirement](../../specification/SPECIFICATION.md#q-2).
+For all v001 ABI assignments, unique opening requires $`S_2\Rightarrow (a\ne a^{\prime}\Rightarrow H(a)\ne H(a^{\prime}))`$. See the [requirement](../../specification/SPECIFICATION.md#q-2).
 
 ## Checked declaration
 
-[claim5](theorem_5.lean#L11) is the verified implication. It uses the specified valid assignment, including any displayed guard.
+The corrected statement awaits a scoped check of the distinct-secret guard.
 
 ## Case analysis
 
