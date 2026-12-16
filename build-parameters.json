@@ -1,0 +1,51 @@
+{
+  "selected": "v001",
+  "versions": {
+    "v001": {
+      "project": "rln.nr",
+      "component": "Rate-Limiting Nullifier circuits",
+      "reference": {
+        "repository": "https://github.com/jilgolfo/rln.nr-jilgolfo",
+        "branch": "main",
+        "commit": "f48fc4455a643ec4772fa8e41ae99582e41110cb"
+      },
+      "source_sha256": {
+        "Nargo.toml": "916576693ec9eca6776f4c5226ccfe4800d3fa4a702f4412ed52d6b28812c6db",
+        "crates/signal/Nargo.toml": "276cc6fe3ea30ed5f38b60d0d9e8a32d9d7766aeeb822ea40d7c1bdf59a2e30e",
+        "crates/signal/src/main.nr": "71b97b44ad60811367f0d9078642b04756dba6c8366049c3a9cae66f0c424664",
+        "crates/signal/src/utils.nr": "258bc3d43ced3ff63d0c3ac998d8cdd4fdb87928d5dd754ece8fc118044b17da",
+        "crates/withdraw/Nargo.toml": "f709f6fdfa174f0b8fa4c4b29479422c398247c922726d87e8cd4f7cfa5ba82b",
+        "crates/withdraw/src/main.nr": "172a391491c73beeb97664ef93a84f197d96f81084993d39cf3a5fa8fb94712c"
+      },
+      "workspace": {
+        "manifest": "Nargo.toml",
+        "adaptation": null,
+        "default_member": "crates/signal",
+        "selection": "explicit --package for each binary"
+      },
+      "source_dependencies": {},
+      "entries": {
+        "signal": {
+          "package": "crates/signal",
+          "entry": "src/main.nr",
+          "function": "main",
+          "modules": [
+            "src/utils.nr"
+          ],
+          "parameters": {
+            "DEPTH": 16
+          },
+          "overrides": {}
+        },
+        "withdraw": {
+          "package": "crates/withdraw",
+          "entry": "src/main.nr",
+          "function": "main",
+          "modules": [],
+          "parameters": {},
+          "overrides": {}
+        }
+      }
+    }
+  }
+}
