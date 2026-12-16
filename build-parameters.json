@@ -868,7 +868,7 @@
             "claim": "Unique opening \u00b7 S_2\\Rightarrow (a\\ne a^{\\prime}\\Rightarrow H(a)\\ne H(a^{\\prime}))",
             "theorem": "crates/secret_commitment/proofs/property_5/theorem_5.lean",
             "trust": "crates/secret_commitment/proofs/property_5/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified"
           },
           "Q-shared.1": {
             "file_id": 6,
@@ -1018,10 +1018,10 @@
             "disproven": 0
           },
           "completeness": {
-            "pending": 1,
+            "pending": 0,
             "partially verified": 0,
             "verified (logical assumptions)": 0,
-            "verified": 2,
+            "verified": 3,
             "disproven": 0
           }
         }
@@ -1068,7 +1068,7 @@
       "reuse": "36 translations, 19 execution and witness modules, then 56 new property modules with matching transitive inputs reused.",
       "finalization": {
         "status": "passed",
-        "revision": "7f619492334e6e34a252e8989d3be58bef5d6b4b",
+        "revision": "da9aca0fb7a6257f90497740f3d2ef2c870f4b4c",
         "command": "python3 helper/global/replay.py",
         "scoped_command": "python3 helper/global/replay.py payout_choice",
         "reused": "Locked Lampe CLI, runtime, mathlib and standard library only",
@@ -1239,7 +1239,7 @@
           "crates/secret_commitment/proofs/property_2/theorem_2.lean": "98bc1e57784e217d9427751e1796d2007c9accb7c90ba7672d509988eff562ae",
           "crates/secret_commitment/proofs/property_3/theorem_3.lean": "642051f460477d801c57325619cf097531da5999c2c9a9ea777c668da5607f49",
           "crates/secret_commitment/proofs/property_4/theorem_4.lean": "2167edd1956f2f14862e15ab9c97c1d5d396be88a91ab3ce2ed019b05615530a",
-          "crates/secret_commitment/proofs/property_5/theorem_5.lean": "089f3aeac14ad3b92afdab623995de14b65475fd486c657ac64158d662514d5d",
+          "crates/secret_commitment/proofs/property_5/theorem_5.lean": "2e09e81f9c6e1d58929a8bb84ebb79878ab703f8541c3efa2bab465ff6d2a5f5",
           "crates/secret_commitment/proofs/property_6/theorem_6.lean": "9a624a7302ecf4f45ce362407bf5b5437141461abf178c88c815e4a97fccaba2",
           "crates/secret_commitment/proofs/satisfiability/Execution.lean": "c93cf936b68b7709c9ccc1af74c517e888cb2737ff868457f5816e70bc666d49",
           "crates/secret_commitment/proofs/satisfiability/theorem.lean": "bac58701f93aadb2b7c963236631c5692c1b86105eb6b82be805919b827cfd1f",
@@ -1257,8 +1257,18 @@
           "helper/global/replay.py": "144a396cbd471800ce9b7f01c754b5f5e3b66d21f80824f2fabde65c0c3798f8",
           "lean-toolchain": "7dc000621e0046d1aada809e2b7177e64454645cf4c741e9daaf79c99ec2e7a2"
         },
-        "report_status": "Rechecking Q2.1 after correcting the distinct-secret guard"
-      }
+        "report_status": "Reconciled",
+        "recheck": {
+          "entry": "secret_commitment",
+          "row": "Q2.1",
+          "command": "python3 helper/global/replay.py secret_commitment",
+          "status": "passed",
+          "modules": 15,
+          "declarations": 45,
+          "scope": "Recompiled the corrected theorem header. The statement and proof are unchanged. Reused the other 14 modules in the package closure. Checked the guarded statement and the repeated-input case."
+        }
+      },
+      "clean_replay_revision": "7f619492334e6e34a252e8989d3be58bef5d6b4b"
     }
   }
 }
