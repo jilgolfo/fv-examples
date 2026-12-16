@@ -168,7 +168,16 @@
             "claim": "R(x,w)\\Rightarrow f\\lt a",
             "theorem": "crates/bid_range/proofs/property_1/theorem_1.lean",
             "trust": "crates/bid_range/proofs/property_1/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "disproven",
+            "declaration": "Bid.floorStrict",
+            "line": 15,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "replay": "bash helper/global/check.sh bid_range 1",
+            "finding": "The bid may equal the floor."
           },
           "P1.2": {
             "file_id": 2,
@@ -176,7 +185,15 @@
             "claim": "R(x,w)\\Rightarrow a\\lt c",
             "theorem": "crates/bid_range/proofs/property_2/theorem_2.lean",
             "trust": "crates/bid_range/proofs/property_2/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified",
+            "declaration": "Bid.capStrict",
+            "line": 10,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "replay": "bash helper/global/check.sh bid_range 2"
           },
           "P-shared.1": {
             "file_id": 3,
@@ -210,7 +227,15 @@
             "claim": "R(x,w)\\Rightarrow b\\le B",
             "theorem": "crates/price_band/proofs/property_1/theorem_1.lean",
             "trust": "crates/price_band/proofs/property_1/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified",
+            "declaration": "Price.rate",
+            "line": 10,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "replay": "bash helper/global/check.sh price_band 1"
           },
           "P2.1": {
             "file_id": 2,
@@ -218,7 +243,15 @@
             "claim": "R(x,w)\\Rightarrow d\\lt B\\land rb=mB+d",
             "theorem": "crates/price_band/proofs/property_2/theorem_2.lean",
             "trust": "crates/price_band/proofs/property_2/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified",
+            "declaration": "Price.division",
+            "line": 10,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "replay": "bash helper/global/check.sh price_band 2"
           },
           "P2.2": {
             "file_id": 3,
@@ -226,7 +259,16 @@
             "claim": "R(x,w)\\Rightarrow r\\lt a+m",
             "theorem": "crates/price_band/proofs/property_3/theorem_3.lean",
             "trust": "crates/price_band/proofs/property_3/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "disproven",
+            "declaration": "Price.lowerStrict",
+            "line": 15,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "replay": "bash helper/global/check.sh price_band 3",
+            "finding": "The price may equal the lower band edge."
           },
           "P2.3": {
             "file_id": 4,
@@ -234,7 +276,15 @@
             "claim": "R(x,w)\\Rightarrow a\\lt r+m",
             "theorem": "crates/price_band/proofs/property_4/theorem_4.lean",
             "trust": "crates/price_band/proofs/property_4/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified",
+            "declaration": "Price.upperStrict",
+            "line": 10,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "replay": "bash helper/global/check.sh price_band 4"
           },
           "P3.1": {
             "file_id": 5,
@@ -242,7 +292,16 @@
             "claim": "R(x,w)\\Rightarrow 0\\lt h",
             "theorem": "crates/price_band/proofs/property_5/theorem_5.lean",
             "trust": "crates/price_band/proofs/property_5/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "disproven",
+            "declaration": "Price.positiveTick",
+            "line": 15,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "replay": "bash helper/global/check.sh price_band 5",
+            "finding": "A zero tick passes when the price is zero and the band reaches zero."
           },
           "P3.2": {
             "file_id": 6,
@@ -250,7 +309,15 @@
             "claim": "R(x,w)\\Rightarrow a=sh",
             "theorem": "crates/price_band/proofs/property_6/theorem_6.lean",
             "trust": "crates/price_band/proofs/property_6/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified",
+            "declaration": "Price.multiple",
+            "line": 10,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "replay": "bash helper/global/check.sh price_band 6"
           },
           "P-shared.1": {
             "file_id": 7,
@@ -305,11 +372,11 @@
       "property_counts": {
         "bid_range": {
           "soundness": {
-            "pending": 3,
+            "pending": 1,
             "partially verified": 0,
             "verified (logical assumptions)": 0,
-            "verified": 0,
-            "disproven": 0
+            "verified": 1,
+            "disproven": 1
           },
           "completeness": {
             "pending": 2,
@@ -321,11 +388,11 @@
         },
         "price_band": {
           "soundness": {
-            "pending": 7,
+            "pending": 1,
             "partially verified": 0,
             "verified (logical assumptions)": 0,
-            "verified": 0,
-            "disproven": 0
+            "verified": 4,
+            "disproven": 2
           },
           "completeness": {
             "pending": 5,

@@ -37,13 +37,18 @@ An agent wrote this record. No person confirmed a decision unless its row says s
 | <a name="d1"></a>D1 | How does “within” treat endpoint equality and fractions? [Owner](../../../docs/specification.md#L33) | (a) Strict whole units, (b) inclusive whole units or exact inclusive, (c) exact strict, (d) whole units including only the lower edge as implemented, (e) whole units including only the upper edge | (a) Use the open interval after rounding the radius down. This is the smallest of these sets and keeps the band symmetric in executable price units. | Claiming a boundary price, including one at the last whole unit of a fractional radius. | Both edges lose coverage. A radius below one unit admits no price. | decided by the agent, human review pending |
 | <a name="d2"></a>D2 | Which helper assignments represent a price? [Owner](../../../docs/specification.md#L28) | (a) Canonical quotient, remainder and tick count as implemented for positive ticks, (b) arbitrary helpers for a valid price | (a) Require the unique Euclidean decomposition and exact tick count. The helpers are private inputs. Only the canonical representation rules out unrelated assignments. | Substituting unrelated helper values for an otherwise valid price. | Only the canonical encoding requires acceptance. | decided by the agent, human review pending |
 
+The [honest sample](../proofs/property_1/Model.lean#L23) meets all ideal clauses by Lean evaluation. No correction was needed.
+
 **Readings compared**
 
 None.
 
 ## 3. Left out of the ideal specification
 
-None.
+| ID | Row | Ideal clause | Clause that the circuit meets | What an attacker is free to do | Cause | Evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| W1 | [P2.2](PROPOSITIONS.md#soundness-propositions) | $`r\lt a+m`$ · [Band and helpers (P_2)](SPECIFICATION.md#p-2) | Under review | The price may equal the lower band edge. | refuted | [`Price.lowerStrict`](../proofs/property_3/theorem_3.lean#L15) · [`Price.edgeCase`](../proofs/property_3/theorem_3.lean#L6) `(10000, 100, 5, 9900, 100, 0, 1980)` |
+| W2 | [P3.1](PROPOSITIONS.md#soundness-propositions) | $`0\lt h`$ · [Tick grid (P_3)](SPECIFICATION.md#p-3) | Under review | A zero tick passes when the price is zero and the band reaches zero. | refuted | [`Price.positiveTick`](../proofs/property_5/theorem_5.lean#L15) · [`Price.zeroCase`](../proofs/property_5/theorem_5.lean#L6) `(1, 10000, 0, 0, 1, 0, 0)` |
 
 ## 4. Corrections of this specification
 

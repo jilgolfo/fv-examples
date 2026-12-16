@@ -25,13 +25,17 @@ An agent wrote this record. No person confirmed a decision unless its row says s
 | --- | --- | --- | --- | --- | --- | --- |
 | <a name="d1"></a>D1 | Does “between” include either endpoint? [Owner](../../../docs/specification.md#L21) | (a) Open, (b) closed, (c) include only floor as implemented, (d) include only cap | (a) Exclude both because neither equality is expressly authorized. | Submitting the floor or the cap as the bid. | Endpoint bids lose coverage. | decided by the agent, human review pending |
 
+The [honest sample](../proofs/property_1/Model.lean#L10) meets all ideal clauses by Lean evaluation. No correction was needed.
+
 **Readings compared**
 
 None.
 
 ## 3. Left out of the ideal specification
 
-None.
+| ID | Row | Ideal clause | Clause that the circuit meets | What an attacker is free to do | Cause | Evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| W1 | [P1.1](PROPOSITIONS.md#soundness-propositions) | $`f\lt a`$ · [Bid interval (P_1)](SPECIFICATION.md#p-1) | Under review | The bid may equal the floor. | refuted | [`Bid.floorStrict`](../proofs/property_1/theorem_1.lean#L15) · [`Bid.floorCase`](../proofs/property_1/theorem_1.lean#L6) `(100, 200, 100)` |
 
 ## 4. Corrections of this specification
 
