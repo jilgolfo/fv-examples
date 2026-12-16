@@ -35,7 +35,129 @@
           "parameters": {
             "DEPTH": 16
           },
-          "overrides": {}
+          "overrides": {},
+          "patches": {
+            "Nargo.toml": {
+              "diff": "crates/signal/patches/Nargo.toml.diff",
+              "copy": "crates/signal/patches/Nargo_patch.toml",
+              "diff_sha256": "3978ee59c354fc5c1a2615654aa0e776da60bd3964c6bf0035d534438aa0f537",
+              "patched_sha256": "91ef49d4d8d774c506c13cc80474344995c6c169842a0d0ab3c87e73b4c11171"
+            },
+            "src/main.nr": {
+              "diff": "crates/signal/patches/src/main.diff",
+              "copy": "crates/signal/patches/src/main_patch.nr",
+              "diff_sha256": "995d5b271e3f2a2b213028b95d2eab427803cf4add365a7855d732e8c40a5d46",
+              "patched_sha256": "1ff0e04158fd1131ad0533004e1e404e2c2e911af3cfa1494cacf862d891f62e"
+            },
+            "src/utils.nr": {
+              "diff": "crates/signal/patches/src/utils.diff",
+              "copy": "crates/signal/patches/src/utils_patch.nr",
+              "diff_sha256": "96caaa3f79281ebba8e9fe3439929a895afa2cb521a8e16e97dfc18a3fee397e",
+              "patched_sha256": "efd48559ca04b42f990fea10ecb7fdf142ef65c9e416bc3fbdaa4098bf5b5f14"
+            }
+          },
+          "dependencies": [
+            "poseidon"
+          ],
+          "unpatched": "Noir 1.0.0 could not resolve std::hash::poseidon and requires u32 array indices",
+          "artifact": {
+            "origin": "local patched compilation, no shipped artifact",
+            "compile": "nargo compile --package signal --force",
+            "json_sha256_observed": "daa659a24549d0100c9ef20ec34e8ef0b99a95478746ed4cb857ae917e7be28b",
+            "json_note": "The file map includes temporary paths. Replay checks inner bytes and ABI separately.",
+            "inner_sha256": "7a6afad61e54e7bfde64e0f39415cf71a3e8369b15cf862af8ba21aeb18be4e4",
+            "inner_bytes": 2175455,
+            "source_abi": "crates/signal/transpile_acir_lean/abi.json",
+            "abi_sha256": "01f119c4f3beaee68cdd9e4eebde6e73848ceb7dc949736f636823ce74497bb5",
+            "public_layout": [
+              "x\t0\t1",
+              "external_nullifier\t1\t1",
+              "return\t2\t3",
+              "  return.y\t2\t1",
+              "  return.root\t3\t1",
+              "  return.nullifier\t4\t1",
+              "length\t5"
+            ],
+            "census": {
+              "functions": 1,
+              "wf": "true",
+              "assert_zero": 6471,
+              "brillig_call": 21,
+              "memory_init": 16,
+              "memory_op": 32,
+              "range": 9
+            },
+            "opcodes": 6549,
+            "range_bits": [
+              222,
+              32,
+              222,
+              32,
+              222,
+              32,
+              222,
+              32,
+              32
+            ],
+            "memory_types": [
+              "memory"
+            ],
+            "import_args": [
+              "--split"
+            ],
+            "cert_module": "crates.signal.transpile_acir_lean.Cert",
+            "abi_module": "crates.signal.transpile_acir_lean.ABI",
+            "files": {
+              "crates/signal/transpile_acir_lean/ABI.lean": "e2bfe128a1c14a74e0fd51da025516724a6348e705d42f70592795df844fd82a",
+              "crates/signal/transpile_acir_lean/Cert/P1.lean": "1a2e968ffa1148b25a5689f8c76728ddc53ecd5c2ac1c66ca9a0cb721aebee6d",
+              "crates/signal/transpile_acir_lean/Cert/P2.lean": "649586ef2791be1a496ebf56f34a98610336f48c7cc0f46f43ab3f5ab0e6457a",
+              "crates/signal/transpile_acir_lean/Cert/P3.lean": "b32ac8b41457423ccb00332ef0d96ab26e9e8c87ad1acb0cb51a26e5d84ad975",
+              "crates/signal/transpile_acir_lean/Cert/P4.lean": "9a4705356f891047daf44e86cc56e864f4e9dc7af7f6fe386efefe9c4446d16c",
+              "crates/signal/transpile_acir_lean/Cert.lean": "8b5d9f882b2d862ec652ccd1fb058c2da8ba84d0f8860dcb92ce8f3aac66559a"
+            },
+            "translation": "compiled",
+            "obligations": [
+              "source and compatibility patch correspondence",
+              "compiler and ABI correspondence",
+              "encoding, extraction, kernel and backend model"
+            ],
+            "kernel": {
+              "crates.signal.transpile_acir_lean.Cert.program": [],
+              "crates.signal.transpile_acir_lean.Cert.wire_wf": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.signal.transpile_acir_lean.Cert.encodes": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "crates.signal.transpile_acir_lean.Cert.unique": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "crates.signal.transpile_acir_lean.Cert.structure_ok": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.entry": [
+                "propext"
+              ],
+              "RLN.Signal.public_layout": [],
+              "RLN.Signal.private_layout": [],
+              "RLN.Signal.return_layout": [],
+              "RLN.Signal.public_vector": [],
+              "RLN.Signal.R": [
+                "propext"
+              ],
+              "RLN.Signal.readPublic": [],
+              "RLN.Signal.readPrivate": []
+            },
+            "certificate_check": "passed",
+            "abi_check": "passed",
+            "first_json_sha256": "daa659a24549d0100c9ef20ec34e8ef0b99a95478746ed4cb857ae917e7be28b"
+          }
         },
         "withdraw": {
           "package": "crates/withdraw",
@@ -43,8 +165,155 @@
           "function": "main",
           "modules": [],
           "parameters": {},
-          "overrides": {}
+          "overrides": {},
+          "patches": {
+            "Nargo.toml": {
+              "diff": "crates/withdraw/patches/Nargo.toml.diff",
+              "copy": "crates/withdraw/patches/Nargo_patch.toml",
+              "diff_sha256": "d0072da3038db56fcdd67ce80d43cf4b2c550588a59abe0d5db1c5265d7b80c5",
+              "patched_sha256": "892226126707b428e49db839130e8d44f460df690803a60431f9c1b2a7334b6d"
+            },
+            "src/main.nr": {
+              "diff": "crates/withdraw/patches/src/main.diff",
+              "copy": "crates/withdraw/patches/src/main_patch.nr",
+              "diff_sha256": "1ecf20a80367c078988b1fd66c2373ede0321d259af542149ebfa293fbdffa46",
+              "patched_sha256": "f002b681d602787df9f8a1ad6b98b481544086bbe72dd4407bc1717d88beb756"
+            }
+          },
+          "dependencies": [
+            "poseidon"
+          ],
+          "unpatched": "Noir 1.0.0 could not resolve std::hash::poseidon",
+          "artifact": {
+            "origin": "local patched compilation, no shipped artifact",
+            "compile": "nargo compile --package withdraw --force",
+            "json_sha256_observed": "0db7c589e05ed4d9f5922ae684a0e9cf67c16391737d99a7e704ae15161f4a8d",
+            "json_note": "The file map includes temporary paths. Replay checks inner bytes and ABI separately.",
+            "inner_sha256": "05f8afdc8c15bdee1f0ee1f5dbcfc6133ea3bb7a58654dc8eedc687aba28993d",
+            "inner_bytes": 53417,
+            "source_abi": "crates/withdraw/transpile_acir_lean/abi.json",
+            "abi_sha256": "35480dd1181ec763868d27da62b2918147999607f1b87740fa3a693688061027",
+            "public_layout": [
+              "_address\t0\t1",
+              "return\t1\t1",
+              "length\t2"
+            ],
+            "census": {
+              "functions": 1,
+              "wf": "true",
+              "assert_zero": 330
+            },
+            "opcodes": 330,
+            "range_bits": [],
+            "memory_types": [],
+            "import_args": [],
+            "cert_module": "crates.withdraw.transpile_acir_lean.Cert",
+            "abi_module": "crates.withdraw.transpile_acir_lean.ABI",
+            "files": {
+              "crates/withdraw/transpile_acir_lean/ABI.lean": "183075f10c1837b4c7182b406385c6f036d99a7458721d693680414552a647ef",
+              "crates/withdraw/transpile_acir_lean/Cert.lean": "e7aaad99df0c53b5023e4e0b61a1367b84e5ea363557ee32b354e94d72fe810d"
+            },
+            "translation": "compiled",
+            "obligations": [
+              "source and compatibility patch correspondence",
+              "compiler and ABI correspondence",
+              "encoding, extraction, kernel and backend model"
+            ],
+            "kernel": {
+              "crates.withdraw.transpile_acir_lean.Cert.program": [],
+              "crates.withdraw.transpile_acir_lean.Cert.wire_wf": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.withdraw.transpile_acir_lean.Cert.encodes": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "crates.withdraw.transpile_acir_lean.Cert.unique": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "crates.withdraw.transpile_acir_lean.Cert.structure_ok": [
+                "propext"
+              ],
+              "RLN.Withdraw.entry": [
+                "propext"
+              ],
+              "RLN.Withdraw.public_layout": [],
+              "RLN.Withdraw.private_layout": [],
+              "RLN.Withdraw.return_layout": [],
+              "RLN.Withdraw.public_vector": [],
+              "RLN.Withdraw.R": [
+                "propext"
+              ],
+              "RLN.Withdraw.readPublic": [],
+              "RLN.Withdraw.readPrivate": []
+            },
+            "certificate_check": "passed",
+            "abi_check": "passed",
+            "first_json_sha256": "a3107a99b156668ae9dbe9a9f392625f46f8e970bea879d44f5230c19a55ac2c"
+          }
         }
+      },
+      "toolchain": {
+        "transpiler": {
+          "name": "acir-lean",
+          "repository": "https://github.com/jilgolfo/acir-lean.git",
+          "commit": "9d9d4c69bcb58d050d2348526a6c6f3774320397",
+          "trusted_lock_sha256": "97827ca9d9966495fe31a4379496a0a93e2e53081bfe2213edc73a050046a6a4"
+        },
+        "nargo": {
+          "version": "1.0.0",
+          "commit": "275d3ab1a5c916c6ea73e8d6b943f685f574500c",
+          "format": "MsgpackCompact"
+        },
+        "lean": {
+          "version": "4.35.0",
+          "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+          "lake": "5.0.0-src+eb6cafb"
+        },
+        "backend_model": "Barretenberg 6.0.0",
+        "field": "BN254 scalar",
+        "flags": [
+          "--force"
+        ],
+        "inliner_aggressiveness": 9223372036854775807,
+        "sandbox": "auto"
+      },
+      "dependencies": {
+        "poseidon": {
+          "repository": "https://github.com/noir-lang/poseidon.git",
+          "commit": "e105cdd5c79c222860d53c5dfdb8fa8012b291c0",
+          "release": "v0.4.0",
+          "staged_path": "external/poseidon",
+          "tree": "b7e193dd876841ac99651df389f8e4453f4be9c5",
+          "legacy_reference": "https://github.com/noir-lang/noir/tree/ceaa1986628197bd1170147f6a07f0f98d21030a/noir_stdlib/src/hash/poseidon"
+        }
+      },
+      "replay": {
+        "script": "shared_proof_support/helper/global/replay.py",
+        "translation": "python3 shared_proof_support/helper/global/replay.py --entry ENTRY --target translation",
+        "host_tools": {
+          "python": "3.12.16",
+          "git": "2.54.0",
+          "patch": "2.8"
+        }
+      },
+      "specification": {
+        "authority": "User-selected RLN documentation, formal specification of circom-rln mapped to the two Noir entry points",
+        "landing_page": "https://rate-limiting-nullifier.github.io/rln-docs/rln.html",
+        "formal_page": "https://rate-limiting-nullifier.github.io/rln-docs/formal_spec.html",
+        "repository": "https://github.com/Rate-Limiting-Nullifier/rln-docs",
+        "source_commit": "60f94e5e068073fac8c7e9b803680f34f737012a",
+        "pages_commit": "0001bfd5346b01974205e2fb30b0b2c2801a06f7",
+        "formal_html_sha256": "fd9385266f7acde0952bc089c03a3d97fc6ba3b522b15272277debb61c6b7760"
+      },
+      "validation": {
+        "trusted_files_checked": 55,
+        "trusted_oleans_rebuilt_and_matched": 45,
+        "sandbox_observed": "bwrap unavailable, auto fallback in the workspace sandbox"
       }
     }
   }

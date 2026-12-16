@@ -8,12 +8,29 @@ The [build record](build-parameters.json) identifies the source revision, packag
 
 ## Prerequisites
 
-Git 2.54.0 was used for this source snapshot. Run `git --version` to check Git.
+Use the [recorded pins](build-parameters.json) and [Lean toolchain](lean-toolchain). The agent review used these versions on Linux.
 
-Check availability and compare the installed versions with those pins before replay. If a required tool is missing or mismatched, tell the user which version is needed, give the applicable installation or selection command, and ask them to install or select it before continuing.
+| Tool | Pin | Check |
+| --- | --- | --- |
+| [Nargo](https://github.com/noir-lang/noir/tree/275d3ab1a5c916c6ea73e8d6b943f685f574500c) | 1.0.0, clean noirc `275d3ab1a5c916c6ea73e8d6b943f685f574500c` | `nargo --version` |
+| [Lean](https://github.com/leanprover/lean4/tree/eb6cafb7290e8bd5f2937522d8d804f58f02bafc) | 4.35.0 via Elan, Lake 5.0.0-src+eb6cafb | `lean --version` and `lake --version` |
+| [acir-lean](https://github.com/jilgolfo/acir-lean/blob/9d9d4c69bcb58d050d2348526a6c6f3774320397/README.md) | `9d9d4c69bcb58d050d2348526a6c6f3774320397` | `git -C "$ACIR_LEAN" rev-parse HEAD` for a supplied checkout |
+| [Poseidon](https://github.com/noir-lang/poseidon/blob/e105cdd5c79c222860d53c5dfdb8fa8012b291c0/src/poseidon/bn254.nr) | `e105cdd5c79c222860d53c5dfdb8fa8012b291c0` | Staging checks the Git tree in the build record. |
+| Host utilities | Python 3.12.16, Git 2.54.0, GNU patch 2.8 | `python3 --version`, `git --version`, `patch --version` |
+
+Provide a POSIX host with `/tmp`, standard shell utilities, gzip, base64, sha256sum and Git HTTPS access. The replay script fetches pinned dependencies into `.agent/v001/cache`. Set `ACIR_LEAN` to an absolute path to reuse an existing clean checkout. Select the Lean toolchain with `elan toolchain install leanprover/lean4:v4.35.0`. Check the pins before replay. If an essential tool is missing, identify the required version and ask the user to install or select it.
+
+Prefer working bubblewrap for checking untrusted code. This run used `ACIR_SANDBOX=auto`, which warns and continues if bubblewrap is unavailable. Use that fallback only with trusted files. Set `ACIR_SANDBOX=require` to stop in that case. The [tool assumptions](https://github.com/jilgolfo/acir-lean/blob/9d9d4c69bcb58d050d2348526a6c6f3774320397/TRUST.md#assumptions) concern Barretenberg 6.0.0. The Lean checks do not require a prover backend.
 
 ## Replay
 
-This revision contains the selected Noir source. There are no Lean proofs to replay yet.
+From the checkout root, check the selected translation and its ABI.
 
-Use the scoped command for the proof under review. Reserve the clean full replay for final verification. Tracked sources and pinned dependencies must suffice in a new checkout. The replay may create ignored local directories under `.agent/` and `helper/local/`.
+```sh
+python3 shared_proof_support/helper/global/replay.py --entry signal --target translation
+python3 shared_proof_support/helper/global/replay.py --entry withdraw --target translation
+```
+
+The [staging helper](shared_proof_support/helper/global/stage.py) validates pristine files, applies each diff with zero fuzz and compares the results with the patched copies. It exposes the staged workspace through temporary symlinks under `/tmp` to keep Nargo from selecting the parent manifest. Source staging, generated files, compiled modules and receipts live under `.agent/v001/`. The [replay helper](shared_proof_support/helper/global/replay.py) checks inner bytecode and ABI independently of the temporary paths in JSON. It compares regenerated certificates with tracked files, verifies each against the artifact, builds imported modules in order and compares `Lean.collectAxioms` with the build record. A matching receipt allows reuse. A new translation prints `certificate ok`. A completed check ends in `PASS`. A mismatch or failed proof exits nonzero.
+
+Use the scoped command for the proof under review. Reserve a clean full replay for final verification.

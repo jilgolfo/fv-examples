@@ -1,0 +1,95 @@
+{
+  "abi_version": 1,
+  "parameters": [
+    {
+      "name": "identity_secret",
+      "type": {
+        "kind": "field"
+      },
+      "visibility": "private"
+    },
+    {
+      "name": "user_message_limit",
+      "type": {
+        "kind": "field"
+      },
+      "visibility": "private"
+    },
+    {
+      "name": "message_id",
+      "type": {
+        "kind": "field"
+      },
+      "visibility": "private"
+    },
+    {
+      "name": "siblings",
+      "type": {
+        "kind": "array",
+        "length": 16,
+        "type": {
+          "kind": "field"
+        }
+      },
+      "visibility": "private"
+    },
+    {
+      "name": "path_indices",
+      "type": {
+        "kind": "array",
+        "length": 16,
+        "type": {
+          "kind": "field"
+        }
+      },
+      "visibility": "private"
+    },
+    {
+      "name": "x",
+      "type": {
+        "kind": "field"
+      },
+      "visibility": "public"
+    },
+    {
+      "name": "external_nullifier",
+      "type": {
+        "kind": "field"
+      },
+      "visibility": "public"
+    }
+  ],
+  "return_type": {
+    "abi_type": {
+      "kind": "struct",
+      "path": "Output",
+      "fields": [
+        {
+          "name": "y",
+          "type": {
+            "kind": "field"
+          }
+        },
+        {
+          "name": "root",
+          "type": {
+            "kind": "field"
+          }
+        },
+        {
+          "name": "nullifier",
+          "type": {
+            "kind": "field"
+          }
+        }
+      ]
+    },
+    "visibility": "public"
+  },
+  "error_types": {
+    "17678943343064811640": {
+      "error_kind": "string",
+      "string": "Value exceeds the maximum allowed"
+    }
+  }
+}

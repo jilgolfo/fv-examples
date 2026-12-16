@@ -1,0 +1,17 @@
+--- a/Nargo.toml
++++ b/Nargo.toml
+@@ -1,6 +1,12 @@
++# rln.nr acir-lean patch file Nargo.toml
++# Original https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/Nargo.toml
++# acir-lean https://github.com/jilgolfo/acir-lean/tree/9d9d4c69bcb58d050d2348526a6c6f3774320397 | Noir 1.0.0 https://github.com/noir-lang/noir/tree/275d3ab1a5c916c6ea73e8d6b943f685f574500c | Lean 4.35.0 https://github.com/leanprover/lean4/tree/eb6cafb7290e8bd5f2937522d8d804f58f02bafc
+ [package]
+ name = "signal"
+ type = "bin"
+ authors = ["Magamedrasul Ibragimov <curryrasul@gmail.com>"]
+ 
+-[dependencies]
+\ No newline at end of file
++[dependencies]
++# * reason: Noir 1.0.0 no longer ships the legacy Poseidon module.
++# equivalence argument: noir-lang/poseidon at e105cdd5c79c222860d53c5dfdb8fa8012b291c0 retains the BN254 x5 tables and fixed-arity interface.
++poseidon = { path = "../../external/poseidon" }
