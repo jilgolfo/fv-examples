@@ -485,11 +485,16 @@
                 "step": 2,
                 "status": "disproven",
                 "reason": "A direction equal to 2 has the same five public values as the honest zero at level 0. Only P1 fails."
+              },
+              {
+                "step": 7,
+                "status": "disproven",
+                "reason": "Normalizing each direction to the bit indicating equality with one gives the same root."
               }
             ],
             "module": "crates.signal.proofs.property_1.theorem_1",
             "declaration": "RLN.Signal.directions_refuted",
-            "line": 12,
+            "line": 13,
             "kernel": {
               "RLN.Signal.directions_refuted": [
                 "propext",
@@ -521,6 +526,41 @@
               "crates.signal.proofs.property_1.Witness.acceptsPublic": [
                 "propext",
                 "Quot.sound"
+              ],
+              "RLN.Signal.binary_path": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.normalized_bits": [
+                "propext"
+              ],
+              "RLN.Signal.normalized_order": [
+                "propext"
+              ],
+              "RLN.Signal.normalized_root": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Choice.selected": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.reads_run": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.accepted_iff": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.opcode_binding": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
               ]
             },
             "witnesses": [
@@ -544,7 +584,9 @@
             "review": "Require binary direction fields only if their original encoding matters. The computed root agrees with direction zero.",
             "priority": 2,
             "logical_assumptions": [],
-            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target P1.1"
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target P1.1",
+            "qualification": "<br>The returned root agrees with the normalized binary path.",
+            "supplement": "RLN.Signal.binary_path"
           },
           "P2.1": {
             "file_id": 2,
@@ -552,7 +594,84 @@
             "claim": "For every upper-accepted ABI pair, the root comes from the unary identity commitment, the full limit and all sixteen ordered pair hashes.",
             "theorem": "crates/signal/proofs/property_2/theorem_2.lean",
             "trust": "crates/signal/proofs/property_2/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified",
+            "history": [
+              {
+                "step": 0,
+                "status": "pending",
+                "reason": "Initial assignment-level claim"
+              },
+              {
+                "step": 7,
+                "status": "verified",
+                "reason": "Derive the full rate leaf and fold both memory reads through sixteen pair hashes."
+              }
+            ],
+            "module": "crates.signal.proofs.property_2.theorem_2",
+            "declaration": "RLN.Signal.root_sound",
+            "line": 12,
+            "kernel": {
+              "RLN.Signal.root_sound": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.root_output": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.path_prefix": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.branch_output": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.pair_output": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.leaf_output": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.accepted_iff": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.opcode_binding": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Poseidon.unary_ordered": [
+                "propext"
+              ],
+              "RLN.Poseidon.binary_ordered": [
+                "propext"
+              ],
+              "RLN.Poseidon.identityBlock_ok": [
+                "propext"
+              ],
+              "RLN.Poseidon.leafBlock_ok": [
+                "propext"
+              ],
+              "RLN.Poseidon.pairBlock_ok": [
+                "propext"
+              ],
+              "RLN.Poseidon.rootBlock_ok": [
+                "propext"
+              ]
+            },
+            "logical_assumptions": [],
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target P2.1"
           },
           "P3.1": {
             "file_id": 3,
@@ -926,7 +1045,62 @@
             "claim": "For every upper-accepted ABI pair, the share is the secret plus the slope times the signal coordinate, with the full ID in the slope.",
             "theorem": "crates/signal/proofs/property_6/theorem_6.lean",
             "trust": "crates/signal/proofs/property_6/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified",
+            "history": [
+              {
+                "step": 0,
+                "status": "pending",
+                "reason": "Initial assignment-level claim"
+              },
+              {
+                "step": 7,
+                "status": "verified",
+                "reason": "Recover the share from the three-input hash on the original ID and secret."
+              }
+            ],
+            "module": "crates.signal.proofs.property_6.theorem_6",
+            "declaration": "RLN.Signal.share_sound",
+            "line": 11,
+            "kernel": {
+              "RLN.Signal.share_sound": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.slope_output": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.share_output": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.share_iff": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.accepted_iff": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.opcode_binding": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Poseidon.ternary_ordered": [
+                "propext"
+              ],
+              "RLN.Poseidon.slopeBlock_ok": [
+                "propext"
+              ]
+            },
+            "logical_assumptions": [],
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target P6.1"
           },
           "P7.1": {
             "file_id": 7,
@@ -934,7 +1108,63 @@
             "claim": "For every upper-accepted ABI pair, the internal nullifier hashes that same three-input slope.",
             "theorem": "crates/signal/proofs/property_7/theorem_7.lean",
             "trust": "crates/signal/proofs/property_7/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified",
+            "history": [
+              {
+                "step": 0,
+                "status": "pending",
+                "reason": "Initial assignment-level claim"
+              },
+              {
+                "step": 7,
+                "status": "verified",
+                "reason": "Recover the internal nullifier as the unary hash of that same coefficient."
+              }
+            ],
+            "module": "crates.signal.proofs.property_7.theorem_7",
+            "declaration": "RLN.Signal.nullifier_sound",
+            "line": 12,
+            "kernel": {
+              "RLN.Signal.nullifier_sound": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.slope_output": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.null_output": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.accepted_iff": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.opcode_binding": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Poseidon.ternary_ordered": [
+                "propext"
+              ],
+              "RLN.Poseidon.slopeBlock_ok": [
+                "propext"
+              ],
+              "RLN.Poseidon.unary_ordered": [
+                "propext"
+              ],
+              "RLN.Poseidon.commitBlock_ok": [
+                "propext"
+              ]
+            },
+            "logical_assumptions": [],
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target P7.1"
           },
           "P-shared.1": {
             "file_id": 8,
@@ -1537,10 +1767,10 @@
       "property_counts": {
         "signal": {
           "soundness": {
-            "pending": 3,
+            "pending": 0,
             "partially verified": 0,
             "verified (logical assumptions)": 0,
-            "verified": 0,
+            "verified": 3,
             "disproven": 5
           },
           "completeness": {
