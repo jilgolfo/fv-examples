@@ -4,7 +4,7 @@ import crates.signal.proofs.property_4.theorem_4
 import crates.signal.proofs.property_5.theorem_5
 import crates.signal.proofs.property_6.theorem_6
 import crates.signal.proofs.property_7.theorem_7
-
+import crates.signal.proofs.property_16.Construct
 /-!
 P-shared.1 · Soundness refutation
 ¬ ∀ v w, R .upper v w → Ideal v w.
@@ -40,5 +40,23 @@ theorem ideal_iff_on_accepted (v : Public) (w : Private) (h : R .upper v w) :
   constructor
   · exact fun ⟨d,m,l,_⟩ => ⟨d,m,l⟩
   · exact fun ⟨d,m,l⟩ => ⟨d,m,l,order_if_id_fits v w h m,(signal_sound v w h).1.2⟩
+
+/-- Converse to W-all. The low-bit comparison and the three output
+equations characterize both sides, with no restriction on the direction fields. -/
+theorem signal_exact (s : Acir.Side) (v : Public) (w : Private) :
+    R s v w ↔ ResidueSpec v w := by
+  have lift : R .lower v w → R .upper v w := by
+    rintro ⟨σ, accepted, pub, priv⟩
+    exact ⟨σ, Acir.Program.accepts_lower_upper accepted, pub, priv⟩
+  cases s with
+  | upper => exact ⟨fun h => (signal_sound v w h).1, fun h => lift (realize_residues h)⟩
+  | lower => exact ⟨fun h => (signal_sound v w (lift h)).1, realize_residues⟩
+
+/-- Every accepted tuple admits the binary interpretation as a lower witness
+for the same public vector, without changing either private counter. -/
+theorem normalized_acceptance (v : Public) (w : Private) (h : R .upper v w) :
+    R .lower v (normalize w) := by
+  obtain ⟨⟨order,_,share,nullifier⟩,⟨_,root,_⟩,_⟩ := signal_sound v w h
+  exact realize_residues ⟨order,root,share,nullifier⟩
 
 end RLN.Signal
