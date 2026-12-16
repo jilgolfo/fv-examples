@@ -1,6 +1,6 @@
-# {{Component name}}
+# Sealed bids and limit orders
 
-## {{Project name}}
+## Order band
 
 ## Table of Contents
 
@@ -15,46 +15,45 @@
 - [Formal Verification](#formal-verification)
   - [Regeneration](#regeneration)
   - [Circuits](#circuits)
-    - [{{Circuit name}}](#{{circuit-heading-fragment}})
+    - [bid_range](#bid_range)
+    - [price_band](#price_band)
 - [Our Methodology](#our-methodology)
 
 # Overview
 
 ## Background
 
-{{In one short paragraph, explain in plain language what the protocol does for its users.}}
+Traders prove that a sealed bid or order meets the exchange’s price rules without disclosing its price to the verifier.
 
-{{Briefly describe the formal verification work performed and what the proofs checked. Attribute the work to the team identified in the project record.}}
+This agent review checked the two generated Lean functions, their sample assignments and the implications between acceptance and the intended rules.
 
-In this branch of {{Project name}}, we aim to prove soundness and completeness for the circuits in scope. {{If the project owner supplied a formal specification, link it and state that both claims are derived from it. Otherwise state that we automatically generated the circuit specifications and defined both claims relative to them.}}
+In this branch of Order band, we aim to prove soundness and completeness for the circuits in scope. Both claims derive from the [owner specification](docs/specification.md), with the modeling decisions linked below.
 
 # Coverage
 
 ## Target Code and Revision
 
-{{Briefly describe the formal verification work and the code it covered.}}
+Lean checked each complete ABI, including helper values, from the empty state to a unit return.
 
 The following components were in scope.
 
-- [{{In-scope repository or component}}]({{commit-pinned-component-url}})
-
-<!-- List documented exclusions only. Identify the source revision and the tested formalization revision by role, even when they coincide. -->
+- [Order band workspace](Nargo.toml)
 
 The following components were outside the formal verification scope.
 
-- [{{Excluded component}}]({{commit-pinned-exclusion-url}})
+- [Exchange and verifier contract](docs/specification.md#L3)
 
 The initial review used the following source revisions.
 
-- {{Source repository or snapshot}} — [`{{source revision}}`]({{commit-pinned-source-url}})
+- Order band, local `main` — [`5b6bf5abf33226d656a7b412a06995fd51d428ba`](Nargo.toml)
 
 The verification used the following revisions.
 
-- {{Tested code or formalization}} — `{{verification revision}}` ([verification record]({{verification-record-url}}))
+- Lean formalization v001 — `291c5caaad748427c642d79e32d56693a9a4806a` ([verification record](build-parameters.json))
 
 The review used the following repository clone.
 
-- [{{Audit clone name}}]({{audit-clone-url}})
+- [Local Order band checkout](./)
 
 All file references in this document use Unix-style paths relative to the project’s root directory. Third-party code and dependencies are outside the review scope except where explicitly included.
 
@@ -62,46 +61,50 @@ All file references in this document use Unix-style paths relative to the projec
 
 The following project documentation was available to the review team.
 
-- [{{Project document title}}]({{document-url}})
+- [Order band specification](docs/specification.md)
 
 This repository also references the following sources.
 
-- [{{Cited document or verification record}}]({{citation-url}})
+- [Verification record](build-parameters.json)
 
 ## Circuit List
 
-<!-- Give each reviewed entry point its own row and pinned source link. -->
-
 | Circuit | Pinned source entry |
 | --- | --- |
-| [{{Circuit name}} ({{entry point}})](#circuit-{{entry-id}}) | [`{{source file}}`]({{commit-pinned-entry-url}}) |
+| [bid_range (main)](#circuit-bid_range-main) | [`crates/bid_range/src/main.nr`](crates/bid_range/src/main.nr#L3) |
+| [price_band (main)](#circuit-price_band-main) | [`crates/price_band/src/main.nr`](crates/price_band/src/main.nr#L3) |
 
 ## Status
 
-<!-- If source review found a missing constraint, open this section with the exact operand, missing check, promised requirement and supported effect. Cite the requirement and code. Name the affected entry only when its caller and constraint path have been checked. Follow with what Lean proved under which hypotheses or at which helper, and whether the original entry claim is proved, open or formally refuted at that scope. -->
+**F1 · `price_band` accepts a zero tick.** The [owner requires a positive tick](docs/specification.md#L34). The [grid assertion](crates/price_band/src/main.nr#L21-L22) checks only the product. Lean [confirmed acceptance](crates/price_band/proofs/property_5/TRUSTBOUNDARY.md#case-analysis) for reference 1, band 10000, tick 0, price 0, width 1, remainder 0 and steps 0. Every accepted zero-tick order has a positive reference, a full-width band and zero price and remainder. Enforce `tick > 0` in the circuit. No deployed verifier was reviewed.
 
-{{State whether the client supplied the formal specification, the review team derived it, or both contributed. Identify the source material.}}
+The owner supplied the requirements. The agent adopted strict endpoints, a whole-unit radius rounded down, and canonical helpers. Human review is pending for one of one bid decisions and two of two order decisions.
 
-{{Give the number of gap decisions for each circuit and the number with human review pending. List each clause left out of the ideal specification in one sentence that says what an attacker is free to do, and link its row in the specification decisions.}}
+- [Bid W1](crates/bid_range/specification/SPEC_DECISIONS.md#3-left-out-of-the-ideal-specification) permits a bid at the floor.
+- [Order W1](crates/price_band/specification/SPEC_DECISIONS.md#3-left-out-of-the-ideal-specification) permits an order at the lower edge.
+- [Order W2](crates/price_band/specification/SPEC_DECISIONS.md#3-left-out-of-the-ideal-specification) permits a zero tick in the case above.
 
-{{State the build result and the scope of the separate satisfiability checks. Count each proposition row under its direction. State whether the full soundness and completeness implications were proved.}}
+The clean Lean build passed. Both sample assignments return unit successfully. Both full soundness claims are refuted under the adopted interpretations. Both full completeness claims hold for every specified assignment with no additional logical premise. The five disproven rows count three individual clauses and two composition claims.
 
 | Proposition status | Soundness rows | Completeness rows |
 | --- | ---: | ---: |
-| Verified | {{count}} | {{count}} |
-| Verified under logical assumptions | {{count}} | {{count}} |
-| Partially verified | {{count}} | {{count}} |
-| Pending without a checked result | {{count}} | {{count}} |
-| Disproved in the current tables | {{count}} | {{count}} |
-| **Total** | **{{soundness total}}** | **{{completeness total}}** |
+| Verified | 5 | 7 |
+| Verified under logical assumptions | 0 | 0 |
+| Partially verified | 0 | 0 |
+| Pending without a checked result | 0 | 0 |
+| Disproved in the current tables | 5 | 0 |
+| **Total** | **10** | **7** |
 
-{{Explain the conditions on verified results and the remaining gaps or refutations. Link the relevant propositions or trust boundaries.}}
+The proofs concern successful execution of the unpatched Lampe entries for fixed public and private ABI assignments. They cover every Lampe prime, including BN254. Transfer to deployed proofs depends on the compiler, proof backend and verifier binding the right public values and key. The agent review does not establish privacy or deployment behavior. See the [bid composition](crates/bid_range/proofs/property_3/TRUSTBOUNDARY.md#case-analysis) and [order composition](crates/price_band/proofs/property_7/TRUSTBOUNDARY.md#case-analysis).
 
 ## Dependencies
 
 | Dependency | Pinned source |
 | --- | --- |
-| {{Dependency name}} | [`{{revision}}`]({{dependency-source-url}}) |
+| Lampe, runtime and standard library | [`f95ffc03fa5d01b148a14c1e3fa0e7897f8db9e4`](https://github.com/PlanetMacro/lampe/tree/f95ffc03fa5d01b148a14c1e3fa0e7897f8db9e4) |
+| Noir frontend | [`74d6be658e1ad252f87943292ba09bdd4da80bd4`](https://github.com/noir-lang/noir/tree/74d6be658e1ad252f87943292ba09bdd4da80bd4) |
+| Lean and Lake | [Lean 4.29.1](lean-toolchain) |
+| Mathlib and transitive dependencies | [Lake pins](crates/bid_range/transpile_lampe/lake-manifest.json) |
 
 # Formal Verification
 
@@ -111,39 +114,49 @@ To rerun the build with an AI agent, open the checkout and ask the agent to foll
 
 To run the checks yourself, start at the root of a clean checkout of the revision of this agent review and check your tool versions and build parameters against the [prerequisites](AGENTS.md#prerequisites) and [build record](build-parameters.json).
 
-<!-- Replace the command placeholders with the tested commands and required arguments from AGENTS.md. For a source-only revision, replace the command blocks and result instructions with the current proof availability. -->
-
 To check a selected circuit proof, run
 
 ```sh
-{{scoped-proof-replay-command}}
+bash helper/global/check.sh price_band 5
 ```
 
 To regenerate the translations and check all published Lean proofs for the release, run
 
 ```sh
-{{clean-release-replay-command}}
+bash helper/global/check.sh all
 ```
 
-{{Give the expected success output and checked declaration count. Explain how to match those results to the theorem and trust report for each claimed proof in the proposition list.}} See the [checkout replay instructions](AGENTS.md#replay).
+Expect `PASS 74 declarations in 25 proof modules and 2 translations`. The 74 comprise six generated declarations, two satisfiability theorems, 17 proposition results and 49 supporting declarations. Match the kernel names to the row IDs and theorem paths in the build record. Each proposition links to the corresponding trust report. A successful replay includes proofs of refutations. See the [checkout replay instructions](AGENTS.md#replay).
 
 ## Circuits
 
-<!-- Use the Markdown heading’s generated fragment for each circuit’s contents link. Preserve underscores in circuit names. Repeat the entry block below it for each reviewed entry point. Replace the Patches link with plain text “Patches (unpatched)” when the entry has no local patches. Ignore empty-directory markers. Mark pending artifacts in plain text. -->
+<a name="circuit-bid_range"></a>
 
-<a name="circuit-{{circuit-id}}"></a>
+### bid_range
 
-### {{Circuit name}}
+<a name="circuit-bid_range-main"></a>
 
-<a name="circuit-{{entry-id}}"></a>
+#### main
 
-#### {{Entry point}}
+- [Specification](crates/bid_range/specification/SPECIFICATION.md)
+- [Specification Decisions](crates/bid_range/specification/SPEC_DECISIONS.md)
+- Patches (unpatched)
+- [Proposition List](crates/bid_range/specification/PROPOSITIONS.md)
+- [Trust Boundary](crates/bid_range/TRUSTBOUNDARY_INDEX.md)
 
-- [Specification]({{package-path}}/specification/SPECIFICATION.md)
-- [Specification Decisions]({{package-path}}/specification/SPEC_DECISIONS.md)
-- [Patches]({{package-path}}/patches/)
-- [Proposition List]({{package-path}}/specification/PROPOSITIONS.md)
-- [Trust Boundary]({{circuit-index-package-path}}/TRUSTBOUNDARY_INDEX.md)
+<a name="circuit-price_band"></a>
+
+### price_band
+
+<a name="circuit-price_band-main"></a>
+
+#### main
+
+- [Specification](crates/price_band/specification/SPECIFICATION.md)
+- [Specification Decisions](crates/price_band/specification/SPEC_DECISIONS.md)
+- Patches (unpatched)
+- [Proposition List](crates/price_band/specification/PROPOSITIONS.md)
+- [Trust Boundary](crates/price_band/TRUSTBOUNDARY_INDEX.md)
 
 # Our Methodology
 
