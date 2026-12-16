@@ -6,6 +6,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+from threading import Lock
 
 ROOT = Path(__file__).resolve().parents[3]
 RECORD = json.loads((ROOT / "build-parameters.json").read_bytes())
@@ -13,7 +14,7 @@ VERSION = RECORD["selected"]
 PINS = RECORD["versions"][VERSION]
 DATA = ROOT / ".agent" / VERSION
 STAGE = DATA / "work/transpile"
-
+_workspace = Lock()
 
 def run(*args, **kwargs):
     return subprocess.run(list(map(str, args)), check=True, **kwargs)
@@ -84,7 +85,7 @@ def prepare():
 def nargo(*args):
     # Nargo chooses the outermost ancestor manifest. Use an isolated view of the
     # staged tree so the pristine repository workspace cannot override the patches.
-    with tempfile.TemporaryDirectory(prefix="rln-view-", dir="/tmp") as view:
+    with _workspace, tempfile.TemporaryDirectory(prefix="rln-view-", dir="/tmp") as view:
         for name in ["Nargo.toml", "crates", "external"]:
             (Path(view) / name).symlink_to(STAGE / name)
         run("nargo", "--target-dir", STAGE / "target", *args, cwd=view)

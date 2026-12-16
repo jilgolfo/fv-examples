@@ -202,7 +202,7 @@ class Check:
         for decl in expected:
             require(re.fullmatch(r"[a-zA-Z0-9_'.]+", decl), "Malformed declaration name")
         names = ", ".join("``" + d for d in expected)
-        query = self.path / "CheckDependencies.lean"
+        query = self.path / ("CheckDependencies_" + mod.replace(".", "_") + ".lean")
         query.write_text(f"""import Lean
 import {mod}
 open Lean Elab Command
@@ -228,6 +228,34 @@ run_cmd do
               f"{len(self.reused)} modules reused. Results in {self.path.relative_to(ROOT)}/checked.json")
 
 
+def clean_all(check_run):
+    """Build the common imports once, then check the two disjoint module trees."""
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    from threading import Event
+
+    check_run.build("shared_proof_support.Construction")
+    check_run.build("shared_proof_support.poseidon.Instances")
+    stopped = Event()
+
+    def suite(name):
+        try:
+            inner = check_run.translate(name)
+            if not stopped.is_set():
+                check_run.proof(name, inner, PINS["entries"][name]["satisfiability"])
+            for key, rec in PINS["properties"][name].items():
+                if stopped.is_set():
+                    return
+                check_run.property(name, inner, key, rec)
+        except BaseException:
+            stopped.set()
+            raise
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        jobs = [pool.submit(suite, name) for name in PINS["entries"]]
+        for job in as_completed(jobs):
+            job.result()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--entry", choices=list(PINS["entries"]))
@@ -245,6 +273,10 @@ def main():
         check_run.build(ref["module"])
         check_run.inventory(ref["module"], ref["kernel"])
     if args.target == "poseidon":
+        check_run.finish()
+        return
+    if args.clean and args.target == "all" and not args.entry:
+        clean_all(check_run)
         check_run.finish()
         return
     for name in [args.entry] if args.entry else PINS["entries"]:

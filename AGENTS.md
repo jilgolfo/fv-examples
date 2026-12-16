@@ -54,3 +54,11 @@ python3 shared_proof_support/helper/global/replay.py --entry withdraw --target P
 Every property replay checks the three [Lean parameter tables](shared_proof_support/poseidon/Parameters.lean) against the staged Poseidon constants, including their grouping into partial rounds. The [hash agreement theorems](shared_proof_support/poseidon/Agreement.lean) compare the affine representation in the circuit proofs to the [direct field permutation](shared_proof_support/poseidon/Direct.lean) on arbitrary arguments. Run this check alone with `--target poseidon`.
 
 Use `--target all` for both translations, both satisfiability proofs and every property. A checked negation counts as a successful replay of a disproven claim. Use the scoped command for the proof under review. Reserve `--target all --clean` for final verification.
+
+For the complete clean replay, run the following command at the checkout root.
+
+```sh
+python3 shared_proof_support/helper/global/replay.py --target all --clean
+```
+
+This uses a fresh directory in `.agent/v001/runs`. It checks the shared imports once, then checks the two entry suites concurrently with separate kernel queries. Nargo commands take turns using the staged workspace. Expect two `certificate ok` results and a final `PASS` with 176 distinct declarations, 98 modules built and zero project modules reused. The printed `checked.json` records the result for each full declaration name.
