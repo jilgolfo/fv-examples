@@ -28,8 +28,10 @@ An agent wrote this record. No person confirmed a decision unless its row says s
 
 ## 3. Left out of the ideal specification
 
-Pending.
+| ID | Row | Ideal clause | Clause that the circuit meets | What an attacker is free to do | Cause | Evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| W-all | [P-shared.1](PROPOSITIONS.md) | $`R\Rightarrow S`$ | Verified for the rate cap, floor fee and exact remainder under D1 and D2. | nothing | nothing left out | [claim4](../proofs/property_4/theorem_4.lean#L11) |
 
 ## 4. Corrections of this specification
 
-Pending.
+None.

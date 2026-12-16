@@ -21,8 +21,14 @@ None.
 
 ## 3. Left out of the ideal specification
 
-Pending.
+The [sample and owner clause](../../../docs/specification.md#L35-L41) agree in [honest](../proofs/property_1/Facts.lean#L9). [endpoint](../proofs/property_1/Facts.lean#L11) and [first](../proofs/property_1/Facts.lean#L13) check both endpoints at limit 3. [inclusive](../proofs/property_1/Facts.lean#L15) proves only an inclusive upper bound. On valid inputs, [commonRange](../proofs/property_1/Facts.lean#L18) proves success exactly for nonzero slots. At limit zero the two circuit guards cannot both hold.
+
+| ID | Row | Ideal clause | Clause that the circuit meets | What an attacker is free to do | Cause | Evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| W1 | [P1.1](PROPOSITIONS.md) | [Slot membership](SPECIFICATION.md#p-1) $`R(x,w)\Rightarrow (b\lt a)`$ | The upper bound is inclusive. | The upper bound includes the limit. Slot 3 succeeds for limit 3. | refuted | [claim1](../proofs/property_1/theorem_1.lean#L11) · [inclusive](../proofs/property_1/Facts.lean#L15) |
+| W2 | [Q1.1](PROPOSITIONS.md) | [Slot membership](SPECIFICATION.md#q-1) $`S(x,w)\Rightarrow (R(x,w))`$ | Valid nonzero slots succeed. | The lower bound excludes slot zero even for limit 3. | refuted | [claim2](../proofs/property_2/theorem_2.lean#L11) · [commonRange](../proofs/property_1/Facts.lean#L18) |
+| W-all | [P1.1](PROPOSITIONS.md) | $`R\Rightarrow S`$ | Disproven. The circuit accepts slots 1 through the limit inclusive. | The upper bound includes the limit. Slot 3 succeeds for limit 3. | refuted | [claim1](../proofs/property_1/theorem_1.lean#L11) · [inclusive](../proofs/property_1/Facts.lean#L15) |
 
 ## 4. Corrections of this specification
 
-Pending.
+None.

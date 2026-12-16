@@ -23,8 +23,12 @@ None.
 
 ## 3. Left out of the ideal specification
 
-Pending.
+| ID | Row | Ideal clause | Clause that the circuit meets | What an attacker is free to do | Cause | Evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| W1 | [Q1.1](PROPOSITIONS.md) | [Distinct notes](SPECIFICATION.md#q-1) $`S(x,w)\Rightarrow (a\lt b)`$ | Valid increasing pairs succeed. | Strict order rejects distinct notes 5 and 3 with total 8. | refuted | [claim4](../proofs/property_4/theorem_4.lean#L11) · [ordered](../proofs/property_1/Facts.lean#L9) |
+| W2 | [Q-shared.1](PROPOSITIONS.md) | [Joint execution](SPECIFICATION.md#q-2) $`S(x,w)\Rightarrow R(x,w)`$ | Valid increasing pairs succeed. | Strict order rejects distinct notes 5 and 3 with total 8. | refuted | [claim6](../proofs/property_6/theorem_6.lean#L11) · [ordered](../proofs/property_1/Facts.lean#L9) |
+| W-all | [P-shared.1](PROPOSITIONS.md) | $`R\Rightarrow S`$ | Verified for distinctness and the field sum. | nothing | nothing left out | [claim3](../proofs/property_3/theorem_3.lean#L11) |
 
 ## 4. Corrections of this specification
 
-Pending.
+None.

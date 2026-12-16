@@ -21,8 +21,10 @@ None.
 
 ## 3. Left out of the ideal specification
 
-Pending.
+| ID | Row | Ideal clause | Clause that the circuit meets | What an attacker is free to do | Cause | Evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| W-all | [P1.1](PROPOSITIONS.md) | $`R\Rightarrow S`$ | Verified for membership among all four entries. | nothing | nothing left out | [claim1](../proofs/property_1/theorem_1.lean#L11) |
 
 ## 4. Corrections of this specification
 
-Pending.
+None.

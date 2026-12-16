@@ -25,8 +25,14 @@ None.
 
 ## 3. Left out of the ideal specification
 
-Pending.
+The [sample and owner clause](../../../docs/specification.md#L27-L33) agree in [honest](../proofs/property_1/Facts.lean#L10). [branches](../proofs/property_1/Facts.lean#L15) proves both guarded payouts. The field expression leaves the original selector unrestricted. [third](../proofs/property_1/Facts.lean#L20) establishes acceptance of (5, 9, 2, 13) and excludes every binary opening for this public payout. [pay](../proofs/property_1/Facts.lean#L28) covers all valid selectors.
+
+| ID | Row | Ideal clause | Clause that the circuit meets | What an attacker is free to do | Cause | Evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| W1 | [P1.1](PROPOSITIONS.md) | [Selector domain](SPECIFICATION.md#p-1) $`R(x,w)\Rightarrow (d\in\{0,1\})`$ | No selector-domain guarantee. Both conditional payouts still hold. | The selector lacks a bit check. Selector 2 pays 13 from offers 5 and 9. | refuted | [claim1](../proofs/property_1/theorem_1.lean#L11) · [branches](../proofs/property_1/Facts.lean#L15) |
+| W2 | [P-shared.1](PROPOSITIONS.md) | [Joint guarantee](SPECIFICATION.md#p-3) $`R(x,w)\Rightarrow S(x,w)`$ | No selector-domain guarantee. Both conditional payouts still hold. | The selector lacks a bit check. Selector 2 pays 13 from offers 5 and 9. | refuted | [claim4](../proofs/property_4/theorem_4.lean#L11) · [branches](../proofs/property_1/Facts.lean#L15) |
+| W-all | [P-shared.1](PROPOSITIONS.md) | $`R\Rightarrow S`$ | Disproven. Both selector branches hold, but a third payout is possible. | The selector lacks a bit check. Selector 2 pays 13 from offers 5 and 9. | refuted | [claim4](../proofs/property_4/theorem_4.lean#L11) · [branches](../proofs/property_1/Facts.lean#L15) |
 
 ## 4. Corrections of this specification
 
-Pending.
+None.
