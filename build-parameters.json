@@ -218,7 +218,11 @@
             "claim": "S(x,w)\\Rightarrow f\\le a\\land a\\lt c",
             "theorem": "crates/bid_range/proofs/property_4/theorem_4.lean",
             "trust": "crates/bid_range/proofs/property_4/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified",
+            "declaration": "Bid.comparisons",
+            "line": 10,
+            "axioms": [],
+            "replay": "bash helper/global/check.sh bid_range 4"
           },
           "Q-shared.1": {
             "file_id": 5,
@@ -226,7 +230,15 @@
             "claim": "S(x,w)\\Rightarrow R(x,w)",
             "theorem": "crates/bid_range/proofs/property_5/theorem_5.lean",
             "trust": "crates/bid_range/proofs/property_5/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified",
+            "declaration": "Bid.completeness",
+            "line": 11,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "replay": "bash helper/global/check.sh bid_range 5"
           }
         },
         "price_band": {
@@ -351,7 +363,11 @@
             "claim": "S(x,w)\\Rightarrow b\\le B",
             "theorem": "crates/price_band/proofs/property_8/theorem_8.lean",
             "trust": "crates/price_band/proofs/property_8/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified",
+            "declaration": "Price.rateCheck",
+            "line": 10,
+            "axioms": [],
+            "replay": "bash helper/global/check.sh price_band 8"
           },
           "Q2.1": {
             "file_id": 9,
@@ -359,7 +375,11 @@
             "claim": "S(x,w)\\Rightarrow d\\lt B\\land rb=mB+d",
             "theorem": "crates/price_band/proofs/property_9/theorem_9.lean",
             "trust": "crates/price_band/proofs/property_9/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified",
+            "declaration": "Price.divisionCheck",
+            "line": 10,
+            "axioms": [],
+            "replay": "bash helper/global/check.sh price_band 9"
           },
           "Q2.2": {
             "file_id": 10,
@@ -367,7 +387,14 @@
             "claim": "S(x,w)\\Rightarrow m\\le r\\land r\\le a+m\\land a\\lt r+m",
             "theorem": "crates/price_band/proofs/property_10/theorem_10.lean",
             "trust": "crates/price_band/proofs/property_10/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified",
+            "declaration": "Price.bandCheck",
+            "line": 10,
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "replay": "bash helper/global/check.sh price_band 10"
           },
           "Q3.1": {
             "file_id": 11,
@@ -375,7 +402,11 @@
             "claim": "S(x,w)\\Rightarrow a=sh",
             "theorem": "crates/price_band/proofs/property_11/theorem_11.lean",
             "trust": "crates/price_band/proofs/property_11/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified",
+            "declaration": "Price.gridCheck",
+            "line": 10,
+            "axioms": [],
+            "replay": "bash helper/global/check.sh price_band 11"
           },
           "Q-shared.1": {
             "file_id": 12,
@@ -383,7 +414,15 @@
             "claim": "S(x,w)\\Rightarrow R(x,w)",
             "theorem": "crates/price_band/proofs/property_12/theorem_12.lean",
             "trust": "crates/price_band/proofs/property_12/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified",
+            "declaration": "Price.completeness",
+            "line": 14,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "replay": "bash helper/global/check.sh price_band 12"
           }
         }
       },
@@ -397,10 +436,10 @@
             "disproven": 2
           },
           "completeness": {
-            "pending": 2,
+            "pending": 0,
             "partially verified": 0,
             "verified (logical assumptions)": 0,
-            "verified": 0,
+            "verified": 2,
             "disproven": 0
           }
         },
@@ -413,10 +452,10 @@
             "disproven": 3
           },
           "completeness": {
-            "pending": 5,
+            "pending": 0,
             "partially verified": 0,
             "verified (logical assumptions)": 0,
-            "verified": 0,
+            "verified": 5,
             "disproven": 0
           }
         }
