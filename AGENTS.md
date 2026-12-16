@@ -51,4 +51,6 @@ python3 shared_proof_support/helper/global/replay.py --entry signal --target pro
 python3 shared_proof_support/helper/global/replay.py --entry withdraw --target P1.1
 ```
 
-The replay checks the three [Lean parameter tables](shared_proof_support/poseidon/Parameters.lean) against the staged Poseidon constants, including their grouping into partial rounds. Use `--target all` for both translations, both satisfiability proofs and every property. This requires a checked result for every row. Use the scoped command for the proof under review. Reserve `--target all --clean` for final verification.
+Every property replay checks the three [Lean parameter tables](shared_proof_support/poseidon/Parameters.lean) against the staged Poseidon constants, including their grouping into partial rounds. The [hash agreement theorems](shared_proof_support/poseidon/Agreement.lean) compare the affine representation in the circuit proofs to the [direct field permutation](shared_proof_support/poseidon/Direct.lean) on arbitrary arguments. Run this check alone with `--target poseidon`.
+
+Use `--target all` for both translations, both satisfiability proofs and every property. A checked negation counts as a successful replay of a disproven claim. Use the scoped command for the proof under review. Reserve `--target all --clean` for final verification.

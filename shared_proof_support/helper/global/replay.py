@@ -232,15 +232,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--entry", choices=list(PINS["entries"]))
     parser.add_argument("--target", default="all",
-                        help="all, translation, satisfiability, a row ID or property_<number>")
+                        help="all, translation, satisfiability, poseidon, a row ID or property_<number>")
     parser.add_argument("--clean", action="store_true", help="use a new empty module and receipt directory")
     args = parser.parse_args()
-    single = args.target not in ("translation", "satisfiability", "all")
+    single = args.target not in ("translation", "satisfiability", "poseidon", "all")
     if single and not args.entry:
         parser.error("Choose --entry for a single property")
     check_run = Check(setup(), args.clean)
-    if args.target == "all" or single:
+    if args.target in ("all", "poseidon") or single:
         compare_poseidon()
+        ref = PINS["poseidon_reference"]
+        check_run.build(ref["module"])
+        check_run.inventory(ref["module"], ref["kernel"])
+    if args.target == "poseidon":
+        check_run.finish()
+        return
     for name in [args.entry] if args.entry else PINS["entries"]:
         rows = PINS["properties"][name]
         selected = [(key, r) for key, r in rows.items()
