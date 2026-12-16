@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Regenerate the Noir artifacts and check their Lean certificates and proofs."""
 import argparse
+import gzip
 import hashlib
 import json
 import os
 from pathlib import Path
 import re
+import shutil
 import tempfile
 
 import stage
@@ -127,6 +129,42 @@ class Check:
         self.inventory(a["abi_module"], a["kernel"])
         return inner
 
+    def witness(self, name, inner, rec):
+        e = PINS["entries"][name]
+        a = e["artifact"]
+        module = rec["module"]
+        check(rec["input"], rec["input_sha256"])
+        check(source(module), rec["source_sha256"])
+        data = inner.parent / module
+        data.mkdir(exist_ok=True)
+        assignment = data / "witness.bin"
+        generated = data / "Witness.lean"
+        stamp = self.receipts / (module + "-candidate.json")
+        key = digest([self.toolkey, a["inner_sha256"], rec])
+        if (stamp.exists() and json.loads(stamp.read_bytes()) == key
+                and assignment.exists() and sha(assignment) == rec["witness_sha256"]
+                and generated.exists() and sha(generated) == rec["source_sha256"]):
+            print("Reuse witness for", module, flush=True)
+        else:
+            shutil.copyfile(rec["input"], stage.STAGE / e["package"] / "Prover.toml")
+            stage.nargo("execute", "--package", name, name)
+            target = stage.STAGE / "target"
+            run(self.scripts / "extract-inner.sh", target / (name + ".json"), data / "executed.bin")
+            check(data / "executed.bin", a["inner_sha256"])
+            assignment.write_bytes(gzip.decompress((target / (name + ".gz")).read_bytes()))
+            check(assignment, rec["witness_sha256"])
+            run(self.binary, "check", inner, assignment)
+            run(self.binary, "witness", inner, assignment, a["cert_module"], module, generated)
+            check(generated, rec["source_sha256"])
+            stamp.write_text(json.dumps(key))
+        self.build(module)
+
+    def proof(self, name, inner, proof):
+        for rec in proof.get("witnesses", []):
+            self.witness(name, inner, rec)
+        self.build(proof["module"])
+        self.inventory(proof["module"], proof["kernel"])
+
     def inventory(self, mod, expected):
         for decl in expected:
             require(re.fullmatch(r"[a-zA-Z0-9_'.]+", decl), "Malformed declaration name")
@@ -160,12 +198,14 @@ run_cmd do
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--entry", choices=list(PINS["entries"]))
-    parser.add_argument("--target", default="translation", choices=["translation"])
+    parser.add_argument("--target", default="translation", choices=["translation", "satisfiability"])
     parser.add_argument("--clean", action="store_true", help="use a new empty module and receipt directory")
     args = parser.parse_args()
     check_run = Check(setup(), args.clean)
     for name in [args.entry] if args.entry else PINS["entries"]:
-        check_run.translate(name)
+        inner = check_run.translate(name)
+        if args.target == "satisfiability":
+            check_run.proof(name, inner, PINS["entries"][name]["satisfiability"])
     check_run.finish()
 
 

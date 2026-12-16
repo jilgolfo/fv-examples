@@ -33,4 +33,14 @@ python3 shared_proof_support/helper/global/replay.py --entry withdraw --target t
 
 The [staging helper](shared_proof_support/helper/global/stage.py) validates pristine files, applies each diff with zero fuzz and compares the results with the patched copies. It exposes the staged workspace through temporary symlinks under `/tmp` to keep Nargo from selecting the parent manifest. Source staging, generated files, compiled modules and receipts live under `.agent/v001/`. The [replay helper](shared_proof_support/helper/global/replay.py) checks inner bytecode and ABI independently of the temporary paths in JSON. It compares regenerated certificates with tracked files, verifies each against the artifact, builds imported modules in order and compares `Lean.collectAxioms` with the build record. A matching receipt allows reuse. A new translation prints `certificate ok`. A completed check ends in `PASS`. A mismatch or failed proof exits nonzero.
 
+Check one satisfiability proof or both, including the selected translations.
+
+```sh
+python3 shared_proof_support/helper/global/replay.py --entry signal --target satisfiability
+python3 shared_proof_support/helper/global/replay.py --entry withdraw --target satisfiability
+python3 shared_proof_support/helper/global/replay.py --target satisfiability
+```
+
+Each proof uses its own `helper/global/Prover.toml`. Replay checks the executed bytecode, witness bytes, generated witness module and Lean declarations. With both entries selected, expect 40 checked declarations including the translations.
+
 Use the scoped command for the proof under review. Reserve a clean full replay for final verification.

@@ -157,6 +157,103 @@
             "certificate_check": "passed",
             "abi_check": "passed",
             "first_json_sha256": "daa659a24549d0100c9ef20ec34e8ef0b99a95478746ed4cb857ae917e7be28b"
+          },
+          "satisfiability": {
+            "status": "verified",
+            "assignment_side": "lower",
+            "fixed_assignments": {},
+            "input": {
+              "identity_secret": "42",
+              "user_message_limit": "4",
+              "message_id": "3",
+              "siblings": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10",
+                "11",
+                "12",
+                "13",
+                "14",
+                "15",
+                "16"
+              ],
+              "path_indices": [
+                "0",
+                "1",
+                "0",
+                "1",
+                "0",
+                "1",
+                "0",
+                "1",
+                "0",
+                "1",
+                "0",
+                "1",
+                "0",
+                "1",
+                "0",
+                "1"
+              ],
+              "x": "5",
+              "external_nullifier": "9"
+            },
+            "public_values": [
+              "5",
+              "9",
+              "1004306864391681753189263272787262970028195434614698487796012983806861937473",
+              "4844953359209095823312095360376737924554177132134053638040694060240371698047",
+              "17612663382449805652968327363833842302880379357985810172542019999683049541031"
+            ],
+            "witnesses": [
+              {
+                "input": "crates/signal/proofs/satisfiability/helper/global/Prover.toml",
+                "input_sha256": "a561e69284a1cefbb65dfb8dd5a56c879d55244f4b8fb4a0eb7a2fd3cf8af26c",
+                "module": "crates.signal.proofs.satisfiability.Witness",
+                "source_sha256": "266ec75fd94f971dc0638a64f2acc9b67b6fc12d7a6fa33fc3905337ca7a50ce",
+                "witness_sha256": "284325efc037f0d24681c766dd5c47152422e84e026dd040b0eeb4e2d3f58358"
+              }
+            ],
+            "theorem": "crates/signal/proofs/satisfiability/theorem.lean",
+            "declaration": "RLN.Signal.satisfiable",
+            "module": "crates.signal.proofs.satisfiability.theorem",
+            "trust": "crates/signal/proofs/satisfiability/TRUSTBOUNDARY.md",
+            "kernel": {
+              "RLN.Signal.satisfiable": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Sample.public_fixed": [
+                "propext"
+              ],
+              "RLN.Signal.Sample.private_fixed": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Sample.valid": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.signal.proofs.satisfiability.Witness.accepted": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.signal.proofs.satisfiability.Witness.publicInputs_eq": [
+                "propext"
+              ],
+              "crates.signal.proofs.satisfiability.Witness.acceptsPublic": [
+                "propext",
+                "Quot.sound"
+              ]
+            },
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target satisfiability"
           }
         },
         "withdraw": {
@@ -254,6 +351,60 @@
             "certificate_check": "passed",
             "abi_check": "passed",
             "first_json_sha256": "a3107a99b156668ae9dbe9a9f392625f46f8e970bea879d44f5230c19a55ac2c"
+          },
+          "satisfiability": {
+            "status": "verified",
+            "assignment_side": "lower",
+            "fixed_assignments": {},
+            "input": {
+              "identity_secret": "42",
+              "_address": "1234"
+            },
+            "public_values": [
+              "1234",
+              "12326503012965816391338144612242952408728683609716147019497703475006801258307"
+            ],
+            "witnesses": [
+              {
+                "input": "crates/withdraw/proofs/satisfiability/helper/global/Prover.toml",
+                "input_sha256": "5e0fc43ddaa3736dcc32801f32a5853584f8a454f80863bdb09e2c0ec570c156",
+                "module": "crates.withdraw.proofs.satisfiability.Witness",
+                "source_sha256": "5a28c1302b8dac981966b654f750151df29b07dd4ab2889fa86faf98a481369b",
+                "witness_sha256": "aaa4f23d87499755a8aa21b6f940c52e02f0ada794b3aa4d75836deaea0de551"
+              }
+            ],
+            "theorem": "crates/withdraw/proofs/satisfiability/theorem.lean",
+            "declaration": "RLN.Withdraw.satisfiable",
+            "module": "crates.withdraw.proofs.satisfiability.theorem",
+            "trust": "crates/withdraw/proofs/satisfiability/TRUSTBOUNDARY.md",
+            "kernel": {
+              "RLN.Withdraw.satisfiable": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.Sample.public_fixed": [
+                "propext"
+              ],
+              "RLN.Withdraw.Sample.private_fixed": [
+                "propext"
+              ],
+              "RLN.Withdraw.Sample.valid": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.withdraw.proofs.satisfiability.Witness.accepted": [
+                "propext",
+                "Quot.sound"
+              ],
+              "crates.withdraw.proofs.satisfiability.Witness.publicInputs_eq": [
+                "propext"
+              ],
+              "crates.withdraw.proofs.satisfiability.Witness.acceptsPublic": [
+                "propext",
+                "Quot.sound"
+              ]
+            },
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry withdraw --target satisfiability"
           }
         }
       },
