@@ -1,5 +1,5 @@
 import crates.signal.proofs.property_3.Counterexample
-
+import crates.signal.proofs.property_5.Residues
 /-!
 P3.1 · Soundness refutation
 ¬ ∀ v w, R .upper v w → w.messageId.val < B.
@@ -18,5 +18,13 @@ theorem idWidth_refuted :
 theorem idWidth_of_limitWidth_and_order (w : Private)
     (hL : w.userMessageLimit.val < B) (ho : w.messageId.val < w.userMessageLimit.val) :
     w.messageId.val < B := Nat.lt_trans ho hL
+
+/-- W2. The effective ID leaves room for a strictly greater 32-bit limit.
+It is strictly below the full limit too. No original width is assumed. -/
+theorem id_residue (v : Public) (w : Private) (h : R .upper v w) :
+    w.messageId.val % B + 1 < B ∧ w.messageId.val % B < w.userMessageLimit.val := by
+  have ho := ordered_residues v w h
+  have hb := Nat.mod_lt w.userMessageLimit.val (by decide : 0 < B)
+  exact ⟨by omega, below_full_limit v w h⟩
 
 end RLN.Signal
