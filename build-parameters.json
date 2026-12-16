@@ -1164,6 +1164,11 @@
                 "step": 2,
                 "status": "disproven",
                 "reason": "The commitment equation holds for the example but the recipient exceeds 160 bits. The conjunction therefore fails."
+              },
+              {
+                "step": 4,
+                "status": "disproven",
+                "reason": "The public field is preserved. Both sides are equivalent to the commitment equation for every address."
               }
             ],
             "module": "crates.withdraw.proofs.property_4.theorem_4",
@@ -1200,6 +1205,16 @@
               "crates.withdraw.proofs.property_1.Witness.acceptsPublic": [
                 "propext",
                 "Quot.sound"
+              ],
+              "RLN.Withdraw.withdrawal_sound": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.withdrawal_exact": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
               ]
             },
             "witnesses": [
@@ -1223,7 +1238,9 @@
             "review": "The strict conjunction includes D2. The supplied reference describes a recipient field without a bit constraint.",
             "priority": 1,
             "logical_assumptions": [],
-            "replay": "python3 shared_proof_support/helper/global/replay.py --entry withdraw --target P-shared.2"
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry withdraw --target P-shared.2",
+            "qualification": "<br>With the D2 bound removed, the field-only specification is exact on both sides.",
+            "supplement": "RLN.Withdraw.withdrawal_sound"
           },
           "Q1.1": {
             "file_id": 5,
@@ -1231,7 +1248,46 @@
             "claim": "For every specification-valid ABI pair, construct a lower-accepted extension. Carry the recipient unchanged into the first public slot of an accepted extension.",
             "theorem": "crates/withdraw/proofs/property_5/theorem_5.lean",
             "trust": "crates/withdraw/proofs/property_5/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified",
+            "history": [
+              {
+                "step": 0,
+                "status": "pending",
+                "reason": "Initial assignment-level claim"
+              },
+              {
+                "step": 4,
+                "status": "verified",
+                "reason": "Project the recipient wire from the joint lower execution."
+              }
+            ],
+            "module": "crates.withdraw.proofs.property_5.theorem_5",
+            "declaration": "RLN.Withdraw.recipient_complete",
+            "line": 12,
+            "kernel": {
+              "RLN.Withdraw.recipient_complete": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.realize": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.construct": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.execute": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "logical_assumptions": [],
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry withdraw --target Q1.1"
           },
           "Q2.1": {
             "file_id": 6,
@@ -1239,7 +1295,46 @@
             "claim": "For every specification-valid ABI pair, construct a lower-accepted extension. Execute the unary hash on the secret and return the specified commitment for any permitted address.",
             "theorem": "crates/withdraw/proofs/property_6/theorem_6.lean",
             "trust": "crates/withdraw/proofs/property_6/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified",
+            "history": [
+              {
+                "step": 0,
+                "status": "pending",
+                "reason": "Initial assignment-level claim"
+              },
+              {
+                "step": 4,
+                "status": "verified",
+                "reason": "Realize the entire unary block with the specified secret and return."
+              }
+            ],
+            "module": "crates.withdraw.proofs.property_6.theorem_6",
+            "declaration": "RLN.Withdraw.commitment_complete",
+            "line": 12,
+            "kernel": {
+              "RLN.Withdraw.commitment_complete": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.realize": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.construct": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Withdraw.execute": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "logical_assumptions": [],
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry withdraw --target Q2.1"
           },
           "Q-shared.1": {
             "file_id": 7,
@@ -1290,10 +1385,10 @@
             "disproven": 2
           },
           "completeness": {
-            "pending": 3,
+            "pending": 1,
             "partially verified": 0,
             "verified (logical assumptions)": 0,
-            "verified": 0,
+            "verified": 2,
             "disproven": 0
           }
         }
