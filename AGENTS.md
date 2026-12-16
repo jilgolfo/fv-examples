@@ -14,6 +14,6 @@ Check availability and compare the installed versions with those pins before rep
 
 ## Replay
 
-Run `bash helper/global/replay.sh bid_range price_band` to regenerate the unpatched packages, compare the emitted files, validate dependency pins and build their Lean definitions. No proof results are claimed at this stage.
+Run `bash helper/global/replay.sh bid_range price_band` to regenerate the unpatched packages, compare the emitted files, validate dependency pins and build their Lean definitions. Check a witness with `bash helper/global/check.sh bid_range satisfiability` or substitute `price_band`. A successful proof prints only the three standard Lean axioms.
 
 Use the scoped command for the proof under review. Reserve the clean full replay for final verification. Tracked sources and pinned dependencies must suffice in a new checkout. The replay may create ignored local directories under `.agent/` and `helper/local/`.

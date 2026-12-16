@@ -24,7 +24,6 @@
           "extraction": "crates/bid_range/transpile_lampe/bid_range-0.0.0/Extracted/Main.lean",
           "translation_replay": "bash helper/global/replay.sh bid_range",
           "translation": "compiled from unpatched sources, Lake build passed",
-          "proofs": "pending",
           "sha256": {
             "Nargo.toml": "677ec2a537c3e5ef0c94ec0329c65c5e10749106566f5d0728108b5de18affe2",
             "crates/bid_range/Nargo.toml": "ff564dd78b136e1e227d7b3dcb2c5c5d3dd1c0c4d5d3b9a744a0a977bc6c471d",
@@ -36,6 +35,26 @@
             "crates/bid_range/transpile_lampe/bid_range-0.0.0/Extracted/GeneratedTypes.lean": "b740b8b49ced8ddd8b1832c68d7e1540a2af7ca497fa414adc8bafb383f2ddbe",
             "crates/bid_range/transpile_lampe/bid_range-0.0.0/Extracted/Main.lean": "fe3c8e3d38a0b09108b0e31ca8fcc1ab3b95b2ff2e359d2fe1523194c42392e6",
             "crates/bid_range/transpile_lampe/bid_range-0.0.0/Extracted.lean": "f078a80a75590cbe81e8be51145467d1a5526e52b85312d16666e2ded02884a8"
+          },
+          "satisfiability": {
+            "status": "verified",
+            "declaration": "Bid.satisfiable",
+            "theorem": "crates/bid_range/proofs/satisfiability/theorem.lean",
+            "trust": "crates/bid_range/proofs/satisfiability/TRUSTBOUNDARY.md",
+            "witness": {
+              "floor": "100",
+              "cap": "200",
+              "bid": "150"
+            },
+            "fixed": {},
+            "environment": "bid_range-0.0.0.Main.env",
+            "specialization": "all Lampe primes including BN254",
+            "replay": "bash helper/global/check.sh bid_range satisfiability",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
           }
         },
         "price_band": {
@@ -52,7 +71,6 @@
           "extraction": "crates/price_band/transpile_lampe/price_band-0.0.0/Extracted/Main.lean",
           "translation_replay": "bash helper/global/replay.sh price_band",
           "translation": "compiled from unpatched sources, Lake build passed",
-          "proofs": "pending",
           "sha256": {
             "Nargo.toml": "677ec2a537c3e5ef0c94ec0329c65c5e10749106566f5d0728108b5de18affe2",
             "crates/price_band/Nargo.toml": "47d1d90d2605d0db760d37745729ff9fc7fe770c99eebca23862b402fa018082",
@@ -64,6 +82,30 @@
             "crates/price_band/transpile_lampe/price_band-0.0.0/Extracted/GeneratedTypes.lean": "b740b8b49ced8ddd8b1832c68d7e1540a2af7ca497fa414adc8bafb383f2ddbe",
             "crates/price_band/transpile_lampe/price_band-0.0.0/Extracted/Main.lean": "fb5bd910d0324bb44ba840737e9dbd818bf6765f91a584e00dd1c718aa500d2b",
             "crates/price_band/transpile_lampe/price_band-0.0.0/Extracted.lean": "f594b861fefe3e7399bdff78782e60f4105892e170961996b999bce27d40cf8e"
+          },
+          "satisfiability": {
+            "status": "verified",
+            "declaration": "Price.satisfiable",
+            "theorem": "crates/price_band/proofs/satisfiability/theorem.lean",
+            "trust": "crates/price_band/proofs/satisfiability/TRUSTBOUNDARY.md",
+            "witness": {
+              "reference": "10000",
+              "band_bps": "100",
+              "tick": "5",
+              "price": "10050",
+              "width": "100",
+              "rest": "0",
+              "steps": "2010"
+            },
+            "fixed": {},
+            "environment": "price_band-0.0.0.Main.env",
+            "specialization": "all Lampe primes including BN254",
+            "replay": "bash helper/global/check.sh price_band satisfiability",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
           }
         }
       },
