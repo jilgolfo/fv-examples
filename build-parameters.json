@@ -1285,6 +1285,23 @@
           "Verifier public input and key binding"
         ],
         "incremental": "Reused unpatched compiled entry modules and pinned runtime. Built shared steps once, both witness suites and the two property suites including affected consumers. Checked comparison lemmas separately."
+      },
+      "finalization": {
+        "result": "passed",
+        "checked_revision": "291c5caaad748427c642d79e32d56693a9a4806a",
+        "command": "bash helper/global/check.sh all",
+        "pins": "versions.v001.toolchain",
+        "inputs": "versions.v001.inventory.sha256",
+        "declarations": 74,
+        "proof_modules": 25,
+        "translations": 2,
+        "translation_declarations": 6,
+        "satisfiability": 2,
+        "property_roots": 17,
+        "support_declarations": 49,
+        "dependencies": "Reused the pinned extractor, Lampe, stdlib and locked Lake dependencies on Linux x86_64. Fresh translations and proof objects. Shared proof modules compiled once.",
+        "dispositions": "Two satisfiable entries, 12 verified rows and 5 refuted rows. Both complete and neither sound under the adopted interpretations.",
+        "kernel": "All inventoried axiom sets matched Lean.collectAxioms. No sorryAx."
       }
     }
   }
