@@ -1,12 +1,14 @@
 # Trust boundary for signal satisfiability
 
+[Proposition index](../../specification/PROPOSITIONS.md#proposition-index) · [Circuit specification](../../specification/SPECIFICATION.md#9-formal-relation)
+
 ## Claim
 
 Secret 42, limit 4, message ID 3, siblings 1 through 16 and alternating directions 0 and 1 give an accepted assignment for x-coordinate 5 and external nullifier 9. The public vector includes y, root and nullifier. The claim is that there exists one pair of full ABI vectors satisfying R(x,w) on the lower side. It says nothing about other witnesses or authorization by a live registry.
 
 ## Checked declaration
 
-[`RLN.Signal.satisfiable`](theorem.lean#L14-L15) has no hypotheses. [`Sample.valid`](Sample.lean#L32-L33) fixes both vectors in the [ABI relation](../../transpile_acir_lean/ABI.lean#L49-L50). No values were required in advance. Nargo 1.0.0 solved the [fixture](helper/global/Prover.toml) on the same staged sources. Both executable replays succeeded. Lean independently checked [every group](Witness.lean#L5348-L5420) and [the public vector](Witness.lean#L5423-L5431) against the certified program. The 21 calls to unconstrained code supply candidate wires. Only constraints on their outputs enter the proof.
+[`RLN.Signal.satisfiable`](theorem.lean#L14-L15) has no hypotheses. [`Sample.valid`](Sample.lean#L32-L33) fixes both vectors in the [ABI relation](../../transpile_acir_lean/ABI.lean#L49-L50). No values were required in advance. Nargo 1.0.0 solved the [fixture](helper/global/Prover.toml) on the same staged sources. The [executable replay](../../../../shared_proof_support/helper/global/replay.py#L153-L184) reported acceptance on both sides. Lean independently checked [every group](Witness.lean#L5348-L5420) and [the public vector](Witness.lean#L5423-L5431) against the certified program. The 21 calls to unconstrained code supply candidate wires. Only constraints on their outputs enter the proof.
 
 ## Case analysis
 
@@ -20,7 +22,7 @@ Secret 42, limit 4, message ID 3, siblings 1 through 16 and alternating directio
 
 - **Protocol use** · [unresolved]
 
-  The registry must recognize the root and the application must authenticate the signal and epoch inputs before treating a sample as a message from a member. No registry or signal caller is present in the selected tree. This obligation applies only to downstream use. The Lean existence result has no external premise.
+  The registry must recognize the root and the application must authenticate the signal and epoch inputs before treating a sample as a message from a member. No registry or signal caller is present in the selected tree. This obligation applies only to downstream use. The Lean existence result has no external premise. See the [conditions and sources](../../specification/SPECIFICATION.md#12-external-verification-requirements).
 
 <details>
 <summary>Compiler assumptions</summary>
@@ -34,7 +36,12 @@ Secret 42, limit 4, message ID 3, siblings 1 through 16 and alternating directio
 <details>
 <summary>Lean standard assumptions</summary>
 
-[Replay](../../../../AGENTS.md#replay) compares `Lean.collectAxioms` with the [recorded inventories](../../../../build-parameters.json). This agent review accepts the two standard axioms below. Kernel correctness remains an assumption.
+[Replay](../../../../AGENTS.md#replay) compares `Lean.collectAxioms` with the [recorded inventories](../../../../build-parameters.json). This agent review accepts the two standard axioms below. [Kernel correctness](https://github.com/jilgolfo/acir-lean/blob/9d9d4c69bcb58d050d2348526a6c6f3774320397/TRUST.md#L80) remains an assumption.
+
+| Exact transitive axioms | Checked declarations |
+| --- | --- |
+| `propext`, `Quot.sound` | [`RLN.Signal.satisfiable`](theorem.lean#L14)<br>[`RLN.Signal.Sample.private_fixed`](Sample.lean#L21)<br>[`RLN.Signal.Sample.valid`](Sample.lean#L32)<br>[`crates.signal.proofs.satisfiability.Witness.accepted`](Witness.lean#L5418)<br>[`crates.signal.proofs.satisfiability.Witness.acceptsPublic`](Witness.lean#L5430) |
+| `propext` | [`RLN.Signal.Sample.public_fixed`](Sample.lean#L20)<br>[`crates.signal.proofs.satisfiability.Witness.publicInputs_eq`](Witness.lean#L5426) |
 
 - [`propext`](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Core.lean#L1612) · [resolved]
 

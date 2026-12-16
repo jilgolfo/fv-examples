@@ -20,42 +20,65 @@ $`R^{\mathrm{upper}}(x,w)\Rightarrow [a]\lt 2^{160}`$
 
 **A public recipient above 160 bits passes.** The recipient 2¹⁶⁰ + 1234 gives the same secret and commitment as the honest instance with recipient 1234. Only the canonical encoding fails.
 
-The [withdrawal entry](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/withdraw/src/main.nr#L3-L8) takes a public field and hashes only the secret. No range test enforces [D2](../../specification/SPEC_DECISIONS.md#2-gap-decisions). The [protocol text](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/60f94e5e068073fac8c7e9b803680f34f737012a/src/formal_spec.md#L99-L110) describes a field denoting an ETH recipient without a bit rule. The [patch](../../patches/src/main_patch.nr#L4-L13) changes the hash import, leaving the operand and recipient untouched. The [certificate](../../transpile_acir_lean/Cert.lean#L349-L354) and [ABI](../../transpile_acir_lean/ABI.lean#L24-L29) retain the address as a public slot. Two assignments with different public values do not demonstrate changing the recipient of an existing proof or transaction.
+The [withdrawal entry](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/withdraw/src/main.nr#L3-L8) takes a public field and hashes only the secret. No range test enforces [D2](../../specification/SPEC_DECISIONS.md#2-gap-decisions). The [protocol text](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/60f94e5e068073fac8c7e9b803680f34f737012a/src/formal_spec.md#L99-L110) describes a field denoting an ETH recipient without a bit rule. The [patch](../../patches/src/main_patch.nr#L4-L13) changes the hash import, leaving the operand and recipient untouched. The [certificate](../../transpile_acir_lean/Cert.lean#L349-L354) and [ABI](../../transpile_acir_lean/ABI.lean#L24-L29) retain the address as a public slot. [All 330 constraints](../property_2/Block.lean#L42-L52) form the unary hash. [Arbitrary replacement](../property_3/theorem_3.lean#L13) gives an extension for any recipient. Two assignments with different public values do not demonstrate changing the recipient of an existing proof or transaction.
 
-The [input](../property_1/helper/global/Prover.toml) changes one supplied coordinate from the [honest case](../satisfiability/helper/global/Prover.toml). Nargo produced the [witness](../property_1/Witness.lean#L131). Both executable checks passed. Lean checked [acceptance and the relevant predicates](../property_1/Counterexample.lean#L21-L30) on that same assignment. This refutes the original claim. The width violation is visible in the public field itself. There is no claim about how a deployed application would handle it.
+The [input](../property_1/helper/global/Prover.toml) changes one supplied coordinate from the [honest case](../satisfiability/helper/global/Prover.toml). Nargo produced the [witness](../property_1/Witness.lean#L131). The [executor replay](../../../../shared_proof_support/helper/global/replay.py#L153-L184) reported both sides accepted. Lean checked [acceptance and the relevant predicates](../property_1/Counterexample.lean#L21-L30) on that same assignment. This refutes the original claim. The width violation is visible in the public field itself. There is no claim about how a deployed application would handle it.
 
 **What follows from acceptance.** [`recipient_public`](../property_1/theorem_1.lean#L19) proves that the complete field occupies the first public slot, with the commitment in the second. Its only premise is acceptance on the upper side. The [decision log](../../specification/SPEC_DECISIONS.md#3-left-out-of-the-ideal-specification) keeps the original condition and the proved guarantee side by side.
 
 ## Circuit trust boundary
 
-The Lean negation and the weaker implication need no external premise. The following checks concern protocol use.
+No additional mathematical premise enters the checked negation or the upper-side implication for the weaker statement. The following checks apply to protocol use. No implementation of the external components is in the selected tree.
 
-- **Recipient handling** · [unresolved]
+- **Recipient and commitment** · [unresolved]
 
-  The application must check the public recipient against the intended payout, including the canonical encoding if D2 applies. The selected source includes no payout contract. See the [integration conditions](../../specification/SPECIFICATION.md#12-external-verification-requirements).
+  The verifier must check the [public pair](../../specification/SPECIFICATION.md#6-public-inputs) in order, compare the commitment to a live registration and bind the actual payout to that [recipient](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/60f94e5e068073fac8c7e9b803680f34f737012a/src/formal_spec.md#L99-L110). If [D2](../../specification/SPEC_DECISIONS.md#2-gap-decisions) applies, reject representatives outside the 160-bit interval before conversion.
+
+- **Registry policy** · [unresolved]
+
+  The contract must enforce the applicable [withdrawal or slashing rules](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/60f94e5e068073fac8c7e9b803680f34f737012a/src/smart_contract.md#L44-L56), including timing, fee and removal. The arithmetic result alone does not establish authorization or protection against front-running.
+
+See the [integration requirements](../../specification/SPECIFICATION.md#12-external-verification-requirements) for the entry.
 
 <details>
 <summary>Compiler assumptions</summary>
 
-- `A-BYTES`, `A-ENCODING`, `A-ABI` and `A-BACKEND` · [unresolved]
+No compiler-generated axiom occurs in the checked declarations. [`addressBound_refuted`](../property_1/theorem_1.lean#L12) concerns the [patched build](../../specification/SPECIFICATION.md#compatibility-patches). Transferring its result to the original source or a deployment requires the [correspondence checks](../../transpile_acir_lean/TRUSTBOUNDARY.md#circuit-trust-boundary).
 
-  The [lower witness](../property_1/Counterexample.lean#L21) uses the [certified program](../../transpile_acir_lean/TRUSTBOUNDARY.md#circuit-trust-boundary) and the [formal sides](https://github.com/jilgolfo/acir-lean/blob/9d9d4c69bcb58d050d2348526a6c6f3774320397/tool/Acir/Semantics.lean#L14-L33). Source equivalence, the compatibility changes and backend correspondence matter when transferring this result. The executor supplies data. No compiler-generated axioms were found.
+- [`A-BYTES` and `A-ENCODING`](https://github.com/jilgolfo/acir-lean/blob/9d9d4c69bcb58d050d2348526a6c6f3774320397/TRUST.md#L81-L82) · [unresolved]
+
+  The [relation](../../transpile_acir_lean/ABI.lean#L31-L32) uses the [certified program](../../transpile_acir_lean/Cert.lean#L362). Its checked encoding must be the one extracted and interpreted by the consumer.
+- [`A-ABI`](https://github.com/jilgolfo/acir-lean/blob/9d9d4c69bcb58d050d2348526a6c6f3774320397/TRUST.md#L85) · [unresolved]
+
+  The compiler and verifier must agree with the [input readers and public order](../../transpile_acir_lean/ABI.lean#L15-L29) for [the entry](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/withdraw/src/main.nr#L3-L8).
+- [`A-BACKEND`](https://github.com/jilgolfo/acir-lean/blob/9d9d4c69bcb58d050d2348526a6c6f3774320397/TRUST.md#L83-L89) · [unresolved]
+
+  The argument uses a lower counterexample and its lift to upper acceptance. To apply the [formal sides](https://github.com/jilgolfo/acir-lean/blob/9d9d4c69bcb58d050d2348526a6c6f3774320397/tool/Acir/Semantics.lean#L19-L31) to Barretenberg 6.0.0, backend acceptance must imply upper acceptance, and lower acceptance must suffice for backend acceptance. No deployed verifier was checked.
 
 </details>
 
 <details>
 <summary>Lean standard assumptions</summary>
 
-[Replay](../../../../AGENTS.md#replay) compares `Lean.collectAxioms` with the [recorded inventory](../../../../build-parameters.json). This agent review accepts the standard axioms used by the negation and its supplement. The following dependency paths show one route per axiom for each. The negation uses no choice.
+This agent review accepts the standard axioms below and assumes [kernel correctness](https://github.com/jilgolfo/acir-lean/blob/9d9d4c69bcb58d050d2348526a6c6f3774320397/TRUST.md#L80). The [replay check](../../../../shared_proof_support/helper/global/replay.py#L201-L222) compares `Lean.collectAxioms` with the [recorded inventory](../../../../build-parameters.json). The negation uses no choice. Each line of the table groups declarations with identical dependencies. The paths below show how each standard axiom enters the principal results.
 
-- [`propext`](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Core.lean#L1612) · [resolved]
+| Exact transitive axioms | Checked declarations |
+| --- | --- |
+| `propext`, `Quot.sound` | [`RLN.Withdraw.addressBound_refuted`](theorem_1.lean#L12)<br>[`RLN.Withdraw.LargeAddress.lower`](Counterexample.lean#L21)<br>[`RLN.Withdraw.LargeAddress.upper`](Counterexample.lean#L24)<br>[`RLN.Withdraw.LargeAddress.facts`](Counterexample.lean#L27)<br>[`RLN.Withdraw.honest`](../property_4/Honest.lean#L11)<br>[`crates.withdraw.proofs.property_1.Witness.accepted`](Witness.lean#L131)<br>[`crates.withdraw.proofs.property_1.Witness.acceptsPublic`](Witness.lean#L143) |
+| `propext` | [`crates.withdraw.proofs.property_1.Witness.publicInputs_eq`](Witness.lean#L139)<br>[`RLN.Withdraw.recipient_public`](theorem_1.lean#L19) |
 
-  [`addressBound_refuted`](../property_1/theorem_1.lean#L12) → `LargeAddress.upper` → `crates.withdraw.proofs.property_1.Witness.accepted` → `AcirLib.accepts_of_checkMain` → `AcirLib.accepts_of_checkMain._simp_1_2` → `propext`
+- [`propext`](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Core.lean#L1608-L1615) · [resolved]
 
-  [`recipient_public`](../property_1/theorem_1.lean#L19) → `Acir.Program.accepts` → `List.instGetElem?NatLtLength` → … → `Nat.bitwise_rec_lemma` → `Nat.div_lt_self` → `eq_false` → `propext`
+  Propositional extensionality lets the proof rewrite equivalent propositions.
+
+  [`addressBound_refuted`](theorem_1.lean#L12) → [`upper`](Counterexample.lean#L24) → [`accepted`](Witness.lean#L131) → [`AcirLib.accepts_of_checkMain`](https://github.com/jilgolfo/acir-lean/blob/9d9d4c69bcb58d050d2348526a6c6f3774320397/tool/AcirLib/Opcode.lean#L91-L100) → [`AcirLib.accepts_of_checkMain._simp_1_2`](https://github.com/jilgolfo/acir-lean/blob/9d9d4c69bcb58d050d2348526a6c6f3774320397/tool/AcirLib/Opcode.lean#L91-L100) → `propext`
+
+  [`recipient_public`](theorem_1.lean#L19) → `Acir.Program.accepts` → `List.instGetElem?NatLtLength` → `List.get!Internal` → `List.get!Internal._f` → … → `Nat.bitwise_rec_lemma` → `Nat.div_lt_self` → `eq_false` → `propext`
 
 - [`Quot.sound`](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Prelude.lean#L543-L592) · [resolved]
 
-  [`addressBound_refuted`](../property_1/theorem_1.lean#L12) → `LargeAddress.upper` → `crates.withdraw.proofs.property_1.Witness.accepted` → `AcirLib.accepts_of_checkMain` → `forall_congr` → `funext` → `Quot.sound`
+  Quotient soundness underlies function extensionality.
+
+  [`addressBound_refuted`](theorem_1.lean#L12) → [`upper`](Counterexample.lean#L24) → [`accepted`](Witness.lean#L131) → [`AcirLib.accepts_of_checkMain`](https://github.com/jilgolfo/acir-lean/blob/9d9d4c69bcb58d050d2348526a6c6f3774320397/tool/AcirLib/Opcode.lean#L91-L100) → `forall_congr` → [`funext`](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Prelude.lean#L578-L592) → `Quot.sound`
 
 </details>

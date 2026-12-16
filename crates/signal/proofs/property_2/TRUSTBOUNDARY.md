@@ -16,40 +16,63 @@ $`R^{\mathrm{upper}}(x,w)\Rightarrow r=r_{16},\ r_0=H_2(H_1(s),L)`$
 
 The [leaf](../property_2/Merkle.lean#L10) uses the unary hash of wire 0 and the full limit in wire 1. At all 16 levels the [memory reads](../property_1/Selector.lean#L56-L81) choose complementary positions. [Selection](../property_1/Selector.lean#L90) swaps exactly when the supplied direction equals one. [Induction through all levels](../property_2/Merkle.lean#L24-L44) gives wire 38, including for nonbinary directions. A computed root alone establishes no link to an authorized registry.
 
-[Opcode equality and execution equivalence](../property_8/Binding.lean#L55-L61) tie the proof to the [actual ABI relation](../../transpile_acir_lean/ABI.lean#L33-L50). The [source operation](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/main.nr#L15-L42) uses the [Poseidon convention](../../specification/SPECIFICATION.md#32-poseidon) from decision D1.
+[Opcode equality and execution equivalence](../property_8/Binding.lean#L55-L61) tie the proof to the [actual ABI relation](../../transpile_acir_lean/ABI.lean#L33-L50).
+
+The [caller](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/main.nr#L24-L29) and [loop](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/utils.nr#L5-L17) implement the [two leaf hashes](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/60f94e5e068073fac8c7e9b803680f34f737012a/src/formal_spec.md#L85-L89) and [path ordering](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/60f94e5e068073fac8c7e9b803680f34f737012a/src/formal_spec.md#L28-L35). The [patch](../../patches/src/utils_patch.nr#L10-L24) preserves the order for each equality outcome.
 
 ## Circuit trust boundary
 
-The theorem has no additional mathematical premise.
+No additional mathematical premise enters the checked implication. The following checks apply to protocol use. No implementation of the external components is in the selected tree.
 
-- **[Protocol use](../../specification/SPECIFICATION.md#12-external-verification-requirements)** · [unresolved]
+- **Membership** · [unresolved]
 
-  The application must authenticate the root, bind the message and context to the public pair and apply its nullifier policy. No caller or verifier evidence is in scope. These checks cannot substitute for binding the original private counter values to their domains.
+  The registrar must set the [stake-backed limit](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/60f94e5e068073fac8c7e9b803680f34f737012a/src/smart_contract.md#L35-L42) and maintain the [rate tree](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/60f94e5e068073fac8c7e9b803680f34f737012a/src/rln_in_details.md#L51-L62). The verifier must authenticate the returned root against the allowed set and account for [revocation](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/60f94e5e068073fac8c7e9b803680f34f737012a/src/smart_contract.md#L54-L56).
+
+See the [integration requirements](../../specification/SPECIFICATION.md#12-external-verification-requirements) for the entry.
 
 <details>
 <summary>Compiler assumptions</summary>
 
-- `A-BYTES`, `A-ENCODING`, `A-ABI` and `A-BACKEND` · [unresolved]
+No compiler-generated axiom occurs in the checked declarations. [`root_sound`](../property_2/theorem_2.lean#L12) concerns the [patched build](../../specification/SPECIFICATION.md#compatibility-patches). Transferring its result to the original source or a deployment requires the [correspondence checks](../../transpile_acir_lean/TRUSTBOUNDARY.md#circuit-trust-boundary).
 
-  [`root_sound`](../property_2/theorem_2.lean#L12) uses the [certified program](../../transpile_acir_lean/TRUSTBOUNDARY.md#circuit-trust-boundary) and the [formal sides](https://github.com/jilgolfo/acir-lean/blob/9d9d4c69bcb58d050d2348526a6c6f3774320397/tool/Acir/Semantics.lean#L14-L33). Source equivalence, the compatibility changes and backend correspondence matter when transferring this result. No compiler-generated axioms were found.
+- [`A-BYTES` and `A-ENCODING`](https://github.com/jilgolfo/acir-lean/blob/9d9d4c69bcb58d050d2348526a6c6f3774320397/TRUST.md#L81-L82) · [unresolved]
+
+  The [relation](../../transpile_acir_lean/ABI.lean#L49-L50) uses the [certified program](../../transpile_acir_lean/Cert/P4.lean#L35). Its checked encoding must be the one extracted and interpreted by the consumer.
+- [`A-ABI`](https://github.com/jilgolfo/acir-lean/blob/9d9d4c69bcb58d050d2348526a6c6f3774320397/TRUST.md#L85) · [unresolved]
+
+  The compiler and verifier must agree with the [input readers and public order](../../transpile_acir_lean/ABI.lean#L22-L47) for [the entry](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/main.nr#L15-L42).
+- [`A-BACKEND`](https://github.com/jilgolfo/acir-lean/blob/9d9d4c69bcb58d050d2348526a6c6f3774320397/TRUST.md#L83-L89) · [unresolved]
+
+  The argument uses an upper premise. To apply the [formal sides](https://github.com/jilgolfo/acir-lean/blob/9d9d4c69bcb58d050d2348526a6c6f3774320397/tool/Acir/Semantics.lean#L19-L31) to Barretenberg 6.0.0, backend acceptance must imply upper acceptance, and lower acceptance must suffice for backend acceptance. No deployed verifier was checked.
 
 </details>
 
 <details>
 <summary>Lean standard assumptions</summary>
 
-[Replay](../../../../AGENTS.md#replay) compares `Lean.collectAxioms` with the [recorded inventory](../../../../build-parameters.json). This agent review accepts the standard axioms used by the theorem. The following dependency paths show one route per axiom.
+This agent review accepts the standard axioms below and assumes [kernel correctness](https://github.com/jilgolfo/acir-lean/blob/9d9d4c69bcb58d050d2348526a6c6f3774320397/TRUST.md#L80). The [replay check](../../../../shared_proof_support/helper/global/replay.py#L201-L222) compares `Lean.collectAxioms` with the [recorded inventory](../../../../build-parameters.json). Each line of the table groups declarations with identical dependencies. The paths below show how each standard axiom enters the principal results.
 
-- [`propext`](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Core.lean#L1612) · [resolved]
+| Exact transitive axioms | Checked declarations |
+| --- | --- |
+| `propext`, `Classical.choice`, `Quot.sound` | [`RLN.Signal.root_sound`](theorem_2.lean#L12)<br>[`RLN.Signal.root_output`](Merkle.lean#L44)<br>[`RLN.Signal.path_prefix`](Merkle.lean#L33)<br>[`RLN.Signal.branch_output`](Merkle.lean#L24)<br>[`RLN.Signal.pair_output`](Merkle.lean#L18)<br>[`RLN.Signal.leaf_output`](Merkle.lean#L10)<br>[`RLN.Signal.accepted_iff`](../property_8/Binding.lean#L58)<br>[`RLN.Signal.opcode_binding`](../property_8/Binding.lean#L55) |
+| `propext` | [`RLN.Poseidon.unary_ordered`](../../../../shared_proof_support/poseidon/Ordered.lean#L8)<br>[`RLN.Poseidon.binary_ordered`](../../../../shared_proof_support/poseidon/Ordered.lean#L9)<br>[`RLN.Poseidon.identityBlock_ok`](../../../../shared_proof_support/poseidon/Unary.lean#L353)<br>[`RLN.Poseidon.leafBlock_ok`](../../../../shared_proof_support/poseidon/Leaf.lean#L333)<br>[`RLN.Poseidon.pairBlock_ok`](../../../../shared_proof_support/poseidon/Pair.lean#L334)<br>[`RLN.Poseidon.rootBlock_ok`](../../../../shared_proof_support/poseidon/Pair.lean#L341) |
 
-  [`root_sound`](../property_2/theorem_2.lean#L12) → `accepted_iff` → `propext`
+- [`propext`](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Core.lean#L1608-L1615) · [resolved]
+
+  Propositional extensionality lets the proof rewrite equivalent propositions.
+
+  [`root_sound`](theorem_2.lean#L12) → [`accepted_iff`](../property_8/Binding.lean#L58) → `propext`
 
 - [`Quot.sound`](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Prelude.lean#L543-L592) · [resolved]
 
-  [`root_sound`](../property_2/theorem_2.lean#L12) → `accepted_iff` → `code_run` → `levels_run` → `forall_congr` → `funext` → `Quot.sound`
+  Quotient soundness underlies function extensionality.
 
-- [`Classical.choice`](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Prelude.lean#L865) · [resolved]
+  [`root_sound`](theorem_2.lean#L12) → [`accepted_iff`](../property_8/Binding.lean#L58) → `code_run` → `levels_run` → `forall_congr` → [`funext`](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Prelude.lean#L578-L592) → `Quot.sound`
 
-  [`root_sound`](../property_2/theorem_2.lean#L12) → `accepted_iff` → `code_run` → … → `combine_end._proof_1_1` → `Lean.Grind.of_eq_eq_true` → `Classical.propDecidable` → `Classical.choice`
+- [`Classical.choice`](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Prelude.lean#L844-L865) · [resolved]
+
+  Classical decidability uses choice, including in generated arithmetic and logical proof terms.
+
+  [`root_sound`](theorem_2.lean#L12) → [`accepted_iff`](../property_8/Binding.lean#L58) → `code_run` → `finish_run` → `combine_end` → `combine_end._proof_1_1` → `Lean.Grind.of_eq_eq_true` → [`Classical.propDecidable`](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Classical.lean#L81-L88) → `Classical.choice`
 
 </details>

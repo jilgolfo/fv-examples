@@ -20,48 +20,75 @@ $`R^{\mathrm{upper}}(x,w)\Rightarrow [m]\lt B`$
 
 **Message ID 2³² + 3 passes with limit 4.** Raising ID 3 by 2³² keeps the root, x-coordinate and external nullifier fixed. Lean checked that both the share and nullifier change. P3 and P5 fail together.
 
-The [entry](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/main.nr#L15-L40) accepts two full fields. The [comparison helper](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/utils.nr#L19-L24) casts both to `u32` and checks the resulting values. Neither the [patched caller](../../patches/src/main_patch.nr#L20-L46) nor the [patched helper](../../patches/src/utils_patch.nr#L26-L31) adds a bound on either original. The hash import and path index changes do not affect these casts. The [certified comparison](../../transpile_acir_lean/Cert/P3.lean#L1271-L1296) uses wires 4430 and 4436 after separate decompositions of 2 and 1. The [reference](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/60f94e5e068073fac8c7e9b803680f34f737012a/src/formal_spec.md#L41-L57) applies the width and strict order to the numbers themselves. The [limit in the leaf and ID in the share](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/main.nr#L24-L39) remain full fields. The commitment and nullifier calculations do not require that the original values fit the comparator width. The [opcode binding](../property_8/Binding.lean#L55-L61) and [two decompositions with the comparison](../property_5/Comparison.lean#L46) cover both calls and rule out relying on other constraints for the full check.
+The [entry](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/main.nr#L15-L40) accepts two full fields. The [comparison helper](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/utils.nr#L19-L24) casts both to `u32` and checks the resulting values. Neither the [patched caller](../../patches/src/main_patch.nr#L20-L46) nor the [patched helper](../../patches/src/utils_patch.nr#L26-L31) adds a bound on either original. The hash import and path index changes do not affect these casts. The [certified comparison](../../transpile_acir_lean/Cert/P3.lean#L1271-L1296) uses wires 4430 and 4436 after separate decompositions of 2 and 1. The [reference](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/60f94e5e068073fac8c7e9b803680f34f737012a/src/formal_spec.md#L41-L57) applies the width and strict order to the original numbers. [D2](../../specification/SPEC_DECISIONS.md#2-gap-decisions) instantiates the parameter at 32 bits for this entry. The [limit in the leaf and ID in the share](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/main.nr#L24-L39) remain full fields. The commitment and nullifier calculations do not require that the original values fit the comparator width. The [opcode binding](../property_8/Binding.lean#L55-L61) connects the full list of constraints to [both casts and the comparison](../property_5/Comparison.lean#L46-L53). [Cast soundness](../property_3/Cast.lean#L39-L44) discharges all five arithmetic premises of the [wide truncation lemma](https://github.com/jilgolfo/acir-lean/blob/9d9d4c69bcb58d050d2348526a6c6f3774320397/tool/AcirLib/Gadgets/TruncField.lean#L106-L110). The result identifies the quotient and remainder. It does not force the quotient to zero.
 
-The [input](../property_3/helper/global/Prover.toml) changes one supplied coordinate from the [honest case](../satisfiability/helper/global/Prover.toml). Nargo produced the [witness](../property_3/Witness.lean#L5418). Both executable checks passed. Lean checked [acceptance and the relevant predicates](../property_3/Counterexample.lean#L34-L43) on that same assignment. This refutes the original claim. It does not settle whether the public vector admits some other ideal witness or whether a deployed application would accept it.
+The [input](../property_3/helper/global/Prover.toml) changes one supplied coordinate from the [honest case](../satisfiability/helper/global/Prover.toml). Nargo produced the [witness](../property_3/Witness.lean#L5418). The [executor replay](../../../../shared_proof_support/helper/global/replay.py#L153-L184) reported both sides accepted. Lean checked [acceptance and the relevant predicates](../property_3/Counterexample.lean#L34-L43) on that same assignment. This refutes the original claim. It does not settle whether the public vector admits some other ideal witness or whether a deployed application would accept it.
 
-**What follows from acceptance.** [`id_residue`](../property_3/theorem_3.lean#L24) proves the low 32 bits of the ID are below both 2³² − 1 and the full limit. This joint violation is necessary for the chosen in-range limit. [`idWidth_of_limitWidth_and_order`](../property_3/theorem_3.lean#L18) derives the ID bound from a bounded limit and full order. For an accepted pair, [`order_if_id_fits`](../property_5/theorem_5.lean#L26) derives full order from the ID bound alone. The [decision log](../../specification/SPEC_DECISIONS.md#3-left-out-of-the-ideal-specification) keeps the original condition and the proved guarantee side by side.
+**What follows from acceptance.** [`id_residue`](../property_3/theorem_3.lean#L24) proves the low 32 bits of the ID are below both 2³² − 1 and the full limit. With this in-range limit, failure of either clause entails failure of the other. [`idWidth_of_limitWidth_and_order`](../property_3/theorem_3.lean#L18) derives the ID bound from a bounded limit and full order. For an accepted pair, [`order_if_id_fits`](../property_5/theorem_5.lean#L26) derives full order from the ID bound alone. The [decision log](../../specification/SPEC_DECISIONS.md#3-left-out-of-the-ideal-specification) keeps the original condition and the proved guarantee side by side.
 
 ## Circuit trust boundary
 
-The Lean negation and the weaker implication need no external premise. The following checks concern protocol use.
+No additional mathematical premise enters the checked negation or the upper-side implication for the weaker statement. The following checks apply to protocol use. No implementation of the external components is in the selected tree.
 
-- **Counter domain** · [unresolved]
+- **Full counters** · [unresolved]
 
-  The proof relation must bind the full private ID to its range for the strict interpretation. An issuer can constrain the limit at registration if authenticated membership binds that same full limit. Neither the caller nor an enforcement proof is in scope. The verifier sees the [public vector](../../specification/SPECIFICATION.md#6-public-inputs), without either counter. A convention in an honest witness generator cannot guarantee the original implication.
+  The proof relation must constrain the original private ID and limit for the [strict checks](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/60f94e5e068073fac8c7e9b803680f34f737012a/src/formal_spec.md#L41-L57). An issuer may enforce the limit for protocol use if [registration](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/60f94e5e068073fac8c7e9b803680f34f737012a/src/rln_in_details.md#L51-L62) and authenticated membership bind the same full value. The ID is private. A verifier of the [five public fields](../../specification/SPECIFICATION.md#6-public-inputs) cannot check its width directly. Honest witness generation does not establish a bound for every accepted assignment.
+
+- **Message and rate policy** · [unresolved]
+
+  The application must match the coordinate to the [actual message](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/60f94e5e068073fac8c7e9b803680f34f737012a/src/rln_in_details.md#L25-L35), bind the [external nullifier](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/60f94e5e068073fac8c7e9b803680f34f737012a/src/rln_in_details.md#L69-L76) to the epoch and application, and enforce the [duplicate and recovery policy](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/60f94e5e068073fac8c7e9b803680f34f737012a/src/rln_in_details.md#L37-L49). A hash equation does not establish collision resistance, a unique author or correct use of a share.
+
+See the [integration requirements](../../specification/SPECIFICATION.md#12-external-verification-requirements) for the entry.
 
 <details>
 <summary>Compiler assumptions</summary>
 
-- `A-BYTES`, `A-ENCODING`, `A-ABI` and `A-BACKEND` · [unresolved]
+No compiler-generated axiom occurs in the checked declarations. [`idWidth_refuted`](../property_3/theorem_3.lean#L12) concerns the [patched build](../../specification/SPECIFICATION.md#compatibility-patches). Transferring its result to the original source or a deployment requires the [correspondence checks](../../transpile_acir_lean/TRUSTBOUNDARY.md#circuit-trust-boundary).
 
-  The [lower witness](../property_3/Counterexample.lean#L34) uses the [certified program](../../transpile_acir_lean/TRUSTBOUNDARY.md#circuit-trust-boundary) and the [formal sides](https://github.com/jilgolfo/acir-lean/blob/9d9d4c69bcb58d050d2348526a6c6f3774320397/tool/Acir/Semantics.lean#L14-L33). Source equivalence, the compatibility changes and backend correspondence matter when transferring this result. The executor supplies data. No compiler-generated axioms were found.
+- [`A-BYTES` and `A-ENCODING`](https://github.com/jilgolfo/acir-lean/blob/9d9d4c69bcb58d050d2348526a6c6f3774320397/TRUST.md#L81-L82) · [unresolved]
+
+  The [relation](../../transpile_acir_lean/ABI.lean#L49-L50) uses the [certified program](../../transpile_acir_lean/Cert/P4.lean#L35). Its checked encoding must be the one extracted and interpreted by the consumer.
+- [`A-ABI`](https://github.com/jilgolfo/acir-lean/blob/9d9d4c69bcb58d050d2348526a6c6f3774320397/TRUST.md#L85) · [unresolved]
+
+  The compiler and verifier must agree with the [input readers and public order](../../transpile_acir_lean/ABI.lean#L22-L47) for [the entry](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/main.nr#L15-L42).
+- [`A-BACKEND`](https://github.com/jilgolfo/acir-lean/blob/9d9d4c69bcb58d050d2348526a6c6f3774320397/TRUST.md#L83-L89) · [unresolved]
+
+  The argument uses a lower counterexample and its lift to upper acceptance. To apply the [formal sides](https://github.com/jilgolfo/acir-lean/blob/9d9d4c69bcb58d050d2348526a6c6f3774320397/tool/Acir/Semantics.lean#L19-L31) to Barretenberg 6.0.0, backend acceptance must imply upper acceptance, and lower acceptance must suffice for backend acceptance. No deployed verifier was checked.
 
 </details>
 
 <details>
 <summary>Lean standard assumptions</summary>
 
-[Replay](../../../../AGENTS.md#replay) compares `Lean.collectAxioms` with the [recorded inventory](../../../../build-parameters.json). This agent review accepts the standard axioms used by the negation and its supplement. The following dependency paths show one route per axiom for each. The negation uses no choice.
+This agent review accepts the standard axioms below and assumes [kernel correctness](https://github.com/jilgolfo/acir-lean/blob/9d9d4c69bcb58d050d2348526a6c6f3774320397/TRUST.md#L80). The [replay check](../../../../shared_proof_support/helper/global/replay.py#L201-L222) compares `Lean.collectAxioms` with the [recorded inventory](../../../../build-parameters.json). The negation uses no choice. Each line of the table groups declarations with identical dependencies. The paths below show how each standard axiom enters the principal results.
 
-- [`propext`](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Core.lean#L1612) · [resolved]
+| Exact transitive axioms | Checked declarations |
+| --- | --- |
+| `propext`, `Quot.sound` | [`RLN.Signal.idWidth_refuted`](theorem_3.lean#L12)<br>[`RLN.Signal.LargeId.lower`](Counterexample.lean#L34)<br>[`RLN.Signal.LargeId.upper`](Counterexample.lean#L37)<br>[`RLN.Signal.LargeId.facts`](Counterexample.lean#L40)<br>[`RLN.Signal.honest`](../property_8/Honest.lean#L11)<br>[`crates.signal.proofs.property_3.Witness.accepted`](Witness.lean#L5418)<br>[`crates.signal.proofs.property_3.Witness.acceptsPublic`](Witness.lean#L5430) |
+| None | [`RLN.Signal.idWidth_of_limitWidth_and_order`](theorem_3.lean#L18) |
+| `propext` | [`crates.signal.proofs.property_3.Witness.publicInputs_eq`](Witness.lean#L5426) |
+| `propext`, `Classical.choice`, `Quot.sound` | [`RLN.Signal.id_residue`](theorem_3.lean#L24)<br>[`RLN.Signal.ordered_residues`](../property_5/Residues.lean#L8)<br>[`RLN.Signal.counter_facts`](../property_5/Comparison.lean#L46)<br>[`RLN.Signal.cast_sound`](Cast.lean#L39)<br>[`RLN.Signal.less_sound`](../property_5/Comparison.lean#L30)<br>[`RLN.Signal.accepted_iff`](../property_8/Binding.lean#L58)<br>[`RLN.Signal.opcode_binding`](../property_8/Binding.lean#L55) |
 
-  [`idWidth_refuted`](../property_3/theorem_3.lean#L12) → `LargeId.upper` → `crates.signal.proofs.property_3.Witness.accepted` → `AcirLib.accepts_of_checkMain` → `AcirLib.accepts_of_checkMain._simp_1_2` → `propext`
+- [`propext`](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Core.lean#L1608-L1615) · [resolved]
 
-  [`id_residue`](../property_3/theorem_3.lean#L24) → `ordered_residues` → `accepted_iff` → `propext`
+  Propositional extensionality lets the proof rewrite equivalent propositions.
+
+  [`idWidth_refuted`](theorem_3.lean#L12) → [`upper`](Counterexample.lean#L37) → [`accepted`](Witness.lean#L5418) → [`AcirLib.accepts_of_checkMain`](https://github.com/jilgolfo/acir-lean/blob/9d9d4c69bcb58d050d2348526a6c6f3774320397/tool/AcirLib/Opcode.lean#L91-L100) → [`AcirLib.accepts_of_checkMain._simp_1_2`](https://github.com/jilgolfo/acir-lean/blob/9d9d4c69bcb58d050d2348526a6c6f3774320397/tool/AcirLib/Opcode.lean#L91-L100) → `propext`
+
+  [`id_residue`](theorem_3.lean#L24) → [`ordered_residues`](../property_5/Residues.lean#L8) → [`accepted_iff`](../property_8/Binding.lean#L58) → `propext`
 
 - [`Quot.sound`](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Prelude.lean#L543-L592) · [resolved]
 
-  [`idWidth_refuted`](../property_3/theorem_3.lean#L12) → `LargeId.upper` → `LargeId.private_fixed` → `funext` → `Quot.sound`
+  Quotient soundness underlies function extensionality.
 
-  [`id_residue`](../property_3/theorem_3.lean#L24) → `id_residue._proof_1_1` → `Lean.Omega.combo_sat'` → `Lean.Omega.Coeffs.combo_eq_smul_add_smul` → `Lean.Omega.IntList.combo_eq_smul_add_smul` → `funext` → `Quot.sound`
+  [`idWidth_refuted`](theorem_3.lean#L12) → [`upper`](Counterexample.lean#L37) → `LargeId.private_fixed` → [`funext`](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Prelude.lean#L578-L592) → `Quot.sound`
 
-- [`Classical.choice`](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Prelude.lean#L865) · [resolved]
+  [`id_residue`](theorem_3.lean#L24) → `id_residue._proof_1_1` → `Lean.Omega.combo_sat'` → `Lean.Omega.Coeffs.combo_eq_smul_add_smul` → `Lean.Omega.IntList.combo_eq_smul_add_smul` → [`funext`](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Prelude.lean#L578-L592) → `Quot.sound`
 
-  [`id_residue`](../property_3/theorem_3.lean#L24) → `ordered_residues` → `counter_facts` → `less_sound` → `less_sound._proof_1_1` → `Classical.byContradiction` → `Classical.propDecidable` → `Classical.choice`
+- [`Classical.choice`](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Prelude.lean#L844-L865) · [resolved]
+
+  Classical decidability uses choice, including in generated arithmetic and logical proof terms.
+
+  [`id_residue`](theorem_3.lean#L24) → [`ordered_residues`](../property_5/Residues.lean#L8) → [`counter_facts`](../property_5/Comparison.lean#L46) → [`less_sound`](../property_5/Comparison.lean#L30) → `less_sound._proof_1_1` → [`Classical.byContradiction`](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Classical.lean#L137-L139) → [`Classical.propDecidable`](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Classical.lean#L81-L88) → `Classical.choice`
 
 </details>

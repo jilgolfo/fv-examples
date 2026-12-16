@@ -18,40 +18,65 @@ $`t_{4704}=H_3(s,e,m),\ t_{39}=n`$
 
 [The staged construction](../property_16/Construct.lean#L11-L33) uses the coefficient from the full ID for both final outputs. [Q7](../property_16/Intervals.lean#L54-L55) fixes wire 4704 and wire 39. The [joint proof](../property_16/Joint.lean#L26-L36) uses the same slope equality for both the share and unary hash. There is no distinctness premise on hash outputs.
 
-[Opcode equality and execution equivalence](../property_8/Binding.lean#L55-L61) tie the proof to the [actual ABI relation](../../transpile_acir_lean/ABI.lean#L33-L50). [One construction](../property_16/Joint.lean#L38) realizes all seven local predicates on that execution. The [source operation](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/main.nr#L15-L42) uses the [Poseidon convention](../../specification/SPECIFICATION.md#32-poseidon) from decision D1.
+[Opcode equality and execution equivalence](../property_8/Binding.lean#L55-L61) tie the proof to the [actual ABI relation](../../transpile_acir_lean/ABI.lean#L33-L50). [One construction](../property_16/Joint.lean#L38) realizes all seven local predicates on that execution.
+
+The [original calculation](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/main.nr#L34-L41) and [staged calculation](../../patches/src/main_patch.nr#L39-L47) use the [specified input order](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/60f94e5e068073fac8c7e9b803680f34f737012a/src/formal_spec.md#L92-L95) for the slope and the same slope for both outputs.
+
+The [field assumption in the tool guide](https://github.com/jilgolfo/acir-lean/blob/9d9d4c69bcb58d050d2348526a6c6f3774320397/TRUST.md#L84) is unnecessary here. The [generator certificates](../property_16/Units.lean#L192-L208) establish the inverse needed by the [selector construction](../property_9/Path.lean#L9-L20). The zero difference uses its own branch. The proof assumes no honesty of unconstrained calls.
 
 ## Circuit trust boundary
 
-The theorem has no additional mathematical premise.
+No additional mathematical premise enters the checked construction. The ideal predicates define the domain of completeness. The following checks apply to protocol use. No implementation of the external components is in the selected tree.
 
-- **[Protocol use](../../specification/SPECIFICATION.md#12-external-verification-requirements)** · [unresolved]
+- **Message and rate policy** · [unresolved]
 
-  The application must authenticate the root, bind the message and context to the public pair and apply its nullifier policy. No caller or verifier evidence is in scope. These checks cannot substitute for binding the original private counter values to their domains.
+  The application must match the coordinate to the [actual message](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/60f94e5e068073fac8c7e9b803680f34f737012a/src/rln_in_details.md#L25-L35), bind the [external nullifier](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/60f94e5e068073fac8c7e9b803680f34f737012a/src/rln_in_details.md#L69-L76) to the epoch and application, and enforce the [duplicate and recovery policy](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/60f94e5e068073fac8c7e9b803680f34f737012a/src/rln_in_details.md#L37-L49). A hash equation does not establish collision resistance, a unique author or correct use of a share.
+
+See the [integration requirements](../../specification/SPECIFICATION.md#12-external-verification-requirements) for the entry.
 
 <details>
 <summary>Compiler assumptions</summary>
 
-- `A-BYTES`, `A-ENCODING`, `A-ABI` and `A-BACKEND` · [unresolved]
+No compiler-generated axiom occurs in the checked declarations. [`nullifier_complete`](../property_15/theorem_15.lean#L12) concerns the [patched build](../../specification/SPECIFICATION.md#compatibility-patches). Transferring its result to the original source or a deployment requires the [correspondence checks](../../transpile_acir_lean/TRUSTBOUNDARY.md#circuit-trust-boundary).
 
-  [`nullifier_complete`](../property_15/theorem_15.lean#L12) uses the [certified program](../../transpile_acir_lean/TRUSTBOUNDARY.md#circuit-trust-boundary) and the [formal sides](https://github.com/jilgolfo/acir-lean/blob/9d9d4c69bcb58d050d2348526a6c6f3774320397/tool/Acir/Semantics.lean#L14-L33). Source equivalence, the compatibility changes and backend correspondence matter when transferring this result. No compiler-generated axioms were found.
+- [`A-BYTES` and `A-ENCODING`](https://github.com/jilgolfo/acir-lean/blob/9d9d4c69bcb58d050d2348526a6c6f3774320397/TRUST.md#L81-L82) · [unresolved]
+
+  The [relation](../../transpile_acir_lean/ABI.lean#L49-L50) uses the [certified program](../../transpile_acir_lean/Cert/P4.lean#L35). Its checked encoding must be the one extracted and interpreted by the consumer.
+- [`A-ABI`](https://github.com/jilgolfo/acir-lean/blob/9d9d4c69bcb58d050d2348526a6c6f3774320397/TRUST.md#L85) · [unresolved]
+
+  The compiler and verifier must agree with the [input readers and public order](../../transpile_acir_lean/ABI.lean#L22-L47) for [the entry](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/main.nr#L15-L42).
+- [`A-BACKEND`](https://github.com/jilgolfo/acir-lean/blob/9d9d4c69bcb58d050d2348526a6c6f3774320397/TRUST.md#L83-L89) · [unresolved]
+
+  The argument uses a lower construction. To apply the [formal sides](https://github.com/jilgolfo/acir-lean/blob/9d9d4c69bcb58d050d2348526a6c6f3774320397/tool/Acir/Semantics.lean#L19-L31) to Barretenberg 6.0.0, backend acceptance must imply upper acceptance, and lower acceptance must suffice for backend acceptance. No deployed verifier was checked.
 
 </details>
 
 <details>
 <summary>Lean standard assumptions</summary>
 
-[Replay](../../../../AGENTS.md#replay) compares `Lean.collectAxioms` with the [recorded inventory](../../../../build-parameters.json). This agent review accepts the standard axioms used by the theorem. The following dependency paths show one route per axiom.
+This agent review accepts the standard axioms below and assumes [kernel correctness](https://github.com/jilgolfo/acir-lean/blob/9d9d4c69bcb58d050d2348526a6c6f3774320397/TRUST.md#L80). The [replay check](../../../../shared_proof_support/helper/global/replay.py#L201-L222) compares `Lean.collectAxioms` with the [recorded inventory](../../../../build-parameters.json). Each line of the table groups declarations with identical dependencies. The paths below show how each standard axiom enters the principal results.
 
-- [`propext`](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Core.lean#L1612) · [resolved]
+| Exact transitive axioms | Checked declarations |
+| --- | --- |
+| `propext`, `Classical.choice`, `Quot.sound` | [`RLN.Signal.nullifier_complete`](theorem_15.lean#L12)<br>[`RLN.Signal.realize`](../property_16/Joint.lean#L38)<br>[`RLN.Signal.joint_of_execution`](../property_16/Joint.lean#L14)<br>[`RLN.Signal.construct`](../property_16/Construct.lean#L79)<br>[`RLN.Signal.inverse_exists`](../property_16/Units.lean#L203)<br>[`RLN.Signal.Pratt.field_units`](../property_16/Units.lean#L192)<br>[`RLN.Signal.slope_output`](../property_6/Share.lean#L13)<br>[`RLN.Signal.null_output`](../property_6/Share.lean#L22) |
+| `propext`, `Quot.sound` | [`RLN.Signal.segment_of_run`](../property_16/Intervals.lean#L37) |
 
-  [`nullifier_complete`](../property_15/theorem_15.lean#L12) → `realize` → `joint_of_execution` → `accepted_iff` → `propext`
+- [`propext`](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Core.lean#L1608-L1615) · [resolved]
+
+  Propositional extensionality lets the proof rewrite equivalent propositions.
+
+  [`nullifier_complete`](theorem_15.lean#L12) → [`realize`](../property_16/Joint.lean#L38) → [`joint_of_execution`](../property_16/Joint.lean#L14) → [`accepted_iff`](../property_8/Binding.lean#L58) → `propext`
 
 - [`Quot.sound`](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Prelude.lean#L543-L592) · [resolved]
 
-  [`nullifier_complete`](../property_15/theorem_15.lean#L12) → `realize` → `realize_residues` → `construct` → `original` → `funext` → `Quot.sound`
+  Quotient soundness underlies function extensionality.
 
-- [`Classical.choice`](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Prelude.lean#L865) · [resolved]
+  [`nullifier_complete`](theorem_15.lean#L12) → [`realize`](../property_16/Joint.lean#L38) → [`realize_residues`](../property_16/Construct.lean#L85) → [`construct`](../property_16/Construct.lean#L79) → [`original`](../property_16/Construct.lean#L42) → [`funext`](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Prelude.lean#L578-L592) → `Quot.sound`
 
-  [`nullifier_complete`](../property_15/theorem_15.lean#L12) → `realize` → `joint_of_execution` → … → `less_sound._proof_1_1` → `Classical.byContradiction` → `Classical.propDecidable` → `Classical.choice`
+- [`Classical.choice`](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Prelude.lean#L844-L865) · [resolved]
+
+  Classical decidability uses choice, including in generated arithmetic and logical proof terms.
+
+  [`nullifier_complete`](theorem_15.lean#L12) → [`realize`](../property_16/Joint.lean#L38) → [`joint_of_execution`](../property_16/Joint.lean#L14) → [`counter_facts`](../property_5/Comparison.lean#L46) → [`less_sound`](../property_5/Comparison.lean#L30) → `less_sound._proof_1_1` → [`Classical.byContradiction`](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Classical.lean#L137-L139) → [`Classical.propDecidable`](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Classical.lean#L81-L88) → `Classical.choice`
 
 </details>
