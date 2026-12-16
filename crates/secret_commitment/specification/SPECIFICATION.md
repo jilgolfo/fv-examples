@@ -97,7 +97,7 @@ Two distinct 32-byte inputs have different commitments.
 
 <a name="q-2"></a>
 
-**Completeness predicate** $`Q_2`$ requires $`H(a)\ne H(a^{\prime})`$ on the valid assignment.
+**Completeness predicate** $`Q_2`$ requires $`a\ne a^{\prime}\Rightarrow H(a)\ne H(a^{\prime})`$ for every pair satisfying $`S_2`$. Equal secrets impose no separation requirement. This step uses the assigned digests in the valid pair. Universal separation from acceptance is the separate soundness obligation P₂.
 
 ### 10.3 Combined circuit predicate
 

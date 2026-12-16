@@ -32,4 +32,6 @@ The [accepted pair and failed same-digest assignment](../proofs/property_2/Pair.
 
 ## 4. Corrections of this specification
 
-None.
+| ID | Earlier clause | Corrected clause | How the error showed | Rows proved again |
+| --- | --- | --- | --- | --- |
+| C1 | $`S_2\Rightarrow (H(a)\ne H(a^{\prime}))`$ | $`S_2\Rightarrow (a\ne a^{\prime}\Rightarrow H(a)\ne H(a^{\prime}))`$ | The earlier formula required a digest to differ from itself when the same secret and its digest were supplied twice. The [owner requirement](../../../docs/specification.md#L81) applies only to different secrets. The theorem had this guard throughout. | Q2.1 awaits a fresh check. |

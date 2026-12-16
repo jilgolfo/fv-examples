@@ -865,10 +865,10 @@
           "Q2.1": {
             "file_id": 5,
             "direction": "completeness",
-            "claim": "Unique opening \u00b7 S_2\\Rightarrow (H(a)\\ne H(a^{\\prime}))",
+            "claim": "Unique opening \u00b7 S_2\\Rightarrow (a\\ne a^{\\prime}\\Rightarrow H(a)\\ne H(a^{\\prime}))",
             "theorem": "crates/secret_commitment/proofs/property_5/theorem_5.lean",
             "trust": "crates/secret_commitment/proofs/property_5/TRUSTBOUNDARY.md",
-            "status": "verified"
+            "status": "pending"
           },
           "Q-shared.1": {
             "file_id": 6,
@@ -1018,10 +1018,10 @@
             "disproven": 0
           },
           "completeness": {
-            "pending": 0,
+            "pending": 1,
             "partially verified": 0,
             "verified (logical assumptions)": 0,
-            "verified": 3,
+            "verified": 2,
             "disproven": 0
           }
         }
@@ -1256,7 +1256,8 @@
           "helper/global/kernel.json": "31424702061c17cac58ea9ec7944326b5f4e82f7e67676ce7836a235a218cc21",
           "helper/global/replay.py": "144a396cbd471800ce9b7f01c754b5f5e3b66d21f80824f2fabde65c0c3798f8",
           "lean-toolchain": "7dc000621e0046d1aada809e2b7177e64454645cf4c741e9daaf79c99ec2e7a2"
-        }
+        },
+        "report_status": "Rechecking Q2.1 after correcting the distinct-secret guard"
       }
     }
   }
