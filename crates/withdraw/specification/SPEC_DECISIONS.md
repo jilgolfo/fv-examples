@@ -26,6 +26,8 @@ An agent wrote this record. No person confirmed a decision unless its row says s
 
 ## 3. Left out of the ideal specification
 
+**Check of the ideal clauses.** Lean checked the recipient bound and the unary commitment equation on secret 42 and recipient 1234. This exercises the canonical case of D2. The address replacement claim concerns every recipient field and needs a separate proof. The [honest assignment theorem](../proofs/property_4/Honest.lean#L11) checks one accepted example of the [whole assignment predicate](../proofs/property_4/Statement.lean). It gives no universal guarantee.
+
 None.
 
 ## 4. Corrections of this specification

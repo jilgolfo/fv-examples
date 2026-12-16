@@ -36,6 +36,8 @@ An agent wrote this record. No person confirmed a decision unless its row says s
 
 ## 3. Left out of the ideal specification
 
+**Check of the ideal clauses.** Lean checked all seven predicates on secret 42, limit 4, ID 3, siblings 1 through 16 and alternating directions starting at zero. Both branch choices occur. The supplied public fields are 5 and 9. The checked equations use the full counters, a field share and the rate leaf specified in §10. The [honest assignment theorem](../proofs/property_8/Honest.lean#L11) checks one accepted example of the [whole assignment predicate](../proofs/property_8/Statement.lean). It gives no universal guarantee.
+
 None.
 
 ## 4. Corrections of this specification
