@@ -48,6 +48,8 @@ An agent wrote this record. No person confirmed a decision unless its row says s
 
 **Isolation of the cases.** Each [direction](../proofs/property_1/Counterexample.lean#L40), [ID](../proofs/property_3/Counterexample.lean#L40) and [limit](../proofs/property_4/Counterexample.lean#L40) case changes one supplied coordinate and recomputes all returns. The first and third violate only the targeted single predicate. The ID case violates P3 and P5 together. With P4 and P5, [P3 follows by transitivity](../proofs/property_3/theorem_3.lean#L18), so its violation cannot stand alone. For P5 the [order implication](../proofs/property_5/theorem_5.lean#L26) needs only P3 in addition to acceptance. Any violation of P5 must therefore violate P3 too. This conditional implication does not remove the refutation.
 
+**Completeness.** The [joint theorem](../proofs/property_16/theorem_16.lean#L12-L19) realizes every ideal pair and reassembles acceptance from all seven local predicates. No valid inputs are excluded. The [wider domain](../proofs/property_8/theorem_8.lean#L46) preserves the three outputs and the strict residue comparison even if the original encodings fail.
+
 ## 4. Corrections of this specification
 
 None.

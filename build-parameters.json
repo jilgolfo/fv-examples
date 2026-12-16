@@ -1906,7 +1906,141 @@
             "claim": "Every specification-valid pair has one compatible lower-side execution meeting every local obligation and returning the specified outputs.",
             "theorem": "crates/signal/proofs/property_16/theorem_16.lean",
             "trust": "crates/signal/proofs/property_16/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified",
+            "history": [
+              {
+                "step": 0,
+                "status": "pending",
+                "reason": "Initial assignment-level claim"
+              },
+              {
+                "step": 11,
+                "status": "verified",
+                "reason": "Compose the seven local intervals using the exact prefix memory and the same ABI assignment."
+              }
+            ],
+            "module": "crates.signal.proofs.property_16.theorem_16",
+            "declaration": "RLN.Signal.signal_complete",
+            "line": 17,
+            "kernel": {
+              "RLN.Signal.signal_complete": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.signal_joint": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.execute": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.run_of_steps": [
+                "propext"
+              ],
+              "RLN.Signal.op_count": [],
+              "RLN.Signal.joint_of_execution": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.realize": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.ideal_residues": [
+                "propext"
+              ],
+              "RLN.Signal.segment_of_run": [
+                "propext",
+                "Quot.sound"
+              ],
+              "RLN.Signal.construct": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.realize_residues": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.original": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.specified_returns": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.build_all": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Pratt.powers_cover": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Pratt.certify": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.Pratt.field_units": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.inverse_exists": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.levels_located": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.identity_located": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.leaf_located": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.slope_located": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.null_located": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.accepted_iff": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "RLN.Signal.opcode_binding": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "logical_assumptions": [],
+            "replay": "python3 shared_proof_support/helper/global/replay.py --entry signal --target Q-shared.1"
           }
         },
         "withdraw": {
@@ -2374,10 +2508,10 @@
             "disproven": 5
           },
           "completeness": {
-            "pending": 1,
+            "pending": 0,
             "partially verified": 0,
             "verified (logical assumptions)": 0,
-            "verified": 7,
+            "verified": 8,
             "disproven": 0
           }
         },
