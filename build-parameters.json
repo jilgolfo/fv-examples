@@ -272,6 +272,540 @@
             "satisfiable"
           ]
         }
+      },
+      "properties": {
+        "order_total": {
+          "P1.1": {
+            "file_id": 1,
+            "direction": "soundness",
+            "claim": "Exact product \u00b7 R(x,w)\\Rightarrow (c=ab)",
+            "theorem": "crates/order_total/proofs/property_1/theorem_1.lean",
+            "trust": "crates/order_total/proofs/property_1/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q1.1": {
+            "file_id": 2,
+            "direction": "completeness",
+            "claim": "Exact product \u00b7 S(x,w)\\Rightarrow (R(x,w))",
+            "theorem": "crates/order_total/proofs/property_2/theorem_2.lean",
+            "trust": "crates/order_total/proofs/property_2/TRUSTBOUNDARY.md",
+            "status": "pending"
+          }
+        },
+        "mid_price": {
+          "P1.1": {
+            "file_id": 1,
+            "direction": "soundness",
+            "claim": "Rounded midpoint \u00b7 R(x,w)\\Rightarrow (c=\\lfloor (a+b)/2\\rfloor)",
+            "theorem": "crates/mid_price/proofs/property_1/theorem_1.lean",
+            "trust": "crates/mid_price/proofs/property_1/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "P2.1": {
+            "file_id": 2,
+            "direction": "soundness",
+            "claim": "Parity \u00b7 R(x,w)\\Rightarrow (d=(a+b)\\bmod 2)",
+            "theorem": "crates/mid_price/proofs/property_2/theorem_2.lean",
+            "trust": "crates/mid_price/proofs/property_2/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "P-shared.1": {
+            "file_id": 3,
+            "direction": "soundness",
+            "claim": "Joint guarantee \u00b7 R(x,w)\\Rightarrow S(x,w)",
+            "theorem": "crates/mid_price/proofs/property_3/theorem_3.lean",
+            "trust": "crates/mid_price/proofs/property_3/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q1.1": {
+            "file_id": 4,
+            "direction": "completeness",
+            "claim": "Rounded midpoint \u00b7 S(x,w)\\Rightarrow (a+b\\lt 2^{64})",
+            "theorem": "crates/mid_price/proofs/property_4/theorem_4.lean",
+            "trust": "crates/mid_price/proofs/property_4/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q2.1": {
+            "file_id": 5,
+            "direction": "completeness",
+            "claim": "Parity \u00b7 S(x,w)\\Rightarrow (2c+d=a+b)",
+            "theorem": "crates/mid_price/proofs/property_5/theorem_5.lean",
+            "trust": "crates/mid_price/proofs/property_5/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q-shared.1": {
+            "file_id": 6,
+            "direction": "completeness",
+            "claim": "Joint execution \u00b7 S(x,w)\\Rightarrow R(x,w)",
+            "theorem": "crates/mid_price/proofs/property_6/theorem_6.lean",
+            "trust": "crates/mid_price/proofs/property_6/TRUSTBOUNDARY.md",
+            "status": "pending"
+          }
+        },
+        "payout_choice": {
+          "P1.1": {
+            "file_id": 1,
+            "direction": "soundness",
+            "claim": "Selector domain \u00b7 R(x,w)\\Rightarrow (d\\in\\{0,1\\})",
+            "theorem": "crates/payout_choice/proofs/property_1/theorem_1.lean",
+            "trust": "crates/payout_choice/proofs/property_1/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "P2.1": {
+            "file_id": 2,
+            "direction": "soundness",
+            "claim": "First offer \u00b7 R(x,w)\\Rightarrow (d=0\\Rightarrow c=a)",
+            "theorem": "crates/payout_choice/proofs/property_2/theorem_2.lean",
+            "trust": "crates/payout_choice/proofs/property_2/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "P3.1": {
+            "file_id": 3,
+            "direction": "soundness",
+            "claim": "Second offer \u00b7 R(x,w)\\Rightarrow (d=1\\Rightarrow c=b)",
+            "theorem": "crates/payout_choice/proofs/property_3/theorem_3.lean",
+            "trust": "crates/payout_choice/proofs/property_3/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "P-shared.1": {
+            "file_id": 4,
+            "direction": "soundness",
+            "claim": "Joint guarantee \u00b7 R(x,w)\\Rightarrow S(x,w)",
+            "theorem": "crates/payout_choice/proofs/property_4/theorem_4.lean",
+            "trust": "crates/payout_choice/proofs/property_4/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q1.1": {
+            "file_id": 5,
+            "direction": "completeness",
+            "claim": "Selector domain \u00b7 S(x,w)\\Rightarrow (d=0\\lor d=1)",
+            "theorem": "crates/payout_choice/proofs/property_5/theorem_5.lean",
+            "trust": "crates/payout_choice/proofs/property_5/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q2.1": {
+            "file_id": 6,
+            "direction": "completeness",
+            "claim": "First offer \u00b7 S(x,w)\\Rightarrow (d=0\\Rightarrow c=a+d(b-a))",
+            "theorem": "crates/payout_choice/proofs/property_6/theorem_6.lean",
+            "trust": "crates/payout_choice/proofs/property_6/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q3.1": {
+            "file_id": 7,
+            "direction": "completeness",
+            "claim": "Second offer \u00b7 S(x,w)\\Rightarrow (d=1\\Rightarrow c=a+d(b-a))",
+            "theorem": "crates/payout_choice/proofs/property_7/theorem_7.lean",
+            "trust": "crates/payout_choice/proofs/property_7/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q-shared.1": {
+            "file_id": 8,
+            "direction": "completeness",
+            "claim": "Joint execution \u00b7 S(x,w)\\Rightarrow R(x,w)",
+            "theorem": "crates/payout_choice/proofs/property_8/theorem_8.lean",
+            "trust": "crates/payout_choice/proofs/property_8/TRUSTBOUNDARY.md",
+            "status": "pending"
+          }
+        },
+        "quota_slot": {
+          "P1.1": {
+            "file_id": 1,
+            "direction": "soundness",
+            "claim": "Slot membership \u00b7 R(x,w)\\Rightarrow (b\\lt a)",
+            "theorem": "crates/quota_slot/proofs/property_1/theorem_1.lean",
+            "trust": "crates/quota_slot/proofs/property_1/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q1.1": {
+            "file_id": 2,
+            "direction": "completeness",
+            "claim": "Slot membership \u00b7 S(x,w)\\Rightarrow (R(x,w))",
+            "theorem": "crates/quota_slot/proofs/property_2/theorem_2.lean",
+            "trust": "crates/quota_slot/proofs/property_2/TRUSTBOUNDARY.md",
+            "status": "pending"
+          }
+        },
+        "pool_fee": {
+          "P1.1": {
+            "file_id": 1,
+            "direction": "soundness",
+            "claim": "Rate cap \u00b7 R(x,w)\\Rightarrow (b\\le 10000)",
+            "theorem": "crates/pool_fee/proofs/property_1/theorem_1.lean",
+            "trust": "crates/pool_fee/proofs/property_1/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "P2.1": {
+            "file_id": 2,
+            "direction": "soundness",
+            "claim": "Whole fee \u00b7 R(x,w)\\Rightarrow (c=\\lfloor ab/10000\\rfloor)",
+            "theorem": "crates/pool_fee/proofs/property_2/theorem_2.lean",
+            "trust": "crates/pool_fee/proofs/property_2/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "P3.1": {
+            "file_id": 3,
+            "direction": "soundness",
+            "claim": "Remainder \u00b7 R(x,w)\\Rightarrow (d=ab\\bmod 10000)",
+            "theorem": "crates/pool_fee/proofs/property_3/theorem_3.lean",
+            "trust": "crates/pool_fee/proofs/property_3/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "P-shared.1": {
+            "file_id": 4,
+            "direction": "soundness",
+            "claim": "Joint guarantee \u00b7 R(x,w)\\Rightarrow S(x,w)",
+            "theorem": "crates/pool_fee/proofs/property_4/theorem_4.lean",
+            "trust": "crates/pool_fee/proofs/property_4/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q1.1": {
+            "file_id": 5,
+            "direction": "completeness",
+            "claim": "Rate cap \u00b7 S(x,w)\\Rightarrow (b\\le 10000)",
+            "theorem": "crates/pool_fee/proofs/property_5/theorem_5.lean",
+            "trust": "crates/pool_fee/proofs/property_5/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q2.1": {
+            "file_id": 6,
+            "direction": "completeness",
+            "claim": "Whole fee \u00b7 S(x,w)\\Rightarrow ([a][b]=[c][10000]+[d])",
+            "theorem": "crates/pool_fee/proofs/property_6/theorem_6.lean",
+            "trust": "crates/pool_fee/proofs/property_6/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q3.1": {
+            "file_id": 7,
+            "direction": "completeness",
+            "claim": "Remainder \u00b7 S(x,w)\\Rightarrow (d\\lt 10000)",
+            "theorem": "crates/pool_fee/proofs/property_7/theorem_7.lean",
+            "trust": "crates/pool_fee/proofs/property_7/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q-shared.1": {
+            "file_id": 8,
+            "direction": "completeness",
+            "claim": "Joint execution \u00b7 S(x,w)\\Rightarrow R(x,w)",
+            "theorem": "crates/pool_fee/proofs/property_8/theorem_8.lean",
+            "trust": "crates/pool_fee/proofs/property_8/TRUSTBOUNDARY.md",
+            "status": "pending"
+          }
+        },
+        "allow_list": {
+          "P1.1": {
+            "file_id": 1,
+            "direction": "soundness",
+            "claim": "Membership \u00b7 R(x,w)\\Rightarrow (\\exists i\\in\\{0,1,2,3\\},\\ a_i=b)",
+            "theorem": "crates/allow_list/proofs/property_1/theorem_1.lean",
+            "trust": "crates/allow_list/proofs/property_1/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q1.1": {
+            "file_id": 2,
+            "direction": "completeness",
+            "claim": "Membership \u00b7 S(x,w)\\Rightarrow (R(x,w))",
+            "theorem": "crates/allow_list/proofs/property_2/theorem_2.lean",
+            "trust": "crates/allow_list/proofs/property_2/TRUSTBOUNDARY.md",
+            "status": "pending"
+          }
+        },
+        "note_pair": {
+          "P1.1": {
+            "file_id": 1,
+            "direction": "soundness",
+            "claim": "Distinct notes \u00b7 R(x,w)\\Rightarrow (a\\ne b)",
+            "theorem": "crates/note_pair/proofs/property_1/theorem_1.lean",
+            "trust": "crates/note_pair/proofs/property_1/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "P2.1": {
+            "file_id": 2,
+            "direction": "soundness",
+            "claim": "Merged total \u00b7 R(x,w)\\Rightarrow ([a+b]=c)",
+            "theorem": "crates/note_pair/proofs/property_2/theorem_2.lean",
+            "trust": "crates/note_pair/proofs/property_2/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "P-shared.1": {
+            "file_id": 3,
+            "direction": "soundness",
+            "claim": "Joint guarantee \u00b7 R(x,w)\\Rightarrow S(x,w)",
+            "theorem": "crates/note_pair/proofs/property_3/theorem_3.lean",
+            "trust": "crates/note_pair/proofs/property_3/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q1.1": {
+            "file_id": 4,
+            "direction": "completeness",
+            "claim": "Distinct notes \u00b7 S(x,w)\\Rightarrow (a\\lt b)",
+            "theorem": "crates/note_pair/proofs/property_4/theorem_4.lean",
+            "trust": "crates/note_pair/proofs/property_4/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q2.1": {
+            "file_id": 5,
+            "direction": "completeness",
+            "claim": "Merged total \u00b7 S(x,w)\\Rightarrow ([a]+[b]=c)",
+            "theorem": "crates/note_pair/proofs/property_5/theorem_5.lean",
+            "trust": "crates/note_pair/proofs/property_5/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q-shared.1": {
+            "file_id": 6,
+            "direction": "completeness",
+            "claim": "Joint execution \u00b7 S(x,w)\\Rightarrow R(x,w)",
+            "theorem": "crates/note_pair/proofs/property_6/theorem_6.lean",
+            "trust": "crates/note_pair/proofs/property_6/TRUSTBOUNDARY.md",
+            "status": "pending"
+          }
+        },
+        "scale_factor": {
+          "P1.1": {
+            "file_id": 1,
+            "direction": "soundness",
+            "claim": "Scale formula \u00b7 R(x,w)\\Rightarrow (y=a^2+1)",
+            "theorem": "crates/scale_factor/proofs/property_1/theorem_1.lean",
+            "trust": "crates/scale_factor/proofs/property_1/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "P2.1": {
+            "file_id": 2,
+            "direction": "soundness",
+            "claim": "Nonzero divisor \u00b7 R(x,w)\\Rightarrow (y\\ne 0)",
+            "theorem": "crates/scale_factor/proofs/property_2/theorem_2.lean",
+            "trust": "crates/scale_factor/proofs/property_2/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "P-shared.1": {
+            "file_id": 3,
+            "direction": "soundness",
+            "claim": "Joint guarantee \u00b7 R(x,w)\\Rightarrow S(x,w)",
+            "theorem": "crates/scale_factor/proofs/property_3/theorem_3.lean",
+            "trust": "crates/scale_factor/proofs/property_3/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q1.1": {
+            "file_id": 4,
+            "direction": "completeness",
+            "claim": "Scale formula \u00b7 S(x,w)\\Rightarrow (R(x,w))",
+            "theorem": "crates/scale_factor/proofs/property_4/theorem_4.lean",
+            "trust": "crates/scale_factor/proofs/property_4/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q2.1": {
+            "file_id": 5,
+            "direction": "completeness",
+            "claim": "Nonzero divisor \u00b7 S(x,w)\\Rightarrow (a^2+1\\ne 0)",
+            "theorem": "crates/scale_factor/proofs/property_5/theorem_5.lean",
+            "trust": "crates/scale_factor/proofs/property_5/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q-shared.1": {
+            "file_id": 6,
+            "direction": "completeness",
+            "claim": "Joint execution \u00b7 S(x,w)\\Rightarrow R(x,w)",
+            "theorem": "crates/scale_factor/proofs/property_6/theorem_6.lean",
+            "trust": "crates/scale_factor/proofs/property_6/TRUSTBOUNDARY.md",
+            "status": "pending"
+          }
+        },
+        "secret_commitment": {
+          "P1.1": {
+            "file_id": 1,
+            "direction": "soundness",
+            "claim": "Digest binding \u00b7 R(x,w)\\Rightarrow (y=H(a))",
+            "theorem": "crates/secret_commitment/proofs/property_1/theorem_1.lean",
+            "trust": "crates/secret_commitment/proofs/property_1/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "P2.1": {
+            "file_id": 2,
+            "direction": "soundness",
+            "claim": "Unique opening \u00b7 R(x,w)\\land R(x^{\\prime},w^{\\prime})\\Rightarrow (a\\ne a^{\\prime}\\Rightarrow y\\ne y^{\\prime})",
+            "theorem": "crates/secret_commitment/proofs/property_2/theorem_2.lean",
+            "trust": "crates/secret_commitment/proofs/property_2/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "P-shared.1": {
+            "file_id": 3,
+            "direction": "soundness",
+            "claim": "Joint guarantee \u00b7 R_2\\Rightarrow S_2",
+            "theorem": "crates/secret_commitment/proofs/property_3/theorem_3.lean",
+            "trust": "crates/secret_commitment/proofs/property_3/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q1.1": {
+            "file_id": 4,
+            "direction": "completeness",
+            "claim": "Digest binding \u00b7 S(x,w)\\Rightarrow (R(x,w))",
+            "theorem": "crates/secret_commitment/proofs/property_4/theorem_4.lean",
+            "trust": "crates/secret_commitment/proofs/property_4/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q2.1": {
+            "file_id": 5,
+            "direction": "completeness",
+            "claim": "Unique opening \u00b7 S_2\\Rightarrow (H(a)\\ne H(a^{\\prime}))",
+            "theorem": "crates/secret_commitment/proofs/property_5/theorem_5.lean",
+            "trust": "crates/secret_commitment/proofs/property_5/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q-shared.1": {
+            "file_id": 6,
+            "direction": "completeness",
+            "claim": "Joint execution \u00b7 S_2\\Rightarrow R_2",
+            "theorem": "crates/secret_commitment/proofs/property_6/theorem_6.lean",
+            "trust": "crates/secret_commitment/proofs/property_6/TRUSTBOUNDARY.md",
+            "status": "pending"
+          }
+        }
+      },
+      "property_counts": {
+        "order_total": {
+          "soundness": {
+            "pending": 1,
+            "partially verified": 0,
+            "verified (logical assumptions)": 0,
+            "verified": 0,
+            "disproven": 0
+          },
+          "completeness": {
+            "pending": 1,
+            "partially verified": 0,
+            "verified (logical assumptions)": 0,
+            "verified": 0,
+            "disproven": 0
+          }
+        },
+        "mid_price": {
+          "soundness": {
+            "pending": 3,
+            "partially verified": 0,
+            "verified (logical assumptions)": 0,
+            "verified": 0,
+            "disproven": 0
+          },
+          "completeness": {
+            "pending": 3,
+            "partially verified": 0,
+            "verified (logical assumptions)": 0,
+            "verified": 0,
+            "disproven": 0
+          }
+        },
+        "payout_choice": {
+          "soundness": {
+            "pending": 4,
+            "partially verified": 0,
+            "verified (logical assumptions)": 0,
+            "verified": 0,
+            "disproven": 0
+          },
+          "completeness": {
+            "pending": 4,
+            "partially verified": 0,
+            "verified (logical assumptions)": 0,
+            "verified": 0,
+            "disproven": 0
+          }
+        },
+        "quota_slot": {
+          "soundness": {
+            "pending": 1,
+            "partially verified": 0,
+            "verified (logical assumptions)": 0,
+            "verified": 0,
+            "disproven": 0
+          },
+          "completeness": {
+            "pending": 1,
+            "partially verified": 0,
+            "verified (logical assumptions)": 0,
+            "verified": 0,
+            "disproven": 0
+          }
+        },
+        "pool_fee": {
+          "soundness": {
+            "pending": 4,
+            "partially verified": 0,
+            "verified (logical assumptions)": 0,
+            "verified": 0,
+            "disproven": 0
+          },
+          "completeness": {
+            "pending": 4,
+            "partially verified": 0,
+            "verified (logical assumptions)": 0,
+            "verified": 0,
+            "disproven": 0
+          }
+        },
+        "allow_list": {
+          "soundness": {
+            "pending": 1,
+            "partially verified": 0,
+            "verified (logical assumptions)": 0,
+            "verified": 0,
+            "disproven": 0
+          },
+          "completeness": {
+            "pending": 1,
+            "partially verified": 0,
+            "verified (logical assumptions)": 0,
+            "verified": 0,
+            "disproven": 0
+          }
+        },
+        "note_pair": {
+          "soundness": {
+            "pending": 3,
+            "partially verified": 0,
+            "verified (logical assumptions)": 0,
+            "verified": 0,
+            "disproven": 0
+          },
+          "completeness": {
+            "pending": 3,
+            "partially verified": 0,
+            "verified (logical assumptions)": 0,
+            "verified": 0,
+            "disproven": 0
+          }
+        },
+        "scale_factor": {
+          "soundness": {
+            "pending": 3,
+            "partially verified": 0,
+            "verified (logical assumptions)": 0,
+            "verified": 0,
+            "disproven": 0
+          },
+          "completeness": {
+            "pending": 3,
+            "partially verified": 0,
+            "verified (logical assumptions)": 0,
+            "verified": 0,
+            "disproven": 0
+          }
+        },
+        "secret_commitment": {
+          "soundness": {
+            "pending": 3,
+            "partially verified": 0,
+            "verified (logical assumptions)": 0,
+            "verified": 0,
+            "disproven": 0
+          },
+          "completeness": {
+            "pending": 3,
+            "partially verified": 0,
+            "verified (logical assumptions)": 0,
+            "verified": 0,
+            "disproven": 0
+          }
+        }
       }
     }
   }
