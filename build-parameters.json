@@ -469,6 +469,20 @@
             "Bid.capRejected": "crates/bid_range/proofs/property_1/Readings.lean#L9",
             "Bid.characterize": "crates/bid_range/proofs/property_1/Model.lean#L37"
           }
+        },
+        "price_band": {
+          "D1": {
+            "Price.edgeCase": "crates/price_band/proofs/property_3/theorem_3.lean#L6",
+            "Price.completeness": "crates/price_band/proofs/property_12/theorem_12.lean#L14",
+            "Price.closed": "crates/price_band/proofs/property_3/Readings.lean#L14",
+            "Price.exactInclusive": "crates/price_band/proofs/property_3/Readings.lean#L18",
+            "Price.upperRejected": "crates/price_band/proofs/property_3/Readings.lean#L31",
+            "Price.exactLower": "crates/price_band/proofs/property_3/Readings.lean#L40",
+            "Price.fractionalRejected": "crates/price_band/proofs/property_3/Readings.lean#L44",
+            "Price.lowerBound": "crates/price_band/proofs/property_3/theorem_3.lean#L22",
+            "Price.upperStrict": "crates/price_band/proofs/property_4/theorem_4.lean#L10",
+            "Price.halfOpen": "crates/price_band/proofs/property_3/Readings.lean#L25"
+          }
         }
       }
     }

@@ -41,7 +41,15 @@ The [honest sample](../proofs/property_1/Model.lean#L23) meets all ideal clauses
 
 **Readings compared**
 
-None.
+These results concern the clauses affected by each decision. Values appear in ABI order. D1 compares the price interval alone, holding the helper policy fixed. Every reading still has the separate zero-tick finding. D2 compares only helper constraints. Failure of completeness means rejection for every execution on that assignment.
+
+| Decision | Reading | Soundness under this reading | Completeness under this reading | Evidence |
+| --- | --- | --- | --- | --- |
+| D1 (a) | Open whole units, adopted | Fails at (10000,100,5,9900,100,0,1980) | Holds | [`edgeCase`](../proofs/property_3/theorem_3.lean#L6) · [`completeness`](../proofs/property_12/theorem_12.lean#L14) |
+| D1 (b) | Closed whole units or closed exact | Holds | Fails at (10000,100,5,10100,100,0,2020) | [`closed`](../proofs/property_3/Readings.lean#L14) · [`exactInclusive`](../proofs/property_3/Readings.lean#L18) · [`upperRejected`](../proofs/property_3/Readings.lean#L31) |
+| D1 (c) | Open exact | Fails at (10000,100,5,9900,100,0,1980) | Fails at (10001,100,1,10101,100,100,10101) | [`exactLower`](../proofs/property_3/Readings.lean#L40) · [`fractionalRejected`](../proofs/property_3/Readings.lean#L44) |
+| D1 (d) | Lower only, as implemented | Holds | Holds | [`lowerBound`](../proofs/property_3/theorem_3.lean#L22) · [`upperStrict`](../proofs/property_4/theorem_4.lean#L10) · [`halfOpen`](../proofs/property_3/Readings.lean#L25) |
+| D1 (e) | Upper only | Fails at (10000,100,5,9900,100,0,1980) | Fails at (10000,100,5,10100,100,0,2020) | [`edgeCase`](../proofs/property_3/theorem_3.lean#L6) · [`upperRejected`](../proofs/property_3/Readings.lean#L31) |
 
 ## 3. Left out of the ideal specification
 
