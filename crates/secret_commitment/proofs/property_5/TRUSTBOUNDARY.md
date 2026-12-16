@@ -8,13 +8,15 @@ For all v001 ABI assignments, unique opening requires $`S_2\Rightarrow (a\ne a^{
 
 ## Checked declaration
 
-The corrected statement awaits a scoped check of the distinct-secret guard.
+[claim5](theorem_5.lean#L11) is verified for every pair satisfying [S₂](../property_1/Facts.lean#L7-L9) with distinct secrets. Each assigned digest equals the modeled hash of its secret. S₂ requires distinct assigned digests when the secrets differ.
 
 ## Case analysis
 
+For distinct secrets, substituting both digest equations transfers the inequality from S₂ to the two hashes. For a repeated secret, using its digest twice is valid and [both calls can succeed](../property_6/theorem_6.lean#L11). No inequality is required in that case.
+
 Compare the [requirement](../../specification/SPECIFICATION.md#q-2) with [secret_commitment main](../../src/main.nr#L2-L4) and the [unpatched translation](../../transpile_lampe/secret_commitment-0.0.0/Extracted/Main.lean#L10). [binding](../property_1/Facts.lean#L11) proves both digest equations. [residual](../property_1/Facts.lean#L14) proves that universal separation of accepted pairs is equivalent to injectivity of the modeled hash over 32-byte messages. An equal-size domain and codomain alone do not decide injectivity. Valid pairs can execute independently.
 
-The exact [execution equivalence](../satisfiability/Execution.lean#L12) connects the entry guards and the assigned return to the generated call. The proof uses the single-entry scope at local revision `035ae05`.
+The exact [execution equivalence](../satisfiability/Execution.lean#L12) connects the entry guards and the assigned return to the generated call. This pair uses two independent calls to the same entry at local revision `035ae05`.
 
 ## Circuit trust boundary
 
