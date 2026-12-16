@@ -1,0 +1,6 @@
+[package]
+name = "quota_slot"
+type = "bin"
+authors = [""]
+
+[dependencies]

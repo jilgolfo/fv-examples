@@ -1,0 +1,12 @@
+[workspace]
+members = [
+    "crates/order_total",
+    "crates/mid_price",
+    "crates/payout_choice",
+    "crates/quota_slot",
+    "crates/pool_fee",
+    "crates/allow_list",
+    "crates/note_pair",
+    "crates/scale_factor",
+    "crates/secret_commitment",
+]

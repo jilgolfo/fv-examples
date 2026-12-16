@@ -1,0 +1,6 @@
+[package]
+name = "pool_fee"
+type = "bin"
+authors = [""]
+
+[dependencies]

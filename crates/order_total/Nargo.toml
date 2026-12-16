@@ -1,0 +1,6 @@
+[package]
+name = "order_total"
+type = "bin"
+authors = [""]
+
+[dependencies]

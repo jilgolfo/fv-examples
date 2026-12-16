@@ -1,0 +1,49 @@
+{
+  "selected": "v001",
+  "versions": {
+    "v001": {
+      "reference_branch": "main",
+      "source_commit": "035ae05d04fcd0d5a04a8b6a37d9181d30465675",
+      "dependencies": {},
+      "workspace_adaptation": null,
+      "entries": {
+        "order_total": {
+          "package": "crates/order_total",
+          "entry": "main"
+        },
+        "mid_price": {
+          "package": "crates/mid_price",
+          "entry": "main"
+        },
+        "payout_choice": {
+          "package": "crates/payout_choice",
+          "entry": "main"
+        },
+        "quota_slot": {
+          "package": "crates/quota_slot",
+          "entry": "main"
+        },
+        "pool_fee": {
+          "package": "crates/pool_fee",
+          "entry": "main"
+        },
+        "allow_list": {
+          "package": "crates/allow_list",
+          "entry": "main"
+        },
+        "note_pair": {
+          "package": "crates/note_pair",
+          "entry": "main"
+        },
+        "scale_factor": {
+          "package": "crates/scale_factor",
+          "entry": "main"
+        },
+        "secret_commitment": {
+          "package": "crates/secret_commitment",
+          "entry": "main"
+        }
+      }
+    }
+  }
+}

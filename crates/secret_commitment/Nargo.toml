@@ -1,0 +1,6 @@
+[package]
+name = "secret_commitment"
+type = "bin"
+authors = [""]
+
+[dependencies]

@@ -1,0 +1,6 @@
+[package]
+name = "scale_factor"
+type = "bin"
+authors = [""]
+
+[dependencies]
