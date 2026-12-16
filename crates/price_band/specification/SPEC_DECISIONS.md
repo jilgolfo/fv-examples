@@ -47,8 +47,8 @@ None.
 
 | ID | Row | Ideal clause | Clause that the circuit meets | What an attacker is free to do | Cause | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
-| W1 | [P2.2](PROPOSITIONS.md#soundness-propositions) | $`r\lt a+m`$ · [Band and helpers (P_2)](SPECIFICATION.md#p-2) | Under review | The price may equal the lower band edge. | refuted | [`Price.lowerStrict`](../proofs/property_3/theorem_3.lean#L15) · [`Price.edgeCase`](../proofs/property_3/theorem_3.lean#L6) `(10000, 100, 5, 9900, 100, 0, 1980)` |
-| W2 | [P3.1](PROPOSITIONS.md#soundness-propositions) | $`0\lt h`$ · [Tick grid (P_3)](SPECIFICATION.md#p-3) | Under review | A zero tick passes when the price is zero and the band reaches zero. | refuted | [`Price.positiveTick`](../proofs/property_5/theorem_5.lean#L15) · [`Price.zeroCase`](../proofs/property_5/theorem_5.lean#L6) `(1, 10000, 0, 0, 1, 0, 0)` |
+| W1 | [P2.2](PROPOSITIONS.md#soundness-propositions) | $`r\lt a+m`$ · [Band and helpers (P_2)](SPECIFICATION.md#p-2) | $`r\le a+m`$ · [`Price.lowerBound`](../proofs/property_3/theorem_3.lean#L22) | The price may equal the lower band edge. | refuted | [`Price.lowerStrict`](../proofs/property_3/theorem_3.lean#L15) · [`Price.edgeCase`](../proofs/property_3/theorem_3.lean#L6) `(10000, 100, 5, 9900, 100, 0, 1980)` |
+| W2 | [P3.1](PROPOSITIONS.md#soundness-propositions) | $`0\lt h`$ · [Tick grid (P_3)](SPECIFICATION.md#p-3) | $`h\gt 0\lor (a=0\land m=r\gt 0\land b=B\land d=0)`$ · [`Price.tickBoundary`](../proofs/property_5/theorem_5.lean#L23) | A zero tick passes when the price is zero and the band reaches zero. | refuted | [`Price.positiveTick`](../proofs/property_5/theorem_5.lean#L15) · [`Price.zeroCase`](../proofs/property_5/theorem_5.lean#L6) `(1, 10000, 0, 0, 1, 0, 0)` |
 
 ## 4. Corrections of this specification
 
