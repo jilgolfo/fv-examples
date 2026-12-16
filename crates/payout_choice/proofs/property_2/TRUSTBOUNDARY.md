@@ -1,35 +1,35 @@
 # Trust boundary for payout_choice P2.1
 
+[Proposition index](../../specification/PROPOSITIONS.md#proposition-index) · [Circuit specification](../../specification/SPECIFICATION.md#10-circuit-statement)
+
 ## Claim
 
-For all [specified assignments](../../specification/SPECIFICATION.md#10-circuit-statement), $`R(x,w)\Rightarrow (d=0\Rightarrow c=a)`$.
+For all v001 ABI assignments, first offer requires $`R(x,w)\Rightarrow (d=0\Rightarrow c=a)`$. See the [requirement](../../specification/SPECIFICATION.md#p-2).
 
 ## Checked declaration
 
-Pending.
+[claim2](theorem_2.lean#L11) is the verified implication. It uses acceptance and any displayed branch guard.
 
 ## Case analysis
 
-| Part of the claim | State | Lean result | Circuit code | Enforced outside the circuit |
-| --- | --- | --- | --- | --- |
-| First offer | proof open | none | [payout_choice main](../../src/main.nr#L2-L4) | none found |
+Compare the [requirement](../../specification/SPECIFICATION.md#p-2) with [payout_choice main](../../src/main.nr#L2-L4) and the [unpatched translation](../../transpile_lampe/payout_choice-0.0.0/Extracted/Main.lean#L10). [branches](../property_1/Facts.lean#L15) proves both guarded payouts. The field expression leaves the original selector unrestricted. [third](../property_1/Facts.lean#L20) establishes acceptance of (5, 9, 2, 13) and excludes every binary opening for this public payout. [pay](../property_1/Facts.lean#L28) covers all valid selectors.
 
-Check this obligation against [run](../satisfiability/Execution.lean#L12).
+The exact [execution equivalence](../satisfiability/Execution.lean#L12) connects the entry guards and the assigned return to the generated call. The proof uses the single-entry scope at local revision `035ae05`.
 
 ## Circuit trust boundary
 
-No external check credited.
+The verifier must bind public values in ABI order. Its implementation was unavailable. A verifier could check whether chosen is an offer. This would still leave the private selector unbound.
 
 <details>
 <summary>Compiler assumptions</summary>
 
-Kernel dependencies await a checked theorem.
+[unresolved] Native evaluation enters through the [environment certificates](../../../shared_proof_support/NATIVE.md#environment) imported by [R](../satisfiability/Execution.lean#L9), the [BN254 certificate](../../../shared_proof_support/NATIVE.md#bn254) from [the field specialization](../../../shared_proof_support/satisfiability/Core.lean#L5). [unresolved] Transfer to the original circuit depends on [extraction and backend correspondence](../../transpile_lampe/TRUSTBOUNDARY.md).
 
 </details>
 
 <details>
 <summary>Lean standard assumptions</summary>
 
-Kernel dependencies await a checked theorem.
+[resolved] The agent review accepts `Classical.choice`, `Quot.sound`, `propext` for propositional equality and any imported classical or quotient reasoning in [the proof](theorem_2.lean#L11). The [kernel inventory](../../../../helper/global/kernel.json) gives the full set for `Ledger.payout_choice.claim2` and each supporting lemma. [Replay](../../../../helper/global/replay.py) checks these names transitively.
 
 </details>
