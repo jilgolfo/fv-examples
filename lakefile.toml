@@ -21,6 +21,7 @@ roots = ["«price_band-0.0.0»"]
 
 [[lean_lib]]
 name = "crates"
+moreLeanArgs = ["--tstack=65536"]
 
 [[lean_lib]]
 name = "shared_proof_support"
