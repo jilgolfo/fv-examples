@@ -1,6 +1,6 @@
 # Trust boundary for price_band · extraction
 
-
+[Proposition index](../specification/PROPOSITIONS.md#proposition-index) · [Circuit specification](../specification/SPECIFICATION.md#10-circuit-statement)
 
 ## Claim
 
