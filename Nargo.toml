@@ -1,0 +1,5 @@
+[workspace]
+members = [
+    "crates/bid_range",
+    "crates/price_band",
+]

@@ -1,0 +1,29 @@
+{
+  "selected": "v001",
+  "versions": {
+    "v001": {
+      "repository": "order-band",
+      "branch": "main",
+      "commit": "5b6bf5abf33226d656a7b412a06995fd51d428ba",
+      "workspace_adaptation": null,
+      "entries": {
+        "bid_range": {
+          "package": "crates/bid_range",
+          "entry": "src/main.nr::main",
+          "dependencies": {},
+          "parameters": {},
+          "overrides": {},
+          "patches": []
+        },
+        "price_band": {
+          "package": "crates/price_band",
+          "entry": "src/main.nr::main",
+          "dependencies": {},
+          "parameters": {},
+          "overrides": {},
+          "patches": []
+        }
+      }
+    }
+  }
+}
