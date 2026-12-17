@@ -1,0 +1,60 @@
+diff --git a/skills/circuits/noir-to-lean/4_Spec_Gen/SKILL.md b/skills/circuits/noir-to-lean/4_Spec_Gen/SKILL.md
+index 191fb4c..7c3e6f0 100644
+--- a/skills/circuits/noir-to-lean/4_Spec_Gen/SKILL.md
++++ b/skills/circuits/noir-to-lean/4_Spec_Gen/SKILL.md
+@@ -21,7 +21,7 @@ Treat the chosen specification as the authority for the intended relation $`S`$.
+ 
+ Decide each gap yourself, in favor of the attack: treat every behavior that the sources do not clearly allow as an attack that the circuit must exclude. Assume that the prover controls every private input, every hint output and every public input that the verifier does not fix, and that the prover uses each freedom the sources leave open. Among the readings that still serve the stated purpose of the circuit, take the one that allows the fewest assignments and that relies on another component only where a cited source names the component and its check. List the reading that the code implements among the readings considered. Never choose a reading because the circuit behaves that way. A stricter reading narrows the inputs that completeness covers. Soundness decides, and the decision records that cost.
+ 
+-Before writing §10, create `specification/SPEC_DECISIONS.md` from the [decision template](../assets/templates/SPEC_DECISIONS.template.md). Give each gap a row in its section 2. In its section 1, tie every clause of §10 and every restriction on the input domains to the reference clause that states it or to a decision ID. The specification is complete only when no clause lacks both. Leave sections 3 and 4 to the [property-proof skill](../5_Property_Proofs/SKILL.md).
++Before writing §10, create `specification/SPEC_DECISIONS.md` from the [decision template](../assets/templates/SPEC_DECISIONS.template.md). Give each gap a row in its section 2. In its section 1, tie every clause of §10 and every restriction on the input domains to the reference clause that states it or to a decision ID. The specification is complete only when no clause lacks both. Leave the table “Readings compared”, and sections 3 and 4, to the [property-proof skill](../5_Property_Proofs/SKILL.md).
+ 
+ **Complete owner specification.** Translate the supplied clauses into the template and check the mapping in both directions. Compare operands, domains, quantifiers, guards and outputs against the original. When every requirement has an unambiguous source, keep the full coverage table, put “None.” in section 2 and record zero of zero decisions pending. Do not invent a decision. A complete reference can still have unproved or refuted propositions.
+ 
+diff --git a/skills/circuits/noir-to-lean/5_Property_Proofs/SKILL.md b/skills/circuits/noir-to-lean/5_Property_Proofs/SKILL.md
+index 5b0e43a..4ea1b11 100644
+--- a/skills/circuits/noir-to-lean/5_Property_Proofs/SKILL.md
++++ b/skills/circuits/noir-to-lean/5_Property_Proofs/SKILL.md
+@@ -77,6 +77,14 @@ For a completeness row with one of these three statuses, check the clause agains
+ 
+ Repeat for affected rows until the results agree with the evidence or only documented blockers remain. Keep investigation notes, attempted assignments and the review order in this tree. [Finalization](../7_Finalize/SKILL.md) renders the settled claims and findings separately.
+ 
++### Compare the readings of a decision
++
++A decision of section 2 fixes one reading. The reviewer who confirms or changes it must see what each reading costs. When the rows that depend on a decision are settled, take each reading considered for it, the adopted one included, and state for those rows whether soundness and completeness would hold if that reading were the specification. Record one row for each reading in the table “Readings compared” of section 2. Skip a decision whose readings allow the same assignments.
++
++Soundness fails under a reading when the entry accepts an assignment that the reading forbids. Completeness fails under a reading when the entry refuses an assignment that the reading allows, in every permitted execution. Give a checked assignment for each failing cell, built and checked like a refutation of section 3. For a cell that holds, cite the theorem that covers it, or write “not checked”. A reading under which both directions hold describes what the circuit computes. It is evidence for the reviewer and never a reason to adopt that reading.
++
++The comparison does not change the decision. Soundness decides, by the rule of the [specification skill](../4_Spec_Gen/SKILL.md). [Commit](../common.md#specification-history) the comparison of each decision as its own step. When the reviewer changes a decision, start from the row of the newly adopted reading and take the affected rows through the steps above again.
++
+ ## Check the premises of a soundness proof
+ 
+ For each soundness row, including the final composition, compare the theorem’s hypotheses and input types with the reference claim on the same entry, execution and assignment. Trace helper preconditions to their enforcement along every applicable entry path. Check which operand is constrained. For example, a Boolean computed by comparing a field to one establishes the branch choice. Deriving that the supplied field is zero or one requires its own argument.
+@@ -89,7 +97,7 @@ State genuine premises beside the original claim. Link the named Lean hypothesis
+ 
+ ## When to stop
+ 
+-The proof run is complete when each current row has a checked proof, a complete conditional proof with its logical assumptions disclosed, or a checked refutation with its case analysis. Complete the intent review and reprove any corrected claim before crediting it. The run is not complete while a row in either direction that is `pending`, `partially verified` or `disproven` lacks its row in section 3 of `SPEC_DECISIONS.md`, a per-clause row of section 3 links neither a checked refutation nor a relevant attempt, or a corrected clause lacks its row in section 4. Report remaining logical dependencies separately from open proof work.
++The proof run is complete when each current row has a checked proof, a complete conditional proof with its logical assumptions disclosed, or a checked refutation with its case analysis. Complete the intent review and reprove any corrected claim before crediting it. The run is not complete while a row in either direction that is `pending`, `partially verified` or `disproven` lacks its row in section 3 of `SPEC_DECISIONS.md`, a per-clause row of section 3 links neither a checked refutation nor a relevant attempt, a corrected clause lacks its row in section 4, or a decision whose readings allow different assignments lacks its rows in “Readings compared”. Report remaining logical dependencies separately from open proof work.
+ 
+ Before handing off, check every open row against its exact remaining goal. Link a concrete Lean attempt or a previously checked obstruction and explain how it applies to these operands. A row with only a source review goes back on the worklist. If a viable next step exists, execute it. When all remaining rows have evidenced blockers, report the run as incomplete and collect what would allow each to resume.
+ 
+diff --git a/skills/circuits/noir-to-lean/assets/templates/SPEC_DECISIONS.template.md b/skills/circuits/noir-to-lean/assets/templates/SPEC_DECISIONS.template.md
+index b205f74..c491116 100644
+--- a/skills/circuits/noir-to-lean/assets/templates/SPEC_DECISIONS.template.md
++++ b/skills/circuits/noir-to-lean/assets/templates/SPEC_DECISIONS.template.md
+@@ -24,6 +24,14 @@ An agent wrote this record. No person confirmed a decision unless its row says s
+ | --- | --- | --- | --- | --- | --- | --- |
+ | D{{k}} | {{What the sources leave open, with links}} | {{(a) …; (b) …}} | {{The reading taken, as §10 states it}} | {{What a prover could do under a looser reading}} | {{Inputs that only a looser reading allows, or “none”}} | {{“decided by the agent, human review pending”, or “confirmed by the reviewer” with the name and the date}} |
+ 
++**Readings compared**
++
++{{The property-proof skill fills this table. Give one row to each reading considered for a decision whose readings allow different assignments, the adopted reading included. Say for the rows that depend on the decision whether each direction would hold if this reading were the specification. A failing cell names a checked assignment: for soundness one that the circuit accepts and the reading forbids, for completeness one that the reading allows and the circuit refuses. Write “None.” when no decision has such readings.}}
++
++| Decision | Reading | Soundness under this reading | Completeness under this reading | Evidence |
++| --- | --- | --- | --- | --- |
++| D{{k}} (a) | {{The reading, marked “adopted” or “as implemented” where that applies}} | {{holds / fails: what the circuit accepts}} | {{holds / fails: what the circuit refuses}} | {{Theorem or checked assignment for each cell, or “not checked”}} |
++
+ ## 3. Left out of the ideal specification
+ 
+ {{The property-proof skill fills this section. Give one row to each soundness clause that the circuit does not meet as stated, and to each limit on the valid inputs of a completeness row. The ideal clause stays in the specification. For soundness, use the cause “refuted” only with a checked accepted assignment that violates the ideal clause. Otherwise write “not refuted” and link at least one attempt: the assignment that you built, the check that you ran on it and its result. The assignment of an attempt must violate the ideal clause by construction. Name the part that it violates. If the circuit accepts it, the cause is “refuted”. For completeness, use a specification-valid input instead. Refutation must rule out every permitted execution. Record an inconclusive check as an attempt. End with the whole-circuit summary W-all, which cites the composition theorem or states the remaining gap and needs no separate attempt.}}
