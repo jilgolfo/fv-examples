@@ -1,0 +1,7 @@
+reference = "10000"
+band_bps = "100"
+tick = "5"
+price = "10050"
+width = "100"
+rest = "0"
+steps = "2010"
