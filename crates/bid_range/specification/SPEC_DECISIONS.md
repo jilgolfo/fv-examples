@@ -23,6 +23,8 @@ An agent wrote this record. No person confirmed a decision unless its row says s
 
 ## 3. Left out of the ideal specification
 
+The [accepted sample](../proofs/satisfiability/Sample.lean) satisfies [all intended clauses](../proofs/property_1/Execution.lean#L19) in Lean. All guards are reached. The assignment uses the documented widths and exact integer arithmetic. No transcription change was needed.
+
 None.
 
 ## 4. Corrections of this specification
