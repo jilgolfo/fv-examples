@@ -38,7 +38,8 @@
               "module": "crates.bid_range.proofs.property_1.theorem_1",
               "declarations": [
                 "Bid.atFloor",
-                "Bid.above"
+                "Bid.above",
+                "Bid.floorBound"
               ]
             },
             "P1.2": {
@@ -50,7 +51,8 @@
             "P-shared.1": {
               "module": "crates.bid_range.proofs.property_3.theorem_3",
               "declarations": [
-                "Bid.sound"
+                "Bid.sound",
+                "Bid.enforced"
               ]
             }
           },
@@ -108,7 +110,8 @@
               "module": "crates.price_band.proofs.property_3.theorem_3",
               "declarations": [
                 "Price.atLower",
-                "Price.lower"
+                "Price.lower",
+                "Price.lowerBound"
               ]
             },
             "P2.3": {
@@ -122,7 +125,8 @@
               "declarations": [
                 "Price.zeroTick",
                 "Price.zeroForcesEndpoint",
-                "Price.positive"
+                "Price.positive",
+                "Price.tickBound"
               ]
             },
             "P3.2": {
@@ -134,7 +138,8 @@
             "P-shared.1": {
               "module": "crates.price_band.proofs.property_7.theorem_7",
               "declarations": [
-                "Price.sound"
+                "Price.sound",
+                "Price.enforced"
               ]
             }
           },
@@ -203,20 +208,25 @@
         "OrderBand.uSubAtom": "standard",
         "OrderBand.assertAtom": "standard",
         "OrderBand.runBind": "standard",
-        "Bid.atFloor": "environment",
-        "Bid.above": "environment",
         "Bid.below": "environment",
-        "Bid.sound": "environment",
         "Price.limit": "environment",
         "Price.division": "environment",
+        "Price.upper": "environment",
+        "Price.grid": "environment",
+        "Bid.atFloor": "environment",
+        "Bid.above": "environment",
+        "Bid.floorBound": "environment",
+        "Bid.sound": "environment",
+        "Bid.enforced": "environment",
         "Price.atLower": "environment",
         "Price.lower": "environment",
-        "Price.upper": "environment",
+        "Price.lowerBound": "environment",
         "Price.zeroTick": "environment",
         "Price.zeroForcesEndpoint": "environment",
         "Price.positive": "environment",
-        "Price.grid": "environment",
-        "Price.sound": "environment"
+        "Price.tickBound": "environment",
+        "Price.sound": "environment",
+        "Price.enforced": "environment"
       },
       "kernel_sets": {
         "environment": [

@@ -25,7 +25,7 @@ Satisfiability of the entry relation: [theorem](../proofs/satisfiability/theorem
 | ---: | --- | --- | --- | --- | --- |
 | P1.1 | The bid may equal the floor because the lower comparison includes equality.<br>**Strict floor**<br>$`R\Rightarrow f\lt b`$ | [Bid interval (P_1)](SPECIFICATION.md#p-1) | [main](../src/main.nr#L3-L6) | [theorem](../proofs/property_1/theorem_1.lean#L16) · [TrustBoundary](../proofs/property_1/TRUSTBOUNDARY.md#case-analysis) | $`\color{#cf222e}{\textsf{disproven}}`$ |
 | P1.2 | **Strict cap**<br>$`R\Rightarrow b\lt c`$ | [Bid interval (P_1)](SPECIFICATION.md#p-1) | [main](../src/main.nr#L3-L6) | [theorem](../proofs/property_2/theorem_2.lean#L12) · [TrustBoundary](../proofs/property_2/TRUSTBOUNDARY.md) | $`\color{#1a7f37}{\textsf{verified}}`$ |
-| P-shared.1 | The bid may equal the floor because the lower comparison includes equality.<br>**Both bid bounds**<br>$`R\Rightarrow S`$ | [Bid interval (P_1)](SPECIFICATION.md#p-1) | [main](../src/main.nr#L3-L6) | [theorem](../proofs/property_3/theorem_3.lean#L13) · [TrustBoundary](../proofs/property_3/TRUSTBOUNDARY.md#case-analysis) | $`\color{#cf222e}{\textsf{disproven}}`$ |
+| P-shared.1 | The bid may equal the floor because the lower comparison includes equality.<br>**Both bid bounds**<br>$`R\Rightarrow S`$ | [Bid interval (P_1)](SPECIFICATION.md#p-1) | [main](../src/main.nr#L3-L6) | [theorem](../proofs/property_3/theorem_3.lean#L14) · [TrustBoundary](../proofs/property_3/TRUSTBOUNDARY.md#case-analysis) | $`\color{#cf222e}{\textsf{disproven}}`$ |
 
 ### Completeness propositions
 

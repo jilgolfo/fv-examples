@@ -27,7 +27,8 @@ The [accepted sample](../proofs/satisfiability/Sample.lean) satisfies [all inten
 
 | ID | Row | Ideal clause | Clause that the circuit meets | What an attacker is free to do | Cause | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
-| W1 | [P1.1](PROPOSITIONS.md#proposition-index) | $`R\Rightarrow f\lt b`$ | Original implication fails. | The bid may equal the floor because the lower comparison includes equality. F2 · With (floor, cap, bid) = (100, 200, 100), the cap check passes. The strict floor in decision D1 fails. The owner says “between” without resolving equality. | refuted | [Bid.atFloor](../proofs/property_1/theorem_1.lean#L8) · [Bid.above](../proofs/property_1/theorem_1.lean#L16) |
+| W1 | [P1.1](PROPOSITIONS.md#proposition-index) | $`R\Rightarrow f\lt b`$ | The bid is at least the floor. | The bid may equal the floor because the lower comparison includes equality. F2 · With (floor, cap, bid) = (100, 200, 100), the cap check passes. The strict floor in decision D1 fails. The owner says “between” without resolving equality. | refuted | [Bid.atFloor](../proofs/property_1/theorem_1.lean#L8) · [Bid.above](../proofs/property_1/theorem_1.lean#L16) · [Bid.floorBound](../proofs/property_1/theorem_1.lean#L21) |
+| W-all | [P-shared.1](PROPOSITIONS.md#proposition-index) | $`R\Rightarrow S`$ | The bid is at least the floor and strictly below the cap. | The bid may equal the floor because the lower comparison includes equality. F2 · The conjunction fails on (100, 200, 100). The strict cap still holds. | refuted | [Bid.sound](../proofs/property_3/theorem_3.lean#L14) · [Bid.enforced](../proofs/property_3/theorem_3.lean#L19) |
 
 ## 4. Corrections of this specification
 
