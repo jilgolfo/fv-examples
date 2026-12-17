@@ -16,4 +16,6 @@ Check availability and compare the installed versions with those pins before rep
 
 From this checkout root run `python3 shared_proof_support/helper/global/replay.py translate` to regenerate the two entries, compare and compile them and check all six definitions. Expect `PASS 6 declarations`.
 
+Check one sample with `python3 shared_proof_support/helper/global/replay.py check bid_range sat` or `python3 shared_proof_support/helper/global/replay.py check price_band sat`. Both print `PASS 6 declarations`.
+
 Use the scoped command for the proof under review. Reserve the clean full replay for final verification. Tracked sources and pinned dependencies must suffice in a new checkout. The replay may create ignored local directories under `.agent/` and `helper/local/`.

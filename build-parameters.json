@@ -20,7 +20,21 @@
             "\u00abbid_range-0.0.0\u00bb.Main.env",
             "\u00abbid_range-0.0.0\u00bb.env"
           ],
-          "checks": {},
+          "checks": {
+            "sat": {
+              "module": "crates.bid_range.proofs.satisfiability.theorem",
+              "declarations": [
+                "Bid.R",
+                "Bid.sample",
+                "Bid.satisfiable"
+              ],
+              "assignment": "Prover.toml",
+              "fixed": {},
+              "theorem": "crates/bid_range/proofs/satisfiability/theorem.lean",
+              "trust": "crates/bid_range/proofs/satisfiability/TRUSTBOUNDARY.md",
+              "status": "verified"
+            }
+          },
           "inputs": {
             "crates/bid_range/Prover.toml": "79dcfc576c9f2c2e2d3d144e8902dcc8118629ef87f940589a7a61db9c6afd50",
             "crates/bid_range/Nargo.toml": "ff564dd78b136e1e227d7b3dcb2c5c5d3dd1c0c4d5d3b9a744a0a977bc6c471d",
@@ -45,7 +59,21 @@
             "\u00abprice_band-0.0.0\u00bb.Main.env",
             "\u00abprice_band-0.0.0\u00bb.env"
           ],
-          "checks": {},
+          "checks": {
+            "sat": {
+              "module": "crates.price_band.proofs.satisfiability.theorem",
+              "declarations": [
+                "Price.R",
+                "Price.sample",
+                "Price.satisfiable"
+              ],
+              "assignment": "Prover.toml",
+              "fixed": {},
+              "theorem": "crates/price_band/proofs/satisfiability/theorem.lean",
+              "trust": "crates/price_band/proofs/satisfiability/TRUSTBOUNDARY.md",
+              "status": "verified"
+            }
+          },
           "inputs": {
             "crates/price_band/Prover.toml": "c303b813609b87d08b3880eba81d94ea6fe56f5ea1379f77c2433afcedca1dff",
             "crates/price_band/Nargo.toml": "47d1d90d2605d0db760d37745729ff9fc7fe770c99eebca23862b402fa018082",
@@ -78,7 +106,14 @@
         "\u00abbid_range-0.0.0\u00bb.env": "environment",
         "\u00abprice_band-0.0.0::main\u00bb": "standard",
         "\u00abprice_band-0.0.0\u00bb.Main.env": "standard",
-        "\u00abprice_band-0.0.0\u00bb.env": "environment"
+        "\u00abprice_band-0.0.0\u00bb.env": "environment",
+        "Bid.R": "environment",
+        "Bid.sample": "environment",
+        "Bid.satisfiable": "environment",
+        "Price.R": "environment",
+        "Price.sample": "environment",
+        "Price.satisfiable": "environment",
+        "OrderBand.chain": "standard"
       },
       "kernel_sets": {
         "environment": [
@@ -194,7 +229,11 @@
           "propext"
         ]
       },
-      "translation_result": "Both unpatched entries regenerated and compiled. Dependencies built once and reused."
+      "translation_result": "Both unpatched entries regenerated and compiled. Dependencies built once and reused.",
+      "support": [
+        "OrderBand.chain"
+      ],
+      "scoped": "python3 shared_proof_support/helper/global/replay.py check ENTRY sat"
     }
   }
 }
