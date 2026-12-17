@@ -54,6 +54,18 @@
                 "Bid.sound",
                 "Bid.enforced"
               ]
+            },
+            "Q1.1": {
+              "module": "crates.bid_range.proofs.property_4.theorem_4",
+              "declarations": [
+                "Bid.guards"
+              ]
+            },
+            "Q-shared.1": {
+              "module": "crates.bid_range.proofs.property_5.theorem_5",
+              "declarations": [
+                "Bid.complete"
+              ]
             }
           },
           "inputs": {
@@ -141,6 +153,39 @@
                 "Price.sound",
                 "Price.enforced"
               ]
+            },
+            "Q1.1": {
+              "module": "crates.price_band.proofs.property_8.theorem_8",
+              "declarations": [
+                "Price.limitGuard"
+              ]
+            },
+            "Q2.1": {
+              "module": "crates.price_band.proofs.property_9.theorem_9",
+              "declarations": [
+                "Price.lowerGuards"
+              ]
+            },
+            "Q2.2": {
+              "module": "crates.price_band.proofs.property_10.theorem_10",
+              "declarations": [
+                "Price.fractional",
+                "Price.upperGuard"
+              ]
+            },
+            "Q3.1": {
+              "module": "crates.price_band.proofs.property_11.theorem_11",
+              "declarations": [
+                "Price.gridGuard"
+              ]
+            },
+            "Q-shared.1": {
+              "module": "crates.price_band.proofs.property_12.theorem_12",
+              "declarations": [
+                "Price.refused",
+                "Price.exactDomain",
+                "Price.complete"
+              ]
             }
           },
           "inputs": {
@@ -226,7 +271,17 @@
         "Price.positive": "environment",
         "Price.tickBound": "environment",
         "Price.sound": "environment",
-        "Price.enforced": "environment"
+        "Price.enforced": "environment",
+        "Bid.guards": "set2",
+        "Bid.complete": "environment",
+        "Price.fractional": "set2",
+        "Price.upperGuard": "set2",
+        "Price.gridGuard": "set2",
+        "Price.refused": "environment",
+        "Price.exactDomain": "environment",
+        "Price.complete": "environment",
+        "Price.limitGuard": "set2",
+        "Price.lowerGuards": "set3"
       },
       "kernel_sets": {
         "environment": [
@@ -341,7 +396,11 @@
           "Quot.sound",
           "propext"
         ],
-        "set2": []
+        "set2": [],
+        "set3": [
+          "Quot.sound",
+          "propext"
+        ]
       },
       "translation_result": "Both unpatched entries regenerated and compiled. Dependencies built once and reused.",
       "support": [
@@ -409,7 +468,7 @@
             "theorem": "crates/bid_range/proofs/property_4/theorem_4.lean",
             "trust": "crates/bid_range/proofs/property_4/TRUSTBOUNDARY.md",
             "declaration": "Bid.guards",
-            "status": "pending"
+            "status": "verified"
           },
           "Q-shared.1": {
             "direction": "completeness",
@@ -418,7 +477,7 @@
             "theorem": "crates/bid_range/proofs/property_5/theorem_5.lean",
             "trust": "crates/bid_range/proofs/property_5/TRUSTBOUNDARY.md",
             "declaration": "Bid.complete",
-            "status": "pending"
+            "status": "verified"
           }
         },
         "price_band": {
@@ -492,7 +551,7 @@
             "theorem": "crates/price_band/proofs/property_8/theorem_8.lean",
             "trust": "crates/price_band/proofs/property_8/TRUSTBOUNDARY.md",
             "declaration": "Price.limitGuard",
-            "status": "pending"
+            "status": "verified"
           },
           "Q2.1": {
             "direction": "completeness",
@@ -501,7 +560,7 @@
             "theorem": "crates/price_band/proofs/property_9/theorem_9.lean",
             "trust": "crates/price_band/proofs/property_9/TRUSTBOUNDARY.md",
             "declaration": "Price.lowerGuards",
-            "status": "pending"
+            "status": "verified"
           },
           "Q2.2": {
             "direction": "completeness",
@@ -510,7 +569,7 @@
             "theorem": "crates/price_band/proofs/property_10/theorem_10.lean",
             "trust": "crates/price_band/proofs/property_10/TRUSTBOUNDARY.md",
             "declaration": "Price.upperGuard",
-            "status": "pending"
+            "status": "disproven"
           },
           "Q3.1": {
             "direction": "completeness",
@@ -519,7 +578,7 @@
             "theorem": "crates/price_band/proofs/property_11/theorem_11.lean",
             "trust": "crates/price_band/proofs/property_11/TRUSTBOUNDARY.md",
             "declaration": "Price.gridGuard",
-            "status": "pending"
+            "status": "verified"
           },
           "Q-shared.1": {
             "direction": "completeness",
@@ -528,7 +587,7 @@
             "theorem": "crates/price_band/proofs/property_12/theorem_12.lean",
             "trust": "crates/price_band/proofs/property_12/TRUSTBOUNDARY.md",
             "declaration": "Price.complete",
-            "status": "pending"
+            "status": "disproven"
           }
         }
       },
@@ -542,10 +601,10 @@
             "disproven": 2
           },
           "completeness": {
-            "pending": 2,
+            "pending": 0,
             "partially verified": 0,
             "verified (logical assumptions)": 0,
-            "verified": 0,
+            "verified": 2,
             "disproven": 0
           }
         },
@@ -558,11 +617,11 @@
             "disproven": 3
           },
           "completeness": {
-            "pending": 5,
+            "pending": 0,
             "partially verified": 0,
             "verified (logical assumptions)": 0,
-            "verified": 0,
-            "disproven": 0
+            "verified": 3,
+            "disproven": 2
           }
         }
       },
