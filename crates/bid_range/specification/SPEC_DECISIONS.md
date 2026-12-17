@@ -25,7 +25,9 @@ An agent wrote this record. No person confirmed a decision unless its row says s
 
 The [accepted sample](../proofs/satisfiability/Sample.lean) satisfies [all intended clauses](../proofs/property_1/Execution.lean#L19) in Lean. All guards are reached. The assignment uses the documented widths and exact integer arithmetic. No transcription change was needed.
 
-None.
+| ID | Row | Ideal clause | Clause that the circuit meets | What an attacker is free to do | Cause | Evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| W1 | [P1.1](PROPOSITIONS.md#proposition-index) | $`R\Rightarrow f\lt b`$ | Original implication fails. | The bid may equal the floor because the lower comparison includes equality. F2 · With (floor, cap, bid) = (100, 200, 100), the cap check passes. The strict floor in decision D1 fails. The owner says “between” without resolving equality. | refuted | [Bid.atFloor](../proofs/property_1/theorem_1.lean#L8) · [Bid.above](../proofs/property_1/theorem_1.lean#L16) |
 
 ## 4. Corrections of this specification
 

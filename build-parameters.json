@@ -33,6 +33,25 @@
               "theorem": "crates/bid_range/proofs/satisfiability/theorem.lean",
               "trust": "crates/bid_range/proofs/satisfiability/TRUSTBOUNDARY.md",
               "status": "verified"
+            },
+            "P1.1": {
+              "module": "crates.bid_range.proofs.property_1.theorem_1",
+              "declarations": [
+                "Bid.atFloor",
+                "Bid.above"
+              ]
+            },
+            "P1.2": {
+              "module": "crates.bid_range.proofs.property_2.theorem_2",
+              "declarations": [
+                "Bid.below"
+              ]
+            },
+            "P-shared.1": {
+              "module": "crates.bid_range.proofs.property_3.theorem_3",
+              "declarations": [
+                "Bid.sound"
+              ]
             }
           },
           "inputs": {
@@ -72,6 +91,51 @@
               "theorem": "crates/price_band/proofs/satisfiability/theorem.lean",
               "trust": "crates/price_band/proofs/satisfiability/TRUSTBOUNDARY.md",
               "status": "verified"
+            },
+            "P1.1": {
+              "module": "crates.price_band.proofs.property_1.theorem_1",
+              "declarations": [
+                "Price.limit"
+              ]
+            },
+            "P2.1": {
+              "module": "crates.price_band.proofs.property_2.theorem_2",
+              "declarations": [
+                "Price.division"
+              ]
+            },
+            "P2.2": {
+              "module": "crates.price_band.proofs.property_3.theorem_3",
+              "declarations": [
+                "Price.atLower",
+                "Price.lower"
+              ]
+            },
+            "P2.3": {
+              "module": "crates.price_band.proofs.property_4.theorem_4",
+              "declarations": [
+                "Price.upper"
+              ]
+            },
+            "P3.1": {
+              "module": "crates.price_band.proofs.property_5.theorem_5",
+              "declarations": [
+                "Price.zeroTick",
+                "Price.zeroForcesEndpoint",
+                "Price.positive"
+              ]
+            },
+            "P3.2": {
+              "module": "crates.price_band.proofs.property_6.theorem_6",
+              "declarations": [
+                "Price.grid"
+              ]
+            },
+            "P-shared.1": {
+              "module": "crates.price_band.proofs.property_7.theorem_7",
+              "declarations": [
+                "Price.sound"
+              ]
             }
           },
           "inputs": {
@@ -138,7 +202,21 @@
         "OrderBand.uMulAtom": "standard",
         "OrderBand.uSubAtom": "standard",
         "OrderBand.assertAtom": "standard",
-        "OrderBand.runBind": "standard"
+        "OrderBand.runBind": "standard",
+        "Bid.atFloor": "environment",
+        "Bid.above": "environment",
+        "Bid.below": "environment",
+        "Bid.sound": "environment",
+        "Price.limit": "environment",
+        "Price.division": "environment",
+        "Price.atLower": "environment",
+        "Price.lower": "environment",
+        "Price.upper": "environment",
+        "Price.zeroTick": "environment",
+        "Price.zeroForcesEndpoint": "environment",
+        "Price.positive": "environment",
+        "Price.grid": "environment",
+        "Price.sound": "environment"
       },
       "kernel_sets": {
         "environment": [
@@ -294,7 +372,7 @@
             "theorem": "crates/bid_range/proofs/property_1/theorem_1.lean",
             "trust": "crates/bid_range/proofs/property_1/TRUSTBOUNDARY.md",
             "declaration": "Bid.above",
-            "status": "pending"
+            "status": "disproven"
           },
           "P1.2": {
             "direction": "soundness",
@@ -303,7 +381,7 @@
             "theorem": "crates/bid_range/proofs/property_2/theorem_2.lean",
             "trust": "crates/bid_range/proofs/property_2/TRUSTBOUNDARY.md",
             "declaration": "Bid.below",
-            "status": "pending"
+            "status": "verified"
           },
           "P-shared.1": {
             "direction": "soundness",
@@ -312,7 +390,7 @@
             "theorem": "crates/bid_range/proofs/property_3/theorem_3.lean",
             "trust": "crates/bid_range/proofs/property_3/TRUSTBOUNDARY.md",
             "declaration": "Bid.sound",
-            "status": "pending"
+            "status": "disproven"
           },
           "Q1.1": {
             "direction": "completeness",
@@ -341,7 +419,7 @@
             "theorem": "crates/price_band/proofs/property_1/theorem_1.lean",
             "trust": "crates/price_band/proofs/property_1/TRUSTBOUNDARY.md",
             "declaration": "Price.limit",
-            "status": "pending"
+            "status": "verified"
           },
           "P2.1": {
             "direction": "soundness",
@@ -350,7 +428,7 @@
             "theorem": "crates/price_band/proofs/property_2/theorem_2.lean",
             "trust": "crates/price_band/proofs/property_2/TRUSTBOUNDARY.md",
             "declaration": "Price.division",
-            "status": "pending"
+            "status": "verified"
           },
           "P2.2": {
             "direction": "soundness",
@@ -359,7 +437,7 @@
             "theorem": "crates/price_band/proofs/property_3/theorem_3.lean",
             "trust": "crates/price_band/proofs/property_3/TRUSTBOUNDARY.md",
             "declaration": "Price.lower",
-            "status": "pending"
+            "status": "disproven"
           },
           "P2.3": {
             "direction": "soundness",
@@ -368,7 +446,7 @@
             "theorem": "crates/price_band/proofs/property_4/theorem_4.lean",
             "trust": "crates/price_band/proofs/property_4/TRUSTBOUNDARY.md",
             "declaration": "Price.upper",
-            "status": "pending"
+            "status": "verified"
           },
           "P3.1": {
             "direction": "soundness",
@@ -377,7 +455,7 @@
             "theorem": "crates/price_band/proofs/property_5/theorem_5.lean",
             "trust": "crates/price_band/proofs/property_5/TRUSTBOUNDARY.md",
             "declaration": "Price.positive",
-            "status": "pending"
+            "status": "disproven"
           },
           "P3.2": {
             "direction": "soundness",
@@ -386,7 +464,7 @@
             "theorem": "crates/price_band/proofs/property_6/theorem_6.lean",
             "trust": "crates/price_band/proofs/property_6/TRUSTBOUNDARY.md",
             "declaration": "Price.grid",
-            "status": "pending"
+            "status": "verified"
           },
           "P-shared.1": {
             "direction": "soundness",
@@ -395,7 +473,7 @@
             "theorem": "crates/price_band/proofs/property_7/theorem_7.lean",
             "trust": "crates/price_band/proofs/property_7/TRUSTBOUNDARY.md",
             "declaration": "Price.sound",
-            "status": "pending"
+            "status": "disproven"
           },
           "Q1.1": {
             "direction": "completeness",
@@ -447,11 +525,11 @@
       "property_counts": {
         "bid_range": {
           "soundness": {
-            "pending": 3,
+            "pending": 0,
             "partially verified": 0,
             "verified (logical assumptions)": 0,
-            "verified": 0,
-            "disproven": 0
+            "verified": 1,
+            "disproven": 2
           },
           "completeness": {
             "pending": 2,
@@ -463,11 +541,11 @@
         },
         "price_band": {
           "soundness": {
-            "pending": 7,
+            "pending": 0,
             "partially verified": 0,
             "verified (logical assumptions)": 0,
-            "verified": 0,
-            "disproven": 0
+            "verified": 4,
+            "disproven": 3
           },
           "completeness": {
             "pending": 5,

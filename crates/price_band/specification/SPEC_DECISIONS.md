@@ -31,7 +31,10 @@ An agent wrote this record. No person confirmed a decision unless its row says s
 
 The [accepted sample](../proofs/satisfiability/Sample.lean) satisfies [all intended clauses](../proofs/property_1/Execution.lean#L55) in Lean. All guards are reached. The assignment uses the documented widths and exact integer arithmetic. No transcription change was needed.
 
-None.
+| ID | Row | Ideal clause | Clause that the circuit meets | What an attacker is free to do | Cause | Evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| W3 | [P2.2](PROPOSITIONS.md#proposition-index) | $`R\Rightarrow 10000r\lt10000v+ra`$ | Original implication fails. | The lower price check admits equality at the exact distance limit. F3 · The order (10000, 100, 5, 9900, 100, 0, 1980) in ABI order lies exactly 100 units below the reference. Every other intended clause holds. This finding depends on the strict reading in D1. | refuted | [Price.atLower](../proofs/property_3/theorem_3.lean#L8) · [Price.lower](../proofs/property_3/theorem_3.lean#L16) |
+| W5 | [P3.1](PROPOSITIONS.md#proposition-index) | $`R\Rightarrow 0\lt k`$ | Original implication fails. | The entry omits the positive tick check and accepts zero tick at zero price. F1 · In ABI order (1, 10000, 0, 0, 1, 0, 0) passes every assertion. Tick occurs only as a public u32 and in the final product. No caller filters it in this repository. A zero tick forces zero price and lower equality by the checked isolation lemma, so a witness violating only tick positivity is impossible under D1. With tick 1 the same order still passes. The owner independently requires a positive tick. | refuted | [Price.zeroTick](../proofs/property_5/theorem_5.lean#L8) · [Price.zeroForcesEndpoint](../proofs/property_5/theorem_5.lean#L12) · [Price.positive](../proofs/property_5/theorem_5.lean#L24) |
 
 ## 4. Corrections of this specification
 
