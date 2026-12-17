@@ -8,7 +8,7 @@ Soundness. For every ABI assignment, $`R\Rightarrow S`$. Both bid bounds. Symbol
 
 ## Checked declaration
 
-[Bid.sound](theorem_3.lean#L14) · [Bid.enforced](theorem_3.lean#L19). The counterexample has no witness premises.
+[Bid.sound](theorem_3.lean#L14) · [Bid.enforced](theorem_3.lean#L19). The counterexample has no witness premises. Any accompanying execution bound takes acceptance as its premise.
 
 ## Case analysis
 

@@ -8,7 +8,7 @@ Soundness. For every ABI assignment, $`R\Rightarrow 0\lt k`$. Positive tick. Sym
 
 ## Checked declaration
 
-[Price.zeroTick](theorem_5.lean#L8) · [Price.zeroForcesEndpoint](theorem_5.lean#L12) · [Price.positive](theorem_5.lean#L24) · [Price.tickBound](theorem_5.lean#L29). The counterexample has no witness premises.
+[Price.zeroTick](theorem_5.lean#L8) · [Price.zeroForcesEndpoint](theorem_5.lean#L12) · [Price.positive](theorem_5.lean#L24) · [Price.tickBound](theorem_5.lean#L29). The counterexample has no witness premises. Any accompanying execution bound takes acceptance as its premise.
 
 ## Case analysis
 

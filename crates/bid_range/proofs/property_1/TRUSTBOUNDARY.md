@@ -8,7 +8,7 @@ Soundness. For every ABI assignment, $`R\Rightarrow f\lt b`$. Strict floor. Symb
 
 ## Checked declaration
 
-[Bid.atFloor](theorem_1.lean#L8) · [Bid.above](theorem_1.lean#L16) · [Bid.floorBound](theorem_1.lean#L21). The counterexample has no witness premises.
+[Bid.atFloor](theorem_1.lean#L8) · [Bid.above](theorem_1.lean#L16) · [Bid.floorBound](theorem_1.lean#L21). The counterexample has no witness premises. Any accompanying execution bound takes acceptance as its premise.
 
 ## Case analysis
 

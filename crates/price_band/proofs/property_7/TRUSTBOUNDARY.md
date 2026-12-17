@@ -8,7 +8,7 @@ Soundness. For every ABI assignment, $`R\Rightarrow S`$. All price requirements.
 
 ## Checked declaration
 
-[Price.sound](theorem_7.lean#L18) · [Price.enforced](theorem_7.lean#L24). The counterexample has no witness premises.
+[Price.sound](theorem_7.lean#L18) · [Price.enforced](theorem_7.lean#L24). The counterexample has no witness premises. Any accompanying execution bound takes acceptance as its premise.
 
 ## Case analysis
 

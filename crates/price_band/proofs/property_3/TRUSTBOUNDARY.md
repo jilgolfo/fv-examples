@@ -8,7 +8,7 @@ Soundness. For every ABI assignment, $`R\Rightarrow 10000r\lt10000v+ra`$. Strict
 
 ## Checked declaration
 
-[Price.atLower](theorem_3.lean#L8) · [Price.lower](theorem_3.lean#L16) · [Price.lowerBound](theorem_3.lean#L23). The counterexample has no witness premises.
+[Price.atLower](theorem_3.lean#L8) · [Price.lower](theorem_3.lean#L16) · [Price.lowerBound](theorem_3.lean#L23). The counterexample has no witness premises. Any accompanying execution bound takes acceptance as its premise.
 
 ## Case analysis
 

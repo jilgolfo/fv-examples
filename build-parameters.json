@@ -77,7 +77,9 @@
             "crates/bid_range/transpile_lampe/bid_range-0.0.0/Extracted.lean": "f078a80a75590cbe81e8be51145467d1a5526e52b85312d16666e2ded02884a8",
             "crates/bid_range/transpile_lampe/bid_range-0.0.0/Extracted/GeneratedTypes.lean": "b740b8b49ced8ddd8b1832c68d7e1540a2af7ca497fa414adc8bafb383f2ddbe",
             "crates/bid_range/transpile_lampe/bid_range-0.0.0/Extracted/Main.lean": "fe3c8e3d38a0b09108b0e31ca8fcc1ab3b95b2ff2e359d2fe1523194c42392e6"
-          }
+          },
+          "inventory": "crates/bid_range/TRUSTBOUNDARY_INDEX.md",
+          "report": "crates/bid_range/transpile_lampe/TRUSTBOUNDARY.md"
         },
         "price_band": {
           "package": "crates/price_band",
@@ -197,7 +199,9 @@
             "crates/price_band/transpile_lampe/price_band-0.0.0/Extracted.lean": "f594b861fefe3e7399bdff78782e60f4105892e170961996b999bce27d40cf8e",
             "crates/price_band/transpile_lampe/price_band-0.0.0/Extracted/GeneratedTypes.lean": "b740b8b49ced8ddd8b1832c68d7e1540a2af7ca497fa414adc8bafb383f2ddbe",
             "crates/price_band/transpile_lampe/price_band-0.0.0/Extracted/Main.lean": "fb5bd910d0324bb44ba840737e9dbd818bf6765f91a584e00dd1c718aa500d2b"
-          }
+          },
+          "inventory": "crates/price_band/TRUSTBOUNDARY_INDEX.md",
+          "report": "crates/price_band/transpile_lampe/TRUSTBOUNDARY.md"
         }
       },
       "lampe": {
@@ -431,7 +435,7 @@
         "OrderBand.runBind",
         "OrderBand.chain"
       ],
-      "scoped": "python3 shared_proof_support/helper/global/replay.py check ENTRY sat",
+      "scoped": "python3 shared_proof_support/helper/global/replay.py check ENTRY sat|ROW",
       "properties": {
         "bid_range": {
           "P1.1": {
@@ -652,6 +656,72 @@
         "OrderBand.assertAtom": "shared_proof_support/Execution.lean",
         "OrderBand.runBind": "shared_proof_support/Execution.lean",
         "OrderBand.chain": "shared_proof_support/satisfiability/Steps.lean"
+      },
+      "clean": "python3 shared_proof_support/helper/global/replay.py clean",
+      "assumptions": [
+        "Standard Lean foundations per kernel_sets",
+        "Native certificate checks via the imported ECDSA definitions in the combined environment",
+        "Transfer to Noir and its backend requires semantic correspondence",
+        "External verification and binding of public inputs remain unreviewed"
+      ],
+      "obligations": "No unresolved Lean rows. Source intent for strict bounds and helper roles is modeled in each specification.",
+      "checks": "Matching generated dependencies reused. Changed modules checked incrementally. All 17 property outcomes and both sample checks have kernel inventories.",
+      "replay_sha256": {
+        ".gitignore": "9380e23ebe5c297cc8abc2ce5e6e516ef9242bd7e481bc59cf329ee014eefc64",
+        "LICENSE.md": "fce890ae5b3b3a41b323a8c88243990e240bb011e6a3fdc282008189b4fe3572",
+        "Nargo.toml": "677ec2a537c3e5ef0c94ec0329c65c5e10749106566f5d0728108b5de18affe2",
+        "crates/bid_range/Nargo.toml": "ff564dd78b136e1e227d7b3dcb2c5c5d3dd1c0c4d5d3b9a744a0a977bc6c471d",
+        "crates/bid_range/Prover.toml": "79dcfc576c9f2c2e2d3d144e8902dcc8118629ef87f940589a7a61db9c6afd50",
+        "crates/bid_range/patches/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "crates/bid_range/proofs/property_1/Execution.lean": "2b65a67e1a0104c2189a2475d03c74ede08e8f867e7ce88958eaf942227271b3",
+        "crates/bid_range/proofs/property_1/Lookup.lean": "47765f2ad02d57d736a55211f9964f357a6d224643b1f97b6b048317d5821e80",
+        "crates/bid_range/proofs/property_1/theorem_1.lean": "b82ce217f9fb57c27b62521558f2a8a9a288ba709c50c957f0b1303ec1aa192d",
+        "crates/bid_range/proofs/property_2/theorem_2.lean": "77329fb8d6e2519adbda5d691a861443af5c173eb7d98c3e6b1ffa93552028aa",
+        "crates/bid_range/proofs/property_3/theorem_3.lean": "d9e3912d66c84c1ed4d946d9a13ee0a974b950b5bcb32b80b770d54833d9b983",
+        "crates/bid_range/proofs/property_4/theorem_4.lean": "e1e3fee5356686deddbd30ca7fb6d295727ee89a86dcb9691380192ff6a58953",
+        "crates/bid_range/proofs/property_5/theorem_5.lean": "bddf01fc3c3226e67b41fd5059cbe3a14aa3ff22d1bcbedb190c5af275e53616",
+        "crates/bid_range/proofs/satisfiability/Sample.lean": "ad00d38fe879f1dae8e82bc1608bca171b91d8cc49d8bbbb13c3bdcfed9d02cb",
+        "crates/bid_range/proofs/satisfiability/theorem.lean": "e08d1f87f7fc0f205843d1d27f05d3f4c092b4cac9554107b8d7b05ed255a2d7",
+        "crates/bid_range/src/main.nr": "9cc5056af490c94ac97d4db59b241511fafb6cf18852645c7129db9267a5b051",
+        "crates/bid_range/transpile_lampe/bid_range-0.0.0.lean": "58a557b9d0d69dd1d2eb253c65220fb873e35cd5d42ec22709ee81a46db4b57c",
+        "crates/bid_range/transpile_lampe/bid_range-0.0.0/Extracted.lean": "f078a80a75590cbe81e8be51145467d1a5526e52b85312d16666e2ded02884a8",
+        "crates/bid_range/transpile_lampe/bid_range-0.0.0/Extracted/GeneratedTypes.lean": "b740b8b49ced8ddd8b1832c68d7e1540a2af7ca497fa414adc8bafb383f2ddbe",
+        "crates/bid_range/transpile_lampe/bid_range-0.0.0/Extracted/Main.lean": "fe3c8e3d38a0b09108b0e31ca8fcc1ab3b95b2ff2e359d2fe1523194c42392e6",
+        "crates/bid_range/transpile_lampe/lakefile.toml": "be19eaa91e196fba2c93cf7f1442dfb1bbfeb41960db14a690a8ea5031ebb81d",
+        "crates/bid_range/transpile_lampe/lean-toolchain": "7dc000621e0046d1aada809e2b7177e64454645cf4c741e9daaf79c99ec2e7a2",
+        "crates/price_band/Nargo.toml": "47d1d90d2605d0db760d37745729ff9fc7fe770c99eebca23862b402fa018082",
+        "crates/price_band/Prover.toml": "c303b813609b87d08b3880eba81d94ea6fe56f5ea1379f77c2433afcedca1dff",
+        "crates/price_band/patches/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "crates/price_band/proofs/property_1/Execution.lean": "d9dffeea04177e9e1e663ebe07125488df82c3036673b66b2f77c050f4a44653",
+        "crates/price_band/proofs/property_1/Lookup.lean": "832b464c069e237c26cec24c89f76eac3a8850eacb42ada5f023dcd3346e47e6",
+        "crates/price_band/proofs/property_1/theorem_1.lean": "7f40cc0f43aa86e21b70345d8d6d9b4dc3299c95f0a181b2da543ce7c1b46bfd",
+        "crates/price_band/proofs/property_10/theorem_10.lean": "ae63d215f77cebc9e8f0cc3eedcc7216a51fe97b00fbd7e1ce200fa848bd02c0",
+        "crates/price_band/proofs/property_11/theorem_11.lean": "c86c88bf34edd49a3abeeaa3ed3fef39de927cddcc6e45f965e2e038a11db77a",
+        "crates/price_band/proofs/property_12/theorem_12.lean": "7a18c05ed2591ded6e784c7266bf7f9eae01b618e8f763b6b3470dda490b048a",
+        "crates/price_band/proofs/property_2/theorem_2.lean": "f46c3a18875bf1f22a715e8452a606d213e7761a845ece6dace3e319bf37fcfc",
+        "crates/price_band/proofs/property_3/theorem_3.lean": "4374d79cd63a28f70830b614320c8f7ba5bf730a6d6c11cf6c4c97a0fb2369e3",
+        "crates/price_band/proofs/property_4/theorem_4.lean": "11b708b36795f1a4393eb681f0a9b9e71d0dfb3cb66d51b6b1784b8b84386f1c",
+        "crates/price_band/proofs/property_5/theorem_5.lean": "9d67e28f5f99fabda8f95a2f198f8019921c43607c667923367b142c73f6aee7",
+        "crates/price_band/proofs/property_6/theorem_6.lean": "0107eddc915a1f11c36ffbd0e3b46ed6d59bde6a93ed41f3d86137384b6030a3",
+        "crates/price_band/proofs/property_7/theorem_7.lean": "dd0d532b3c09f0a6e63d06fae7ce585465d04003d218a1baa277cb8efba55cd1",
+        "crates/price_band/proofs/property_8/theorem_8.lean": "e7da5cb195339af96103360851272cec1b1be446555ac931844b850df88f801b",
+        "crates/price_band/proofs/property_9/theorem_9.lean": "72faab2b2c5073903597eecd6b206bddbfdadf489e8dacafd0e6462f36d371db",
+        "crates/price_band/proofs/satisfiability/Sample.lean": "b0331b062e03bd8f9aabb9ebdde945b45081131db5efc011b44c1346693d503a",
+        "crates/price_band/proofs/satisfiability/theorem.lean": "e5590ff13552be25ab74d08e014cd01a4c6f9dae1ab9d5048f3f2384f661d891",
+        "crates/price_band/src/main.nr": "e8a6d25ab4501be00c268069a1777bc04a4a1f79275856874bff1dd3932362bd",
+        "crates/price_band/transpile_lampe/lakefile.toml": "a81e4f4ea93f22c6ff384da4bcae3f2c9e65fe793dffe30787ec93091c2c67f1",
+        "crates/price_band/transpile_lampe/lean-toolchain": "7dc000621e0046d1aada809e2b7177e64454645cf4c741e9daaf79c99ec2e7a2",
+        "crates/price_band/transpile_lampe/price_band-0.0.0.lean": "ba0293800f254fd0f62b85a981edfb273bf0c5dc7ad99749b73460cd07a90e10",
+        "crates/price_band/transpile_lampe/price_band-0.0.0/Extracted.lean": "f594b861fefe3e7399bdff78782e60f4105892e170961996b999bce27d40cf8e",
+        "crates/price_band/transpile_lampe/price_band-0.0.0/Extracted/GeneratedTypes.lean": "b740b8b49ced8ddd8b1832c68d7e1540a2af7ca497fa414adc8bafb383f2ddbe",
+        "crates/price_band/transpile_lampe/price_band-0.0.0/Extracted/Main.lean": "fb5bd910d0324bb44ba840737e9dbd818bf6765f91a584e00dd1c718aa500d2b",
+        "docs/specification.md": "c53972e3fbb8957da775e957367f623aa14ee3c0155431ff87a71e275a15b76f",
+        "lake-manifest.json": "6a609551e8620c53239d185b2abc650a54383f464e40b5051693044513afdd7b",
+        "lakefile.toml": "dbe4067e01e4f387e19ebdd7231544dcd5c42251e610e21dd2b955988deaf754",
+        "lean-toolchain": "7dc000621e0046d1aada809e2b7177e64454645cf4c741e9daaf79c99ec2e7a2",
+        "shared_proof_support/Execution.lean": "26a2b27bd12d8e7427bdffdf99cd58a33aee14e63fb23a60a7ef4c685c1294fb",
+        "shared_proof_support/helper/global/replay.py": "539f521880b07df0a0f8b10e927a30584e596f8647a192f656a9ef8f8c73b2cc",
+        "shared_proof_support/satisfiability/Steps.lean": "130f65b02710c298b208ba9f1dc643ebb1a30d4f809618ced44d70ee2222bd77"
       }
     }
   }

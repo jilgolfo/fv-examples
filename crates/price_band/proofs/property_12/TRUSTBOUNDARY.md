@@ -8,7 +8,7 @@ Completeness. For every ABI assignment, $`S\Rightarrow R`$. Accept every valid o
 
 ## Checked declaration
 
-[Price.refused](theorem_12.lean#L12) · [Price.exactDomain](theorem_12.lean#L16) · [Price.complete](theorem_12.lean#L30). The counterexample has no witness premises.
+[Price.refused](theorem_12.lean#L12) · [Price.exactDomain](theorem_12.lean#L16) · [Price.complete](theorem_12.lean#L30). The counterexample has no witness premises. The domain statement, where given, assumes the intended relation.
 
 ## Case analysis
 

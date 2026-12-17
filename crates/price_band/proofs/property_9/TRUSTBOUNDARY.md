@@ -32,7 +32,7 @@ No further mathematical premise. The [exchange verifier](../../../../docs/specif
 <details>
 <summary>Lean standard assumptions</summary>
 
-[Q2.1 inventory](../../../../build-parameters.json) records the full `Lean.collectAxioms` result for the declarations above. The cited declarations use the [intended relation](../property_1/Execution.lean#L48). This arithmetic result uses only the supplied values and the specified inequalities.
+[Q2.1 inventory](../../../../build-parameters.json) records the full `Lean.collectAxioms` result for the declarations above. The cited declarations use the [intended relation](../property_1/Execution.lean#L48). The [omega proof](theorem_9.lean#L16-L18) discharges the natural number inequalities using its linear arithmetic certificates.
 
 - `Quot.sound` · [resolved] Quotient equality supports extensional reasoning through Lean’s libraries.
 - `propext` · [resolved] Propositional extensionality permits rewriting equivalent propositions.

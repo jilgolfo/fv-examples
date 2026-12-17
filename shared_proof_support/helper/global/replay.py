@@ -90,17 +90,33 @@ for c in selected:
 if args==["clean"]:
     decls.extend(build["support"])
 run("lake","build",*targets)
-query = local/"scratch/Inventory.lean"
+from concurrent.futures import ThreadPoolExecutor
 decls = list(dict.fromkeys(decls))
-query.write_text("".join(f"import {m}\n" for m in imports)+
-    "open Lean\nset_option pp.universes false\n"+
-    "".join(f"#check {d}\nrun_meta do\n  let ax ← collectAxioms \x60\x60{d}\n  IO.println (\"AX {d} \" ++ String.intercalate \",\" (ax.toList.map Name.toString).mergeSort)\n" for d in decls))
-result = subprocess.run(["lake","env","lean",query],text=True,stdout=subprocess.PIPE)
-print(result.stdout)
-result.check_returncode()
+if args == ["clean"]:
+    require(set(decls)==set(build["axioms"]), "Full inventory differs from build record")
+    for c in selected:
+        require(set(entries[c]["checks"])=={"sat",*build["properties"][c]}, c+" missing checks")
+env = dict(os.environ,LEAN_PATH=output("lake","env","printenv","LEAN_PATH"))
+def inspect_group(task):
+    index,group=task
+    query = local/f"scratch/Inventory{index}.lean"
+    query.write_text("".join(f"import {m}\n" for m in imports)+
+        "open Lean\nset_option pp.universes false\n"+
+        "".join(f"#check {d}\nrun_meta do\n  let ax ← collectAxioms \x60\x60{d}\n  IO.println (\"AX {d} \" ++ String.intercalate \",\" (ax.toList.map Name.toString).mergeSort)\n" for d in group))
+    result = subprocess.run(["lean",query],env=env,text=True,stdout=subprocess.PIPE)
+    if result.returncode:
+        print(result.stdout)
+        result.check_returncode()
+    return result.stdout
+
+jobs=4 if args==["clean"] else 1
+with ThreadPoolExecutor(jobs) as pool:
+    report="".join(pool.map(inspect_group, [(i,decls[i::jobs]) for i in range(jobs)]))
 observed = {n:s.split(",") if s else [] for tag,n,s in
-    (line.split(" ",2) for line in result.stdout.splitlines() if line.startswith("AX "))}
+    (line.split(" ",2) for line in report.splitlines() if line.startswith("AX "))}
 require(set(observed)==set(decls), "Incomplete kernel inventory")
 for d,ax in observed.items():
     require("sorryAx" not in ax and ax==build["kernel_sets"][build["axioms"][d]],d+" unexpected axioms")
+    print(d, "checked with",len(ax),"kernel dependencies")
+(local/"logs/inventory.log").write_text(report)
 print("PASS",len(decls),"declarations")

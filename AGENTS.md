@@ -19,3 +19,12 @@ From this checkout root run `python3 shared_proof_support/helper/global/replay.p
 Check one sample with `python3 shared_proof_support/helper/global/replay.py check bid_range sat` or `python3 shared_proof_support/helper/global/replay.py check price_band sat`. Both print `PASS 6 declarations`.
 
 Use the scoped command for the proof under review. Reserve the clean full replay for final verification. Tracked sources and pinned dependencies must suffice in a new checkout. The replay may create ignored local directories under `.agent/` and `helper/local/`.
+
+For any [recorded](build-parameters.json) row replace the last argument with its exact ID. Run from a checkout whose parent directories are not named `src`. Lampe locates source modules using that directory name. Use one replay at a time per checkout.
+
+```sh
+python3 shared_proof_support/helper/global/replay.py check price_band P3.1
+python3 shared_proof_support/helper/global/replay.py clean
+```
+
+Expect `PASS 7 declarations` on this scoped example and `PASS 67 declarations` on the full run. Clean replay moves any previous project build aside, compares fresh translations and checks all modules with Lake. It reuses pinned dependency builds. Full statements and kernel inventories go to `.agent/v001/logs/inventory.log`. Compare each row with its named declarations, linked case analysis and status. A checked negation verifies the counterexample and leaves the original claim disproven. A mismatch or missing target must stop replay.

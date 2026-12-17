@@ -8,7 +8,7 @@ Completeness. For every ABI assignment, $`S\Rightarrow v\lt r+d`$. Upper guard. 
 
 ## Checked declaration
 
-[Price.fractional](theorem_10.lean#L8) · [Price.upperGuard](theorem_10.lean#L17). The counterexample has no witness premises.
+[Price.fractional](theorem_10.lean#L8) · [Price.upperGuard](theorem_10.lean#L17). The counterexample has no witness premises. The domain statement, where given, assumes the intended relation.
 
 ## Case analysis
 
