@@ -19,4 +19,11 @@ theorem lower : ¬ (∀ r a k v d m s, R p r a k v d m s →
   have bad := h _ _ _ _ _ _ _ (atLower p)
   exact (by decide : ¬ (10000 * 10000 < 10000 * 9900 + 10000 * 100 : Prop)) bad
 
+/-- The exact distance limit on the low side may be attained. -/
+theorem lowerBound (h : R p r a k v d m s) :
+    10000 * r.toNat ≤ 10000 * v.toNat + r.toNat * a.toNat := by
+  obtain ⟨_, _, eq, _, lo, _⟩ := (accepted p r a k v d m s).mp h
+  rw [eq]
+  omega
+
 end Price

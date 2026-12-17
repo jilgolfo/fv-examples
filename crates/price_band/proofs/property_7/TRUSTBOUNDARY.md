@@ -8,15 +8,16 @@ Soundness. For every ABI assignment, $`R\Rightarrow S`$. All price requirements.
 
 ## Checked declaration
 
-[Price.sound](theorem_7.lean#L13). The counterexample has no witness premises.
+[Price.sound](theorem_7.lean#L18) · [Price.enforced](theorem_7.lean#L24). The counterexample has no witness premises.
 
 ## Case analysis
 
-The entry omits the positive tick check and accepts zero tick at zero price. F1 and F3 · The zero-tick order (1, 10000, 0, 0, 1, 0, 0) violates positivity. The positive-tick order (10000, 100, 5, 9900, 100, 0, 1980) independently violates the strict lower endpoint. See [requirement](../../../../docs/specification.md#L34), [price_band main](../../src/main.nr#L3-L23) and [price_band translation](../../transpile_lampe/price_band-0.0.0/Extracted/Main.lean#L10-L22). The extraction is unpatched.
+The entry omits the positive tick check and accepts zero tick at zero price. F1 and F3 · The zero-tick order (1, 10000, 0, 0, 1, 0, 0) violates positivity. The positive-tick order (10000, 100, 5, 9900, 100, 0, 1980) independently violates the strict lower endpoint. See [requirement](../../../../docs/specification.md#L34), [price_band main](../../src/main.nr#L3-L23) and [price_band translation](../../transpile_lampe/price_band-0.0.0/Extracted/Main.lean#L10-L22). The extraction is unpatched. The band is at most 10000 with exact division. The lower distance bound is inclusive and the upper strict. The grid product holds, and tick is positive unless price is zero.
 
 | Part of the claim | State | Lean result | Circuit code | Enforced outside the circuit |
 | --- | --- | --- | --- | --- |
-| Tick positivity | not in the circuit | [Price.sound](theorem_7.lean#L13) | [price_band main](../../src/main.nr#L3-L23) | none found |
+| Tick positivity | not in the circuit | [Price.sound](theorem_7.lean#L18) · [Price.enforced](theorem_7.lean#L24) | [price_band main](../../src/main.nr#L3-L23) | none found |
+| The band is at most 10000 with exact division. The lower distance bound is inclusive and the upper strict. The grid product holds, and tick is positive unless price is zero. | proved | [Price.sound](theorem_7.lean#L18) · [Price.enforced](theorem_7.lean#L24) | [price_band main](../../src/main.nr#L3-L23) | not needed |
 
 The checked counterexample refutes the original implication at assignment scope.
 

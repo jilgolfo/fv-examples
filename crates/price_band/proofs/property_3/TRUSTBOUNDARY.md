@@ -8,15 +8,16 @@ Soundness. For every ABI assignment, $`R\Rightarrow 10000r\lt10000v+ra`$. Strict
 
 ## Checked declaration
 
-[Price.atLower](theorem_3.lean#L8) · [Price.lower](theorem_3.lean#L16). The counterexample has no witness premises.
+[Price.atLower](theorem_3.lean#L8) · [Price.lower](theorem_3.lean#L16) · [Price.lowerBound](theorem_3.lean#L23). The counterexample has no witness premises.
 
 ## Case analysis
 
-The lower price check admits equality at the exact distance limit. F3 · The order (10000, 100, 5, 9900, 100, 0, 1980) in ABI order lies exactly 100 units below the reference. Every other intended clause holds. This finding depends on the strict reading in D1. See [requirement](../../../../docs/specification.md#L33), [price_band main](../../src/main.nr#L3-L23) and [price_band translation](../../transpile_lampe/price_band-0.0.0/Extracted/Main.lean#L10-L22). The extraction is unpatched.
+The lower price check admits equality at the exact distance limit. F3 · The order (10000, 100, 5, 9900, 100, 0, 1980) in ABI order lies exactly 100 units below the reference. Every other intended clause holds. This finding depends on the strict reading in D1. See [requirement](../../../../docs/specification.md#L33), [price_band main](../../src/main.nr#L3-L23) and [price_band translation](../../transpile_lampe/price_band-0.0.0/Extracted/Main.lean#L10-L22). The extraction is unpatched. Distance on the lower side is at most the exact basis point limit.
 
 | Part of the claim | State | Lean result | Circuit code | Enforced outside the circuit |
 | --- | --- | --- | --- | --- |
-| Strict lower bound | not in the circuit | [Price.atLower](theorem_3.lean#L8) · [Price.lower](theorem_3.lean#L16) | [price_band main](../../src/main.nr#L3-L23) | none found |
+| Strict lower bound | not in the circuit | [Price.atLower](theorem_3.lean#L8) · [Price.lower](theorem_3.lean#L16) · [Price.lowerBound](theorem_3.lean#L23) | [price_band main](../../src/main.nr#L3-L23) | none found |
+| Distance on the lower side is at most the exact basis point limit. | proved | [Price.atLower](theorem_3.lean#L8) · [Price.lower](theorem_3.lean#L16) · [Price.lowerBound](theorem_3.lean#L23) | [price_band main](../../src/main.nr#L3-L23) | not needed |
 
 The checked counterexample refutes the original implication at assignment scope.
 

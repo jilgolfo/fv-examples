@@ -1,3 +1,4 @@
+import crates.bid_range.proofs.property_2.theorem_2
 import crates.bid_range.proofs.property_1.Execution
 import crates.bid_range.proofs.property_1.theorem_1
 
@@ -13,5 +14,9 @@ The first conjunct would imply the refuted floor claim. -/
 theorem sound : ¬ (∀ f c b, R p f c b → S f c b) := by
   intro h
   exact above p fun _ _ _ hR => (h _ _ _ hR).1
+
+/-- W-all includes the floor and excludes the cap. -/
+theorem enforced (h : R p f c b) : f ≤ b ∧ b < c :=
+  ⟨floorBound p f c b h, below p f c b h⟩
 
 end Bid

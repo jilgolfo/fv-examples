@@ -8,15 +8,16 @@ Soundness. For every ABI assignment, $`R\Rightarrow f\lt b`$. Strict floor. Symb
 
 ## Checked declaration
 
-[Bid.atFloor](theorem_1.lean#L8) · [Bid.above](theorem_1.lean#L16). The counterexample has no witness premises.
+[Bid.atFloor](theorem_1.lean#L8) · [Bid.above](theorem_1.lean#L16) · [Bid.floorBound](theorem_1.lean#L21). The counterexample has no witness premises.
 
 ## Case analysis
 
-The bid may equal the floor because the lower comparison includes equality. F2 · With (floor, cap, bid) = (100, 200, 100), the cap check passes. The strict floor in decision D1 fails. The owner says “between” without resolving equality. See [requirement](../../../../docs/specification.md#L21), [bid_range main](../../src/main.nr#L3-L6) and [bid_range translation](../../transpile_lampe/bid_range-0.0.0/Extracted/Main.lean#L10-L18). The extraction is unpatched.
+The bid may equal the floor because the lower comparison includes equality. F2 · With (floor, cap, bid) = (100, 200, 100), the cap check passes. The strict floor in decision D1 fails. The owner says “between” without resolving equality. See [requirement](../../../../docs/specification.md#L21), [bid_range main](../../src/main.nr#L3-L6) and [bid_range translation](../../transpile_lampe/bid_range-0.0.0/Extracted/Main.lean#L10-L18). The extraction is unpatched. The bid is at least the floor.
 
 | Part of the claim | State | Lean result | Circuit code | Enforced outside the circuit |
 | --- | --- | --- | --- | --- |
-| Strict floor | not in the circuit | [Bid.atFloor](theorem_1.lean#L8) · [Bid.above](theorem_1.lean#L16) | [bid_range main](../../src/main.nr#L3-L6) | none found |
+| Strict floor | not in the circuit | [Bid.atFloor](theorem_1.lean#L8) · [Bid.above](theorem_1.lean#L16) · [Bid.floorBound](theorem_1.lean#L21) | [bid_range main](../../src/main.nr#L3-L6) | none found |
+| The bid is at least the floor. | proved | [Bid.atFloor](theorem_1.lean#L8) · [Bid.above](theorem_1.lean#L16) · [Bid.floorBound](theorem_1.lean#L21) | [bid_range main](../../src/main.nr#L3-L6) | not needed |
 
 The checked counterexample refutes the original implication at assignment scope.
 

@@ -8,15 +8,16 @@ Soundness. For every ABI assignment, $`R\Rightarrow S`$. Both bid bounds. Symbol
 
 ## Checked declaration
 
-[Bid.sound](theorem_3.lean#L13). The counterexample has no witness premises.
+[Bid.sound](theorem_3.lean#L14) · [Bid.enforced](theorem_3.lean#L19). The counterexample has no witness premises.
 
 ## Case analysis
 
-The bid may equal the floor because the lower comparison includes equality. F2 · The conjunction fails on (100, 200, 100). The strict cap still holds. See [requirement](../../../../docs/specification.md#L21), [bid_range main](../../src/main.nr#L3-L6) and [bid_range translation](../../transpile_lampe/bid_range-0.0.0/Extracted/Main.lean#L10-L18). The extraction is unpatched.
+The bid may equal the floor because the lower comparison includes equality. F2 · The conjunction fails on (100, 200, 100). The strict cap still holds. See [requirement](../../../../docs/specification.md#L21), [bid_range main](../../src/main.nr#L3-L6) and [bid_range translation](../../transpile_lampe/bid_range-0.0.0/Extracted/Main.lean#L10-L18). The extraction is unpatched. The bid is at least the floor and strictly below the cap.
 
 | Part of the claim | State | Lean result | Circuit code | Enforced outside the circuit |
 | --- | --- | --- | --- | --- |
-| Strict floor | not in the circuit | [Bid.sound](theorem_3.lean#L13) | [bid_range main](../../src/main.nr#L3-L6) | none found |
+| Strict floor | not in the circuit | [Bid.sound](theorem_3.lean#L14) · [Bid.enforced](theorem_3.lean#L19) | [bid_range main](../../src/main.nr#L3-L6) | none found |
+| The bid is at least the floor and strictly below the cap. | proved | [Bid.sound](theorem_3.lean#L14) · [Bid.enforced](theorem_3.lean#L19) | [bid_range main](../../src/main.nr#L3-L6) | not needed |
 
 The checked counterexample refutes the original implication at assignment scope.
 

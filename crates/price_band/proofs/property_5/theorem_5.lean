@@ -25,4 +25,12 @@ theorem positive : ¬ (∀ r a k v d m s, R p r a k v d m s → 0 < k.toNat) := 
   intro h
   exact (Nat.lt_irrefl 0) (h _ _ _ _ _ _ _ (zeroTick p))
 
+/-- Zero tick is confined to the zero-price lower endpoint. -/
+theorem tickBound (h : R p r a k v d m s) :
+    0 < k.toNat ∨ (v.toNat = 0 ∧ 10000 * r.toNat = r.toNat * a.toNat) := by
+  rcases Nat.eq_zero_or_pos k.toNat with hz | hp
+  · obtain ⟨hv,he⟩ := zeroForcesEndpoint p r a k v d m s h hz
+    exact .inr ⟨hv, by simpa [hv] using he⟩
+  · exact .inl hp
+
 end Price

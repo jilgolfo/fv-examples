@@ -17,4 +17,7 @@ theorem above  : ¬ (∀ f c b, R p f c b → f < b) := by
   intro h
   exact (by decide : ¬ (100 : U 64) < 100) (h _ _ _ (atFloor p))
 
+/-- The sealed bid cannot fall below the floor. -/
+theorem floorBound (h : R p f c b) : f ≤ b := ((accepted p f c b).mp h).1
+
 end Bid

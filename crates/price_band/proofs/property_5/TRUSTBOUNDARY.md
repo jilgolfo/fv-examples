@@ -8,15 +8,16 @@ Soundness. For every ABI assignment, $`R\Rightarrow 0\lt k`$. Positive tick. Sym
 
 ## Checked declaration
 
-[Price.zeroTick](theorem_5.lean#L8) · [Price.zeroForcesEndpoint](theorem_5.lean#L12) · [Price.positive](theorem_5.lean#L24). The counterexample has no witness premises.
+[Price.zeroTick](theorem_5.lean#L8) · [Price.zeroForcesEndpoint](theorem_5.lean#L12) · [Price.positive](theorem_5.lean#L24) · [Price.tickBound](theorem_5.lean#L29). The counterexample has no witness premises.
 
 ## Case analysis
 
-The entry omits the positive tick check and accepts zero tick at zero price. F1 · In ABI order (1, 10000, 0, 0, 1, 0, 0) passes every assertion. Tick occurs only as a public u32 and in the final product. No caller filters it in this repository. A zero tick forces zero price and lower equality by the checked isolation lemma, so a witness violating only tick positivity is impossible under D1. With tick 1 the same order still passes. The owner independently requires a positive tick. See [requirement](../../../../docs/specification.md#L34), [price_band main](../../src/main.nr#L3-L23) and [price_band translation](../../transpile_lampe/price_band-0.0.0/Extracted/Main.lean#L10-L22). The extraction is unpatched.
+The entry omits the positive tick check and accepts zero tick at zero price. F1 · In ABI order (1, 10000, 0, 0, 1, 0, 0) passes every assertion. Tick occurs only as a public u32 and in the final product. No caller filters it in this repository. A zero tick forces zero price and lower equality by the checked isolation lemma, so a witness violating only tick positivity is impossible under D1. With tick 1 the same order still passes. The owner independently requires a positive tick. See [requirement](../../../../docs/specification.md#L34), [price_band main](../../src/main.nr#L3-L23) and [price_band translation](../../transpile_lampe/price_band-0.0.0/Extracted/Main.lean#L10-L22). The extraction is unpatched. A zero tick requires zero price. Every positive price has positive tick.
 
 | Part of the claim | State | Lean result | Circuit code | Enforced outside the circuit |
 | --- | --- | --- | --- | --- |
-| Tick positivity | not in the circuit | [Price.zeroTick](theorem_5.lean#L8) · [Price.zeroForcesEndpoint](theorem_5.lean#L12) · [Price.positive](theorem_5.lean#L24) | [price_band main](../../src/main.nr#L3-L23) | none found |
+| Tick positivity | not in the circuit | [Price.zeroTick](theorem_5.lean#L8) · [Price.zeroForcesEndpoint](theorem_5.lean#L12) · [Price.positive](theorem_5.lean#L24) · [Price.tickBound](theorem_5.lean#L29) | [price_band main](../../src/main.nr#L3-L23) | none found |
+| A zero tick requires zero price. Every positive price has positive tick. | proved | [Price.zeroTick](theorem_5.lean#L8) · [Price.zeroForcesEndpoint](theorem_5.lean#L12) · [Price.positive](theorem_5.lean#L24) · [Price.tickBound](theorem_5.lean#L29) | [price_band main](../../src/main.nr#L3-L23) | not needed |
 
 The checked counterexample refutes the original implication at assignment scope.
 
