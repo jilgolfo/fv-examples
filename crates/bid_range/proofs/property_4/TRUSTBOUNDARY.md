@@ -4,25 +4,21 @@
 
 ## Claim
 
-For every ABI assignment, $`S\Rightarrow f\le b\land b\lt c`$.
+Completeness. For every ABI assignment, $`S\Rightarrow f\le b\land b\lt c`$. Both comparison guards. Symbols use [§10](../../specification/SPECIFICATION.md#10-circuit-statement).
 
 ## Checked declaration
 
-No checked declaration yet.
+[Bid.guards](theorem_4.lean#L12). The premise is the intended relation on the same values.
 
 ## Case analysis
 
-Check both comparison guards.
+Both intended strict inequalities imply the two implemented comparisons on the same u64 values. See [requirement](../../../../docs/specification.md#L21), [bid_range main](../../src/main.nr#L3-L6) and [bid_range translation](../../transpile_lampe/bid_range-0.0.0/Extracted/Main.lean#L10-L18). The extraction is unpatched.
 
-| Part of the claim | State | Lean result | Circuit code | Enforced outside the circuit |
-| --- | --- | --- | --- | --- |
-| Both comparison guards | proof open | none | [bid_range main](../../src/main.nr#L3-L6) | none found |
-
-Check the generated call against $`S\Rightarrow f\le b\land b\lt c`$.
+Verified for v001. This guard is a local condition. The composition row addresses execution.
 
 ## Circuit trust boundary
 
-The [exchange verifier](../../../../docs/specification.md#L3) must bind the proof to the intended public floor and cap and the correct circuit. This downstream use is [unresolved]. No contract is supplied. A verifier seeing only the public bounds cannot directly check private bid equality.
+No further mathematical premise. The [exchange verifier](../../../../docs/specification.md#L3) must bind the proof to the intended public floor and cap and the correct circuit. This downstream use is [unresolved]. No contract is supplied. A verifier seeing only the public bounds cannot directly check private bid equality.
 
 <details>
 <summary>Compiler assumptions</summary>
@@ -36,8 +32,8 @@ The [exchange verifier](../../../../docs/specification.md#L3) must bind the proo
 <details>
 <summary>Lean standard assumptions</summary>
 
-[Q1.1 inventory](../../../../build-parameters.json) records the full `Lean.collectAxioms` result for the declarations above. Kernel dependencies await a checked theorem.
+[Q1.1 inventory](../../../../build-parameters.json) records the full `Lean.collectAxioms` result for the declarations above. The cited declarations use the [intended relation](../property_1/Execution.lean#L17). This arithmetic result uses only the supplied values and the specified inequalities. No axioms were found.
 
-Kernel dependencies await a checked theorem.
+No kernel axioms found.
 
 </details>

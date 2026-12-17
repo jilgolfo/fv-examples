@@ -4,25 +4,21 @@
 
 ## Claim
 
-For every ABI assignment, $`S\Rightarrow D\land d\le r\land r-d\le v`$.
+Completeness. For every ABI assignment, $`S\Rightarrow D\land d\le r\land r-d\le v`$. Division and lower guards. Symbols use [§10](../../specification/SPECIFICATION.md#10-circuit-statement).
 
 ## Checked declaration
 
-No checked declaration yet.
+[Price.lowerGuards](theorem_9.lean#L13). The premise is the intended relation on the same values.
 
 ## Case analysis
 
-Check division and lower guards.
+Division fixes width and remainder. The basis point limit prevents subtraction underflow. The lower distance bound and remainder below 10000 imply the lower comparison by integrality. See [requirement](../../../../docs/specification.md#L33), [price_band main](../../src/main.nr#L3-L23) and [price_band translation](../../transpile_lampe/price_band-0.0.0/Extracted/Main.lean#L10-L22). The extraction is unpatched.
 
-| Part of the claim | State | Lean result | Circuit code | Enforced outside the circuit |
-| --- | --- | --- | --- | --- |
-| Division and lower guards | proof open | none | [price_band main](../../src/main.nr#L3-L23) | none found |
-
-Check the generated call against $`S\Rightarrow D\land d\le r\land r-d\le v`$.
+Verified for v001. This guard is a local condition. The composition row addresses execution.
 
 ## Circuit trust boundary
 
-The [exchange verifier](../../../../docs/specification.md#L3) must bind the proof to the intended public reference, band and tick and the correct circuit. This downstream use is [unresolved]. No contract is supplied. A separate positive tick check would exclude zero ticks at integration. It is absent from the entry.
+No further mathematical premise. The [exchange verifier](../../../../docs/specification.md#L3) must bind the proof to the intended public reference, band and tick and the correct circuit. This downstream use is [unresolved]. No contract is supplied. A separate positive tick check would exclude zero ticks at integration. It is absent from the entry.
 
 <details>
 <summary>Compiler assumptions</summary>
@@ -36,8 +32,9 @@ The [exchange verifier](../../../../docs/specification.md#L3) must bind the proo
 <details>
 <summary>Lean standard assumptions</summary>
 
-[Q2.1 inventory](../../../../build-parameters.json) records the full `Lean.collectAxioms` result for the declarations above. Kernel dependencies await a checked theorem.
+[Q2.1 inventory](../../../../build-parameters.json) records the full `Lean.collectAxioms` result for the declarations above. The cited declarations use the [intended relation](../property_1/Execution.lean#L48). This arithmetic result uses only the supplied values and the specified inequalities.
 
-Kernel dependencies await a checked theorem.
+- `Quot.sound` · [resolved] Quotient equality supports extensional reasoning through Lean’s libraries.
+- `propext` · [resolved] Propositional extensionality permits rewriting equivalent propositions.
 
 </details>

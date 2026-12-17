@@ -4,40 +4,38 @@
 
 ## Claim
 
-For every ABI assignment, $`S\Rightarrow R`$.
+Completeness. For every ABI assignment, $`S\Rightarrow R`$. Accept every valid bid. Symbols use [§10](../../specification/SPECIFICATION.md#10-circuit-statement).
 
 ## Checked declaration
 
-No checked declaration yet.
+[Bid.complete](theorem_5.lean#L13). The premise is the intended relation on the same values.
 
 ## Case analysis
 
-Check accept every valid bid.
+Both guards suffice by the reverse execution rule. Equal and reversed bounds have no strictly valid assignment. See [requirement](../../../../docs/specification.md#L21), [bid_range main](../../src/main.nr#L3-L6) and [bid_range translation](../../transpile_lampe/bid_range-0.0.0/Extracted/Main.lean#L10-L18). The extraction is unpatched.
 
-| Part of the claim | State | Lean result | Circuit code | Enforced outside the circuit |
-| --- | --- | --- | --- | --- |
-| Accept every valid bid | proof open | none | [bid_range main](../../src/main.nr#L3-L6) | none found |
-
-Check the generated call against $`S\Rightarrow R`$.
+Verified for v001. See the [entry characterization](../property_1/Execution.lean#L14) for both directions of the execution rule.
 
 ## Circuit trust boundary
 
-The [exchange verifier](../../../../docs/specification.md#L3) must bind the proof to the intended public floor and cap and the correct circuit. This downstream use is [unresolved]. No contract is supplied. A verifier seeing only the public bounds cannot directly check private bid equality.
+No further mathematical premise. The [exchange verifier](../../../../docs/specification.md#L3) must bind the proof to the intended public floor and cap and the correct circuit. This downstream use is [unresolved]. No contract is supplied. A verifier seeing only the public bounds cannot directly check private bid equality.
 
 <details>
 <summary>Compiler assumptions</summary>
 
 - Source correspondence · [unresolved] Transferring this result from [bid_range translation](../../transpile_lampe/bid_range-0.0.0/Extracted/Main.lean#L10-L18) to [bid_range main](../../src/main.nr#L3-L6) relies on [Lampe extraction](https://github.com/PlanetMacro/lampe/tree/f95ffc03fa5d01b148a14c1e3fa0e7897f8db9e4/src), [Noir](https://github.com/noir-lang/noir/tree/74d6be658e1ad252f87943292ba09bdd4da80bd4/compiler) and the [execution rules](https://github.com/PlanetMacro/lampe/blob/f95ffc03fa5d01b148a14c1e3fa0e7897f8db9e4/Lampe/Lampe/Semantics.lean#L30-L94). Replay checks the generated files, without an equivalence theorem for emitted constraints, proof generation or verification. There are no local patches.
 
-
+The generated [combined environment](../../transpile_lampe/bid_range-0.0.0/Extracted.lean#L9-L10) includes [both ECDSA modules](https://github.com/PlanetMacro/lampe/blob/f95ffc03fa5d01b148a14c1e3fa0e7897f8db9e4/stdlib/lampe/std-1.0.0-beta.14/Extracted.lean#L71-L72). Their [builtins](https://github.com/PlanetMacro/lampe/blob/f95ffc03fa5d01b148a14c1e3fa0e7897f8db9e4/Lampe/Lampe/Builtin/Crypto/Ecdsa.lean#L8-L18) reference curve generators and prime certificates. This introduces 102 native decisions. They require trust in Lean native compilation even though neither signature routine executes on this path. See the [full names and generating sites](../../transpile_lampe/TRUSTBOUNDARY.md#native-inventory).
 
 </details>
 
 <details>
 <summary>Lean standard assumptions</summary>
 
-[Q-shared.1 inventory](../../../../build-parameters.json) records the full `Lean.collectAxioms` result for the declarations above. Kernel dependencies await a checked theorem.
+[Q-shared.1 inventory](../../../../build-parameters.json) records the full `Lean.collectAxioms` result for the declarations above. The cited declarations use the [intended relation](../property_1/Execution.lean#L17). The execution proof uses the [entry characterization](../property_1/Execution.lean#L14) via [unique lookup](../property_1/Lookup.lean#L10-L36) and [sequencing](../../../../shared_proof_support/Execution.lean#L6-L21).
 
-Kernel dependencies await a checked theorem.
+- `Classical.choice` · [resolved] Classical choice supports noncomputable instances and classical reasoning.
+- `Quot.sound` · [resolved] Quotient equality supports extensional reasoning through Lean’s libraries.
+- `propext` · [resolved] Propositional extensionality permits rewriting equivalent propositions.
 
 </details>
