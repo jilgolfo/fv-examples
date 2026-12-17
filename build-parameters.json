@@ -722,6 +722,22 @@
         "shared_proof_support/Execution.lean": "26a2b27bd12d8e7427bdffdf99cd58a33aee14e63fb23a60a7ef4c685c1294fb",
         "shared_proof_support/helper/global/replay.py": "539f521880b07df0a0f8b10e927a30584e596f8647a192f656a9ef8f8c73b2cc",
         "shared_proof_support/satisfiability/Steps.lean": "130f65b02710c298b208ba9f1dc643ebb1a30d4f809618ced44d70ee2222bd77"
+      },
+      "finalization": {
+        "status": "passed",
+        "candidate": "4978166e0f819056c70979550210c4b3c2041579",
+        "command": "python3 shared_proof_support/helper/global/replay.py clean",
+        "dependencies": "Reused the pinned extractor, Lampe runtime, standard library and locked Lake dependencies on Linux x86_64. Regenerated both extractions and rebuilt all project modules from source.",
+        "inventory": "replay_sha256",
+        "modules": 35,
+        "declarations": 67,
+        "extraction_definitions": 6,
+        "satisfiability_theorems": 2,
+        "properties": 17,
+        "verified": 10,
+        "disproven": 7,
+        "open": 0,
+        "kernel": "Lean.collectAxioms matched every registered declaration"
       }
     }
   }
